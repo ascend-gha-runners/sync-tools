@@ -66,6 +66,8 @@
 
   { "src": "swr.cn-south-1.myhuaweicloud.com/ascendhub/mindspeed-llm",  "dest": "docker.io/ascendai/mindspeed-llm" },
   { "src": "swr.cn-south-1.myhuaweicloud.com/ascendhub/mindspeed-llm",  "dest": "quay.io/ascend/mindspeed-llm" },
+
+  { "src": "swr.cn-south-1.myhuaweicloud.com/ascendhub/mindspeed-bridge",  "dest": "quay.io/ascend/mindspeed-bridge" },
   
   { "src": "swr.cn-south-1.myhuaweicloud.com/ascendhub/mindspeed-mm",  "dest": "docker.io/ascendai/mindspeed-mm" },
   { "src": "swr.cn-south-1.myhuaweicloud.com/ascendhub/mindspeed-mm",  "dest": "quay.io/ascend/mindspeed-mm" },

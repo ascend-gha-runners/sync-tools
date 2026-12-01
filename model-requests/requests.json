@@ -153,5 +153,81 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "sgl-project/sglang",
+    "runner_label": "linux-aarch64-a3-800t-2",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "black-forest-labs",
+        "model_name": "FLUX.1-dev"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "black-forest-labs",
+        "model_name": "FLUX.2-klein-9B"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen-Image-2.1"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Wan-AI",
+        "model_name": "Wan2.2-TI2V-5B-Diffusers"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "FastVideo",
+        "model_name": "FastWan2.2-TI2V-5B-FullAttn-Diffusers"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "sensenova",
+        "model_name": "SenseNova-U1.5-8B-MoT"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "circlestone-labs",
+        "model_name": "Anima-Base-v1.0-Diffusers"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "HiDream-ai",
+        "model_name": "HiDream-O1-Image"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "sgl-project/sglang",
+    "runner_label": "linux-aarch64-a3-800t-4",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "tencent",
+        "model_name": "HunyuanImage-3.0-Instruct"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen-Image-Edit-2511"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Tongyi-MAI",
+        "model_name": "Z-Image-Turbo"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Lightricks",
+        "model_name": "LTX-2.5-Diffusers"
+      }
+    ],
+    "datasets": []
   }
 ]

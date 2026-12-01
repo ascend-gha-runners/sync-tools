@@ -426,8 +426,10 @@ jobs:
               if [ "$merged" = "true" ]; then echo "PR #$pr already merged"; return 0; fi
               if [ "$state" != "open" ]; then echo "::warning::PR #$pr state=$state, 跳过自动合入"; return 1; fi
               if [ "$ms" = "dirty" ]; then echo "::error::PR #$pr 与 base 冲突，请 rebase 后重试"; return 1; fi
-              crs=$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" --paginate \
-                    --jq '.check_runs[]|[.name,.status,.conclusion]|@tsv' 2>/dev/null) || crs=""
+              if ! crs=$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" --paginate \
+                    --jq '.check_runs[]|[.name,.status,.conclusion]|@tsv'); then
+                echo "读取检查状态失败，等待重试"; sleep 15; t=$((t+15)); continue
+              fi
               fails=$(printf '%s\n' "$crs" | awk -F'\t' '$2=="completed" && $3!="success" && $3!="skipped" && $3!="neutral" && $3!="" {print $1}' | sort -u | paste -sd, -)
               if [ -n "$fails" ]; then echo "::error::PR #$pr head $sha 存在失败检查: $fails，不自动合入"; return 1; fi
               pend=$(printf '%s\n' "$crs" | awk -F'\t' '$2!="completed" {print $1}' | sort -u)
@@ -441,8 +443,10 @@ jobs:
                 esac
               done <<< "$pend"
               if [ -n "${blocking// /}" ]; then echo "等待外部检查完成:$blocking (${t}s)"; sleep 15; t=$((t+15)); continue; fi
-              if [ "$ms" = "clean" ] || [ "$ms" = "behind" ] || [ "$ms" = "has_hooks" ]; then
-                if gh pr merge "$pr" --repo "$REPO" --squash; then echo "merged PR #$pr (sha=$sha ms=$ms)"; return 0; fi
+              # 当前 merge check 尚未结束时，GitHub 也可能返回 unstable。
+              # 上方已检查失败/外部在途 checks；由合并 API 执行分支保护，不使用 --admin。
+              if [ "$ms" = "clean" ] || [ "$ms" = "behind" ] || [ "$ms" = "has_hooks" ] || [ "$ms" = "unstable" ]; then
+                if gh pr merge "$pr" --repo "$REPO" --squash --match-head-commit "$sha"; then echo "merged PR #$pr (sha=$sha ms=$ms)"; return 0; fi
                 if [ "$(gh api "repos/$REPO/pulls/$pr" --jq .merged 2>/dev/null)" = "true" ]; then echo "PR #$pr 已被并发合入"; return 0; fi
                 echo "merge 调用失败（可能 head 刚移动），重试"
               else

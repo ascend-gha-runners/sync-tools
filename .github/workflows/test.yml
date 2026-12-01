@@ -7,18 +7,23 @@ on:
     paths:
       - ".github/workflows/config/**"
       - ".github/workflows/*.yml"
+      - ".github/scripts/test-model-library-merge.py"
   push:
     branches:
       - main
     paths:
       - ".github/workflows/config/**"
       - ".github/workflows/*.yml"
+      - ".github/scripts/test-model-library-merge.py"
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Test model library merge gating
+        run: python3 .github/scripts/test-model-library-merge.py
 
       - name: Validate all JSON files are valid
         run: |

@@ -172,11 +172,6 @@
       {
         "platform": "modelscope",
         "organization": "Eco-Tech",
-        "model_name": "Qwen3.6-35B-A3B-w4a8"
-      },
-      {
-        "platform": "modelscope",
-        "organization": "Eco-Tech",
         "model_name": "Qwen3.5-397B-A17B-w8a8-mtp"
       },
       {

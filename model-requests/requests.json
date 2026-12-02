@@ -153,5 +153,43 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800i-8-cn12-001",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-VL-7B-Instruct"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Eco-Tech",
+        "model_name": "Qwen3.6-35B-A3B-w8a8"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Eco-Tech",
+        "model_name": "Qwen3.6-35B-A3B-w4a8"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Eco-Tech",
+        "model_name": "Qwen3.5-397B-A17B-w8a8-mtp"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Eco-Tech",
+        "model_name": "Qwen3.6-27B-w8a8"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Eco-Tech",
+        "model_name": "DeepSeek-V4-Flash-0731-w8a8"
+      }
+    ],
+    "datasets": []
   }
 ]

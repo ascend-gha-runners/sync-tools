@@ -153,5 +153,23 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a2b3-1",
+    "auth_secret": "none",
+    "models": [],
+    "datasets": [
+      {
+        "platform": "huggingface",
+        "organization": "openai",
+        "dataset_name": "gsm8k"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "MMMU",
+        "dataset_name": "MMMU"
+      }
+    ]
   }
 ]

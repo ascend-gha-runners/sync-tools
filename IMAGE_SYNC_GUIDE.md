@@ -36,7 +36,7 @@ docker pull quay.io/ascend/sglang:[tag]
 ### 注意事项
 
 - 华为云 SWR 和 Quay.io 的镜像仅包含 **CANN 相关标签**，其他标签不会同步。
-- 同步频率为每小时一次，新标签可能需要等待同步完成。
+- 同步频率为每小时一次，新标签可能需要等待同步完成。其中 `atlas_inference/cann`（全量 tag）与 `ascend-ci/vllm-ascend`（lint tag）另有分钟级快同步（[sync-hk-fast.yml](.github/workflows/sync-hk-fast.yml)），变更约 1 分钟内可检测到（大镜像跨区 copy 时间另计）。
 
 ## 2. quay.io/ascend 下基础镜像的同步
 
@@ -86,7 +86,7 @@ docker pull swr.ap-southeast-1.myhuaweicloud.com/base_image/ascend-ci/verl/verl:
 
 ## 同步状态
 
-所有上述镜像的同步由 [sync-images.yml](.github/workflows/sync-images.yml) 工作流管理，同步频率为每小时一次（由 [sync-ticker.yml](.github/workflows/sync-ticker.yml) 链式触发保证节奏，绕过 GitHub schedule 事件的延迟/丢弃）。如需手动触发，请在 GitHub Actions 页面运行 "Sync Images Between Registries" 工作流。
+所有上述镜像的同步由 [sync-images.yml](.github/workflows/sync-images.yml) 工作流管理，同步频率为每小时一次（由 [sync-ticker.yml](.github/workflows/sync-ticker.yml) 链式触发保证节奏，绕过 GitHub schedule 事件的延迟/丢弃）。其中 `atlas_inference/cann` 与 `ascend-ci/vllm-ascend`（lint）两条另有 [sync-hk-fast.yml](.github/workflows/sync-hk-fast.yml) 分钟级快同步，机制与小时级完全相同、只是节奏更快，两层经并发组互斥。如需手动触发，请在 GitHub Actions 页面运行 "Sync Images Between Registries" 工作流。
 
 ## 如何查找标签？
 

@@ -90,6 +90,7 @@
     ├── build-sync-tools-image.yml        # 构建/推送 sync-tools 同步镜像（手动触发）
     ├── sync-images.yml                   # 镜像同步工作流
     ├── sync-ticker.yml                   # 每小时触发器（workflow_dispatch 自链，绕过 GitHub schedule 事件的延迟/丢弃）
+    ├── sync-hk-fast.yml                  # 分钟级触发器（同上自链模式）：#148 两条 HK 镜像 ~1min 检测一次变更，机制复用 sync-images.yml
     ├── sync-readmes.yml                  # README 同步工作流
     └── test.yml                          # 配置验证工作流
 
@@ -245,6 +246,8 @@ workflow 根据域名自动匹配认证信息，目前支持的源/目标 regist
 
 同步每小时自动执行一次（由 [sync-ticker.yml](.github/workflows/sync-ticker.yml) 链式触发——GitHub 的 schedule 事件在高负载下会大量延迟/丢弃，实测落地率仅 ~10%，故改用 workflow_dispatch 自链式触发作为主时钟；sync-images.yml 自身的 cron 保留作免费冗余，watchdog 定时兜底断链）。每个 tag 在 push 前会比对源和目标的 manifest digest，内容未变则跳过，不会刷新目标 registry 的更新时间。
 
+**分钟级快同步**：`atlas_inference/cann`（→ quay + HK）与 `quay.io/ascend-ci/vllm-ascend`（lint tag → HK）另有 [sync-hk-fast.yml](.github/workflows/sync-hk-fast.yml) 以同一套机制（image-sync.json 配置、sync-images.sh 脚本、digest 缓存、`sync-images-<src>` 并发组）约 1 分钟检测一次变更，实际节奏 = max(60s, 单次同步时长)。小时级全量同步保留作兜底，两层互斥不重入。
+
 ### 模型/数据集同步（按项目，self-serve）
 
 每个项目维护一份合并配置（`models` + `datasets`），系统自动将资源同步到该项目关联的所有集群。适合 runner 维护方管理**项目级常驻清单**；业务方申请下载模型/数据集请走上文「模型下载（model library）」的请求制入口（**只改 `model-requests/requests.json`，fork PR 生效**），**不要修改本节的任何配置文件**。
@@ -395,6 +398,7 @@ Dockerfile 改动后需要重跑构建 workflow 才能让新内容生效。
 - [镜像地址指引（按项目分类）](IMAGE_SYNC_GUIDE.md) – 详细列出各项目镜像的存放地址，方便快速查找。
 
 ## 更新记录
+- 2026-12-02: 新增 **`sync-hk-fast.yml` 分钟级快同步**：#148 引入的两条 HK 镜像（atlas_inference/cann 全量 tag、vllm-ascend lint）需要 ~1min 级节奏。除触发频率外与 sync-images.yml 完全一致：同一 image-sync.json 配置源（FAST_SRCS 只挑 src）、同一 sync-images.sh 与 digest 缓存、同名 `sync-images-<src>` 并发组（跨 workflow 同 src 互斥；job 行为相同故 pending 顶替无损）。节奏沿用 sync-ticker 的自链式 dispatch 模式（tick 睡到下一分钟边界 → 自 dispatch），对齐分钟边界自纠偏，`* * * * *` schedule 作 watchdog 触发器 + 免费冗余。实际节奏 = max(60s, 单次 run 时长)，链上约 1500 run/天。启动：从 main dispatch 一次；停链：Disable workflow。
 - 2026-11-28: 新增 **`sync-ticker.yml` 每小时触发器**：GitHub schedule 事件对公共仓库是 best-effort，实测本仓库每小时 cron（`23 * * * *`）落地率仅 ~10%（每天 1~4 次，期望 24 次）、每次延迟 8~59 分钟，每日 cron 也要延迟 7~12 小时才落地（此前 85851900 错峰、3328cc5c timeout 两次补救只是缓解）。改用 `workflow_dispatch` 自链式触发（tick 睡到整点 :23 → 触发 sync-images → 自触发下一个 tick）作为主时钟，API 直达不经过 schedule 队列；`每 2h watchdog` 定时兜底断链（schedule 触发自身也不可靠，仅兜底）。sync-images.yml 的 cron 保留（免费冗余），per-src 并发组保证两种触发来源互斥不重入；被链顶掉的 run 以 cancelled 收场属正常替换，告警需排除。
 - 2026-11-27: **fork 请求 PR 的辅助台账分支/PR 机制退役**（#151 三轮 push race + Actions 无建 PR 权限，是最脆一环）：fork PR 的 ledger job 改为只写 summary 说明，台账由每日扫盘补录；非 fork 请求 PR 的即时回写保留。
 - 2026-11-27: 新增 **`ledger-scan.yml` 每日扫盘对账**（02:37Z）：按 `clusters.json` 全集群矩阵只读扫描共享盘（HF hub / modelscope 经典+新布局，>1MB 实体过滤 stub/xet 壳），与 `model-library/<cluster>.json` 做**只增不删**并集，有差异则推 `ledger/scan-<date>-<run>` 分支、开 PR、checks 全绿自动 squash-merge（同 model-library merge job 设计；仓库未开启 Actions 建 PR 权限时降级为推分支+warning 留人工）。兜住台账回写链路的已知脆点（fork 辅助分支重跑 race、bot 无建 PR 权限、人工落盘未登记）。

@@ -26,6 +26,30 @@ jobs:
             jq empty "$f"
           done
 
+      - name: Validate fast-sync.json against image-sync.json
+        run: |
+          FAST=.github/workflows/config/fast-sync.json
+          CFG=.github/workflows/config/image-sync.json
+
+          # 非空、全字符串、无重复
+          if ! jq -e 'type == "array" and length > 0 and all(type == "string") and (length == (unique | length))' "$FAST" > /dev/null; then
+            echo "ERROR: $FAST 必须是非空、无重复的字符串数组："
+            jq -c . "$FAST" || true
+            exit 1
+          fi
+
+          # 每个快同步 src 必须存在于 image-sync.json：条目被删/改名时，
+          # sync-hk-fast.yml 的 matrix 会静默缩小、镜像退回小时级，这里在
+          # PR 时就把它变红
+          MISSING=$(jq -rn --slurpfile fast "$FAST" --slurpfile cfg "$CFG" \
+            '[$fast[0][] | select(. as $s | (($cfg[0] | map(.src)) | index($s) | not))] | join("\n")')
+          if [ -n "$MISSING" ]; then
+            echo "ERROR: fast-sync.json 里的 src 在 image-sync.json 中不存在（被删除或改名？）："
+            echo "$MISSING"
+            exit 1
+          fi
+          echo "fast-sync.json: $(jq -c . "$FAST") — 全部存在于 image-sync.json"
+
       - name: Validate projects-clusters.json schema
         run: |
           MISSING=$(jq -r 'to_entries[] | select(.value | has("clusters") | not) | .key' .github/workflows/config/projects-clusters.json)

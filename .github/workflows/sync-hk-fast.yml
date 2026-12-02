@@ -10,7 +10,8 @@ name: HK Fast Sync (1min chain)
 # 与 sync-images.yml 的关系：除触发节奏外完全一致——
 #   - 同一个 prepare → matrix 展开模式；dest 与 tag_filter 以
 #     image-sync.json 为唯一事实源，本 workflow 只额外定义哪些 src 走快
-#     同步（FAST_SRCS，见 prepare job）；
+#     同步（config/fast-sync.json，见 prepare job；test.yml 会校验其与
+#     image-sync.json 的 src 集合一致，漂移在 PR 时变红）；
 #   - 同一个同步脚本 .github/scripts/sync-images.sh：digest 比对、只在
 #     变化时 copy、docker.io 配额预算、inspect 重试与错误分类全套逻辑；
 #   - 同一套 digest 缓存 key（digest-cache-<src>#...），跨 workflow 共享，
@@ -19,10 +20,13 @@ name: HK Fast Sync (1min chain)
 #     workflow 成立。由于本 job 与 sync-images.yml 的同 src job 行为完全
 #     相同，两个 workflow 之间的 pending 顶替（cancelled，正常替换非失败）
 #     是无损的——谁排到谁干活，干的事一模一样；
-#   - 同样的超时与凭据环境。
+#   - 同样的超时与凭据环境。permissions 按 job 收敛（sync-ticker 是单 job
+#     结构才放在 workflow 级）：prepare/sync 只需要 contents: read（checkout；
+#     cache 走 runner 的 runtime token，不受限），tick/watchdog 才需要
+#     actions: write（gh dispatch）。
 #
 # 结构（四个 job）：
-#   prepare / sync：与 sync-images.yml 同构（matrix 只包含 FAST_SRCS 的 src）。
+#   prepare / sync：与 sync-images.yml 同构（matrix 只包含 config/fast-sync.json 里的 src）。
 #   tick     (workflow_dispatch)：睡到下一分钟边界 → 自 dispatch 本
 #     workflow（新 run 里 prepare/sync 干活、新 tick 续链）→ 退出。并发组
 #     保证任意时刻至多一条链；对齐到分钟边界是自纠偏的，runner 启动慢只
@@ -42,8 +46,10 @@ name: HK Fast Sync (1min chain)
 #     请从 main 启动——链会在启动分支上自延续（GITHUB_REF_NAME 语义）。
 #   - 停链：禁用本 workflow（Actions 页 → ... → Disable workflow）。只
 #     cancel 正在 sleep 的 tick run 没用，watchdog 数小时内会把链拉起来。
-#   - 增删快同步镜像：改 image-sync.json（增删条目）+ 同步改 FAST_SRCS。
-#     src 对应条目从 image-sync.json 删掉后 matrix 变空，prepare 输出可见。
+#   - 增删快同步镜像：改 image-sync.json（增删条目）+ 同步改
+#     .github/workflows/config/fast-sync.json。test.yml 校验两者一致
+#     （PR 时红），prepare 运行期还有「不静默缩小」断言兜底直推 main
+#     的情况。
 #   - 本链触发的 run：event=workflow_dispatch、actor=github-actions[bot]，
 #     每天约 1500 个 run（Actions 列表会变吵，属预期，告警请按 event 过滤；
 #     对 cancelled run 的告警需排除并发顶掉的情况，以免误报）。
@@ -53,27 +59,29 @@ on:
   schedule:
     - cron: "* * * * *"   # 免费冗余 + watchdog 触发器，落地多少算多少
 
-permissions:
-  actions: write
-  contents: read
-
 jobs:
   prepare:
     name: Prepare fast sync matrix
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
-    env:
-      # 走 1 分钟快同步的 src 列表（即 #148 的两个 src）。dest/tag_filter
-      # 不在这里定义——以 image-sync.json 为唯一事实源，那边加 dest 或改
-      # filter，快环与 sync-images.yml 一起生效。
-      FAST_SRCS: '["swr.cn-north-12.myhuaweicloud.com/atlas_inference/cann","quay.io/ascend-ci/vllm-ascend"]'
     steps:
       - uses: actions/checkout@v4
       - run: |
-          matrix=$(jq -c --argjson fast "$FAST_SRCS" \
-            '[.[] | select(.src as $s | $fast | index($s)) | .src] | unique | map({src: .})' \
-            .github/workflows/config/image-sync.json)
+          fast=".github/workflows/config/fast-sync.json"
+          cfg=".github/workflows/config/image-sync.json"
+          matrix=$(jq -c --slurpfile fast "$fast" \
+            '[.[] | select(.src as $s | $fast[0] | index($s)) | .src] | unique | map({src: .})' "$cfg")
+          # 不静默缩小：fast-sync.json 里的 src 必须全部在 image-sync.json 中
+          # 命中（条目被删/改名时红 run，而不是悄悄退回小时级）
+          want=$(jq length "$fast")
+          got=$(printf '%s' "$matrix" | jq length)
+          if [ "$want" -ne "$got" ]; then
+            echo "::error::fast-sync.json 列了 $want 个 src，但只有 $got 个在 image-sync.json 中命中；检查是否被删除或改名"
+            exit 1
+          fi
           echo "matrix=$matrix" >> $GITHUB_OUTPUT
           echo "fast sync matrix: $matrix"
         id: set-matrix
@@ -82,6 +90,8 @@ jobs:
     name: Sync ${{ matrix.src }}
     needs: prepare
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     # 与 sync-images.yml 完全同名的并发组（sync-images-<src>）：跨 workflow
     # 的「同 src 不并发」不变式。快环与主 workflow 的同 src job 互斥排队，
     # pending 被分钟级 dispatch 顶掉属正常替换（cancelled 非失败）——因为
@@ -155,6 +165,8 @@ jobs:
     name: Tick (chain next minute)
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
     # sleep ≤60s + dispatch 秒级，5min 只是掐病理挂死
     timeout-minutes: 5
     concurrency:
@@ -187,6 +199,8 @@ jobs:
     name: Watchdog (bootstrap if chain stalled)
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}

@@ -2,6 +2,22 @@
   "models": [
     {
       "platform": "huggingface",
+      "organization": "AngelSlim",
+      "model_name": "Qwen3-8B_eagle3",
+      "local_revision": "9629dfce7a4a10564dd48d3e5485c3976095653c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794471627
+    },
+    {
+      "platform": "huggingface",
+      "organization": "MiniMaxAI",
+      "model_name": "MiniMax-H3-Image",
+      "local_revision": "8ced60068623def5b74b4d10558117cb61d6482d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795511669
+    },
+    {
+      "platform": "huggingface",
       "organization": "OpenMOSS-Team",
       "model_name": "MOSS-Image-Base"
     },
@@ -18,7 +34,42 @@
     {
       "platform": "huggingface",
       "organization": "Qwen",
-      "model_name": "Qwen3-0.6B"
+      "model_name": "Qwen2.5-0.5B-Instruct",
+      "local_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794471316
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-0.6B",
+      "local_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794561196
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-8B",
+      "local_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794471506
+    },
+    {
+      "platform": "huggingface",
+      "organization": "deepseek-ai",
+      "model_name": "dspark_qwen3_8b_block7",
+      "local_revision": "03326e5043815da1f81b109078b2889737c26017",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794471578
+    },
+    {
+      "platform": "huggingface",
+      "organization": "istupakov",
+      "model_name": "silero-vad-onnx",
+      "local_revision": "8b14476858ef240c50b3884bb38cc67290c1cc70",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795511667
     },
     {
       "platform": "huggingface",
@@ -27,8 +78,35 @@
     },
     {
       "platform": "huggingface",
+      "organization": "tencent",
+      "model_name": "HunyuanImage-3.0-Instruct-Distil",
+      "local_revision": "c8ffd07206f1b843697606968196e8f59f8ff38c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794988802
+    },
+    {
+      "platform": "huggingface",
       "organization": "vllm-project",
-      "model_name": "self_cognition_Alice"
+      "model_name": "self_cognition_Alice",
+      "local_revision": "0ac729a5c52a863562ff9c27f150b3e1f69cb550",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794974790
+    },
+    {
+      "platform": "huggingface",
+      "organization": "z-lab",
+      "model_name": "Qwen3-8B-DFlash-b16",
+      "local_revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794471640
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope",
+      "model_name": "Nemotron-Mini-4B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794922501
     },
     {
       "model_name": "DeepSeek-OCR",
@@ -39,24 +117,127 @@
       "platform": "modelscope",
       "organization": "Eco-Tech",
       "model_name": "DeepSeek-V4.1-Flash-w4a8",
-      "legacy_layout": true
+      "legacy_layout": true,
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795425767
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2-0.5B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794916854
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-0.5B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794471504
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-14B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1759145737
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-7B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794922507
     },
     {
       "model_name": "Qwen3.5-9B",
       "organization": "Qwen",
-      "platform": "modelscope"
+      "platform": "modelscope",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795168498
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Wan-AI",
+      "model_name": "Wan2.2-S2V-14B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1758880131
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V2",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1759146637
+    },
+    {
+      "platform": "modelscope",
+      "organization": "openmoss",
+      "model_name": "MOSS-VL-Instruct-0708",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794929182
     },
     {
       "model_name": "Qwen3-0.6B-W8A8",
       "organization": "vllm-ascend",
-      "platform": "modelscope"
+      "platform": "modelscope",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795169138
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-sr",
+      "model_name": "d3-edge",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794476619
     }
   ],
   "datasets": [
     {
       "platform": "huggingface",
+      "organization": "BytedTsinghua-SIA",
+      "dataset_name": "DAPO-Math-17k"
+    },
+    {
+      "platform": "huggingface",
       "organization": "OpenOneRec",
       "dataset_name": "OpenOneRec-RecIF"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "RLinf",
+      "dataset_name": "LIBERO-assets"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openai",
+      "dataset_name": "gsm8k"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope",
+      "dataset_name": "gsm8k"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "mlfoundations-dev",
+      "dataset_name": "cogito-v1-preview-llama-3B_eval_2e29"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix100_in16384_bs500_GLM5_3_flash_w8a8"
     }
   ]
 }

@@ -3,8 +3,10 @@ name: ledger scan (disk -> ledger reconcile PR)
 # 每日扫盘对账：台账是"请求即下载"时由 bot 回写的，但回写链路有已知脆点
 # （fork 辅助分支重跑 push race、Actions 无建 PR 权限、人工落盘未登记——#151/#163 即此）。
 # 本 workflow 以盘为准做并集对账：只补录"盘上有、台账无"的条目，绝不删除
-# （清理是 model-cache-cleanup 的职责），产物是一个 PR，checks 全绿自动 squash-merge
-# （与 model-library.yml 的 merge job 同设计：人工介入点在配置，不在合入）。
+# （清理是 model-cache-cleanup 的职责）；已有条目会刷新 local_revision /
+# local_updated_at 等版本元数据（供 docs 模型库页对比上游）。
+# 产物是一个 PR，checks 全绿自动 squash-merge（与 model-library.yml 的 merge
+# job 同设计：人工介入点在配置，不在合入）。
 #
 # 运行模式=半自动（组织未开放 Actions 建 PR 权限，仓库级设置不可见）：
 # 每日扫描后推 ledger/scan-<date>-<run> 分支并在 run summary 输出开 PR 命令，
@@ -143,6 +145,8 @@ jobs:
           git checkout -qb "$BR"
           summary=""
           changed=0
+          JQ_KEYS='def mkey: (.platform + "/" + .organization + "/" + .model_name);
+          def dkey: (.platform + "/" + .organization + "/" + .dataset_name);'
           for d in /tmp/scans/scan-*; do
             cluster=$(basename "$d" | sed 's/^scan-//')
             LIB="model-library/$cluster.json"
@@ -151,23 +155,41 @@ jobs:
             res=$(jq -n --slurpfile s $d/scan-*.json --slurpfile l "$LIB" '
               def mkey: (.platform + "/" + .organization + "/" + .model_name);
               def dkey: (.platform + "/" + .organization + "/" + .dataset_name);
-              { added_m: ($s[0].models | map(select(mkey as $k | ($l[0].models | map(mkey) | index($k)) | not))),
-                added_d: ($s[0].datasets | map(select(dkey as $k | ($l[0].datasets | map(dkey) | index($k)) | not))) } |
-              .merged = { models: (($l[0].models + $s[0].models) | unique_by(mkey)),
-                          datasets: (($l[0].datasets + $s[0].datasets) | unique_by(dkey)) }')
+              { added_m: (($s[0].models // []) | map(select(mkey as $k | (($l[0].models // []) | map(mkey) | index($k)) | not))),
+                added_d: (($s[0].datasets // []) | map(select(dkey as $k | (($l[0].datasets // []) | map(dkey) | index($k)) | not))) } |
+              # add-only, but refresh metadata (local_revision/local_updated_at)
+              # on existing rows: scan entry is last so its fields win the merge.
+              .merged = { models: ((($l[0].models // []) + ($s[0].models // [])) | group_by(mkey) | map(.[0] * .[-1])),
+                          datasets: ((($l[0].datasets // []) + ($s[0].datasets // [])) | group_by(dkey) | map(.[0] * .[-1])) }')
             am=$(jq -r '.added_m | length' <<<"$res"); ad=$(jq -r '.added_d | length' <<<"$res")
-            if [ "$am" != 0 ] || [ "$ad" != 0 ]; then
+            before=$(jq -cS "$JQ_KEYS [((.models//[])|sort_by(mkey)),((.datasets//[])|sort_by(dkey))]" "$LIB")
+            after=$(jq -cS "$JQ_KEYS [((.merged.models)|sort_by(mkey)),((.merged.datasets)|sort_by(dkey))]" <<<"$res")
+            if [ -z "$before" ] || [ -z "$after" ]; then
+              # Compare must not silently degrade to a no-op.  New rows still
+              # win (add-only fallback); metadata-only changes fail loudly.
+              echo "::warning::$cluster ledger compare returned empty; falling back to add-only"
+              if [ "$am" = 0 ] && [ "$ad" = 0 ]; then
+                echo "::error::$cluster ledger compare failed and there are no new rows"
+                exit 1
+              fi
+              before=""; after="__changed__"
+            fi
+            if [ "$am" != 0 ] || [ "$ad" != 0 ] || [ "$before" != "$after" ]; then
               jq '.merged' <<<"$res" > /tmp/lib.json && mv /tmp/lib.json "$LIB"
               git add "$LIB"
               changed=1
-              summary="${summary}| ${cluster} | +${am} models / +${ad} datasets |\n"
+              if [ "$am" != 0 ] || [ "$ad" != 0 ]; then
+                summary="${summary}| ${cluster} | +${am} models / +${ad} datasets |\n"
+              else
+                summary="${summary}| ${cluster} | ~ version metadata |\n"
+              fi
             fi
           done
           if [ "$changed" = 0 ]; then echo "ledger already in sync with disks"; exit 0; fi
           git commit -qm "library: ledger scan $(date -u +%F) (add-only disk reconcile)"
           git push -q --force origin "HEAD:refs/heads/$BR"
           echo "branch=$BR" >> "$GITHUB_OUTPUT"
-          printf '%s' "$summary" > /tmp/scan-summary.md
+          printf '%b' "$summary" > /tmp/scan-summary.md
       - name: Open PR
         id: open
         if: steps.commit.outputs.branch != ''

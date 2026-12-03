@@ -236,5 +236,18 @@
         "dataset_name": "textvqa-perf-1080p"
       }
     ]
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800i-2",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "tencent-community",
+        "model_name": "Qwen3.8-27B-DSpine-b16",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": []
   }
 ]

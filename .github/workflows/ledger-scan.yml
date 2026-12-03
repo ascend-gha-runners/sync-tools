@@ -43,7 +43,8 @@ jobs:
             model-library/clusters.json > /tmp/arc.json
           jq -c '[to_entries[] | select(.value.runner != null)
                   | select((.value.mode // "host") != "arc")
-                  | {cluster: .key, runner: .value.runner}]' \
+                  | {cluster: .key, runner: .value.runner,
+                     hf: .value.caches.huggingface, ms: .value.caches.modelscope}]' \
             model-library/clusters.json > /tmp/host.json
           echo "arc-matrix=$(cat /tmp/arc.json)" >> "$GITHUB_OUTPUT"
           echo "host-matrix=$(cat /tmp/host.json)" >> "$GITHUB_OUTPUT"
@@ -113,11 +114,18 @@ jobs:
           # 之类的路由事故静默劫持(首轮 run 45956441953 的 cn12-001 就落到了
           # sgl 业务 runner pod 上假成功)。同步机标志:/etc/profile.d/model-tools.sh。
           [ -f /etc/profile.d/model-tools.sh ] || { echo "::error::not a model-sync machine (no /etc/profile.d/model-tools.sh); runner=$(hostname)"; exit 1; }
-      - name: Resolve cache env from host profile
+      - name: Resolve endpoint/transfer env from host profile
         run: |
+          # Cache paths come from clusters.json (the business cache), not from
+          # the host profile: gy005's profile points MODELSCOPE_CACHE at the
+          # sync-tools cache, which is a different (smaller) directory than the
+          # CI cache.  Only endpoint/transfer knobs are inherited here.
           SUFFIX='${{ matrix.cluster }}'; SUFFIX="${SUFFIX#model-sync-}"
-          bash -lc ". /etc/profile.d/model-tools.sh 2>/dev/null; [ -f /etc/profile.d/model-tools-$SUFFIX.sh ] && . /etc/profile.d/model-tools-$SUFFIX.sh; env | grep -E '^(HF_|HUGGINGFACE_|MODELSCOPE_)'" | tee -a "$GITHUB_ENV"
+          bash -lc ". /etc/profile.d/model-tools.sh 2>/dev/null; [ -f /etc/profile.d/model-tools-$SUFFIX.sh ] && . /etc/profile.d/model-tools-$SUFFIX.sh; env | grep -E '^(HF_ENDPOINT|HF_HUB_ENABLE_HF_TRANSFER|HF_HUB_DISABLE_XET)='" | tee -a "$GITHUB_ENV"
       - name: Scan disk
+        env:
+          HF_HOME: ${{ matrix.hf }}
+          MODELSCOPE_CACHE: ${{ matrix.ms }}
         run: bash .github/scripts/scan-landed-ledger.sh '${{ matrix.cluster }}' "/tmp/scan-${{ matrix.cluster }}.json"
       - uses: actions/upload-artifact@v4
         with:

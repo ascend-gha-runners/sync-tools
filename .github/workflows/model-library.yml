@@ -370,7 +370,6 @@ jobs:
             echo "下载记录见上方 download job；不再推辅助分支/辅助台账 PR。" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          fi
 
           TARGET_REF='${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.ref || github.ref_name }}'
           for i in 1 2 3 4 5; do

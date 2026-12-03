@@ -426,8 +426,16 @@ jobs:
               if [ "$state" != "open" ]; then echo "::warning::PR #$pr state=$state, 跳过自动合入"; return 1; fi
               if [ "$ms" = "dirty" ]; then echo "::error::PR #$pr 与 base 冲突，请 rebase 后重试"; return 1; fi
               crs=$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" --paginate \
-                    --jq '.check_runs[]|[.name,.status,.conclusion]|@tsv' 2>/dev/null) || crs=""
-              fails=$(printf '%s\n' "$crs" | awk -F'\t' '$2=="completed" && $3!="success" && $3!="skipped" && $3!="neutral" && $3!="" {print $1}' | sort -u | paste -sd, -)
+                    --jq '.check_runs[]|[.name,.status,.conclusion,.started_at]|@tsv' 2>/dev/null) || crs=""
+              # 同一 head 重跑会留下同名 check-run（旧 attempt 失败 + 新 attempt
+              # 成功），只保留每个 name 最新一条；否则一次失败会让后续自动合入
+              # 永远看到旧红（#184：audit 修复后 download 重跑已绿，仍被旧失败挡住）。
+              crs=$(printf '%s\n' "$crs" | awk -F'\t' '
+                NF { if (!($1 in ts) || $4 > ts[$1]) { ts[$1]=$4; line[$1]=$0 } }
+                END { for (n in line) print line[n] }')
+              # plan/ledger/merge 是本工作流自身：merge 当前还在跑，历史 attempt 的
+              # merge 失败也不能算作 PR 的失败检查。
+              fails=$(printf '%s\n' "$crs" | awk -F'\t' '$2=="completed" && $3!="success" && $3!="skipped" && $3!="neutral" && $3!="" && $1!="plan" && $1!="ledger" && $1!="merge" {print $1}' | sort -u | paste -sd, -)
               if [ -n "$fails" ]; then echo "::error::PR #$pr head $sha 存在失败检查: $fails，不自动合入"; return 1; fi
               pend=$(printf '%s\n' "$crs" | awk -F'\t' '$2!="completed" {print $1}' | sort -u)
               blocking=""

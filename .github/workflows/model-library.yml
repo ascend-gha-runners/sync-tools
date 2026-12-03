@@ -448,7 +448,10 @@ jobs:
                 esac
               done <<< "$pend"
               if [ -n "${blocking// /}" ]; then echo "等待外部检查完成:$blocking (${t}s)"; sleep 15; t=$((t+15)); continue; fi
-              if [ "$ms" = "clean" ] || [ "$ms" = "behind" ] || [ "$ms" = "has_hooks" ]; then
+              # unstable = head 上有历史失败 check-run（如上一 attempt 的 merge
+              # job 自己），但上面的 fails 已按“每个 name 最新一条”判定为空；
+              # 不放开的话，失败过一次的 PR 永远等不到 clean，只能超时人工合入。
+              if [ "$ms" = "clean" ] || [ "$ms" = "behind" ] || [ "$ms" = "has_hooks" ] || [ "$ms" = "unstable" ]; then
                 if gh pr merge "$pr" --repo "$REPO" --squash; then echo "merged PR #$pr (sha=$sha ms=$ms)"; return 0; fi
                 if [ "$(gh api "repos/$REPO/pulls/$pr" --jq .merged 2>/dev/null)" = "true" ]; then echo "PR #$pr 已被并发合入"; return 0; fi
                 echo "merge 调用失败（可能 head 刚移动），重试"

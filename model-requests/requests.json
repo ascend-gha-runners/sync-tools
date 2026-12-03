@@ -153,5 +153,88 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800i-8-cn12-001",
+    "auth_secret": "none",
+    "models": [],
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K-in1007616-bs16-prefix0-qwen"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K-in3500-bs2800"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix0_in16384_bs200_qwen"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix0_in32768_bs100_qwen"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix0_in65536_bs100_qwen"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix0_in65536_bs400_deepseek"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix90_in131072_bs100_qwen"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix90_in32768_bs1000_qwen"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix90_in32768_bs128_qwen"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix90_in32768_bs128_qwen_prefix"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix90_in65536_bs1000_qwen"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "aime2025"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "gpqa"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "textvqa-lite"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "textvqa-perf-1080p"
+      }
+    ]
   }
 ]

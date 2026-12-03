@@ -42,7 +42,19 @@ check() { # $1 kind, $2 json file
       fi
     fi
     [ -n "$found" ] && sz=$(du -sb "$found" 2>/dev/null | cut -f1)
-    if [ -n "$found" ] && [ "${sz:-0}" -gt 1000000 ]; then
+    # 数据集不能套用模型的 1MB 大小闸：aime2025 只有 12KB jsonl、
+    # GSM8K_prefix90_in32768_bs128_qwen_prefix 只有 107KB，都是合法数据。
+    # 魔搭是扁平文件布局，改为排除 README/.gitattributes/.mdl/.msc/.mv 等
+    # 元数据后仍有内容才算落盘（空壳目录才会红）；HF 缓存布局保持 1MB 不变。
+    local min=1000000
+    if [ -n "$found" ] && [ "$kind" = dataset ] && [ "$plat" = "modelscope" ]; then
+      sz=$(find "$found" -type f \
+             ! -name 'README*' ! -name '.git*' \
+             ! -name '.mdl' ! -name '.msc' ! -name '.mv' \
+             -printf '%s\n' 2>/dev/null | awk '{s+=$1} END{print s+0}')
+      min=1
+    fi
+    if [ -n "$found" ] && [ "${sz:-0}" -ge "$min" ]; then
       rows="${rows}| ${kind} | ${org}/${name} | ✅ ${sz} B |\n"
     else
       rows="${rows}| ${kind} | ${org}/${name} | ❌ 未落盘（请用 model library dispatch 补下） |\n"

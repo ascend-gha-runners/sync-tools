@@ -31,24 +31,54 @@ jobs:
           FAST=.github/workflows/config/fast-sync.json
           CFG=.github/workflows/config/image-sync.json
 
-          # 非空、全字符串、无重复
-          if ! jq -e 'type == "array" and length > 0 and all(type == "string") and (length == (unique | length))' "$FAST" > /dev/null; then
-            echo "ERROR: $FAST 必须是非空、无重复的字符串数组："
+          if [ ! -s "$FAST" ]; then
+            echo "ERROR: $FAST 不存在或为空"
+            exit 1
+          fi
+
+          # 结构：非空数组；每项 {src, dest, lane: 非空字符串,
+          # tag_filter?/tag_exclude?: 非空合法正则}；lane 名全局唯一（lane 名
+          # 即并发组名与 job 名）
+          if ! jq -e '
+            type == "array" and length > 0
+            and all(type == "object"
+                    and (.src | type == "string" and length > 0)
+                    and (.dest | type == "string" and length > 0)
+                    and (.lane | type == "string" and length > 0))
+            and all(
+                 (has("tag_filter") and (.tag_filter | type == "string" and length > 0))
+                 or (has("tag_filter") | not)
+               )
+            and all(
+                 (has("tag_exclude") and (.tag_exclude | type == "string" and length > 0))
+                 or (has("tag_exclude") | not)
+               )
+            and ((map(.lane) | length) == (map(.lane) | unique | length))
+            and ([.[] | select(has("tag_filter"))
+                  | .tag_filter as $re
+                  | try ("x" | test($re) | true) catch false] | all)
+            and ([.[] | select(has("tag_exclude"))
+                  | .tag_exclude as $re
+                  | try ("x" | test($re) | true) catch false] | all)
+          ' "$FAST" > /dev/null; then
+            echo "ERROR: $FAST 结构不合法（每项应为 {src, dest, lane: string, tag_filter?: 合法正则, tag_exclude?: 合法正则}，lane 不得重复）："
             jq -c . "$FAST" || true
             exit 1
           fi
 
-          # 每个快同步 src 必须存在于 image-sync.json：条目被删/改名时，
-          # sync-hk-fast.yml 的 matrix 会静默缩小、镜像退回小时级，这里在
-          # PR 时就把它变红
-          MISSING=$(jq -rn --slurpfile fast "$FAST" --slurpfile cfg "$CFG" \
-            '[$fast[0][] | select(. as $s | (($cfg[0] | map(.src)) | index($s) | not))] | join("\n")')
+          # 每个快同步 lane 的 (src,dest) 必须在 image-sync.json 中精确存在
+          # （src+dest 都匹配）：条目被删/改名时快环会静默失效、镜像退回
+          # 小时级，这里在 PR 时就把它变红
+          MISSING=$(jq -rn --slurpfile fast "$FAST" --slurpfile cfg "$CFG" '
+            [ $fast[0][] | . as $e
+              | select(($cfg[0] | any(.src == $e.src and .dest == $e.dest)) | not)
+              | "\(.lane): \(.src) → \(.dest)" ] | join("\n")')
           if [ -n "$MISSING" ]; then
-            echo "ERROR: fast-sync.json 里的 src 在 image-sync.json 中不存在（被删除或改名？）："
+            echo "ERROR: fast-sync.json 里的 lane 的 (src,dest) 在 image-sync.json 中不存在（被删除或改名？）："
             echo "$MISSING"
             exit 1
           fi
-          echo "fast-sync.json: $(jq -c . "$FAST") — 全部存在于 image-sync.json"
+          echo "fast-sync.json lanes: $(jq -c 'map(.lane)' "$FAST") — (src,dest) 全部精确存在于 image-sync.json"
 
       - name: Validate projects-clusters.json schema
         run: |

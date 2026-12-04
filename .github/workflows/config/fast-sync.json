@@ -1,4 +1,20 @@
 [
-  "swr.cn-north-12.myhuaweicloud.com/atlas_inference/cann",
-  "quay.io/ascend-ci/vllm-ascend"
+  {
+    "src": "swr.cn-north-12.myhuaweicloud.com/atlas_inference/cann",
+    "dest": "swr.ap-southeast-1.myhuaweicloud.com/base_image/ascend-ci/atlas_inference/cann",
+    "lane": "cann-910b-ubuntu",
+    "tag_filter": "910b-ubuntu"
+  },
+  {
+    "src": "swr.cn-north-12.myhuaweicloud.com/atlas_inference/cann",
+    "dest": "swr.ap-southeast-1.myhuaweicloud.com/base_image/ascend-ci/atlas_inference/cann",
+    "lane": "cann-rest",
+    "tag_exclude": "910b-ubuntu"
+  },
+  {
+    "src": "quay.io/ascend-ci/vllm-ascend",
+    "dest": "swr.ap-southeast-1.myhuaweicloud.com/base_image/ascend-ci/vllm-ascend/vllm-ascend",
+    "lane": "vllm-ascend-lint",
+    "tag_filter": "^lint$"
+  }
 ]

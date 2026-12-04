@@ -2,25 +2,4227 @@
   "models": [
     {
       "platform": "huggingface",
+      "organization": "Alibaba-NLP",
+      "model_name": "gte-Qwen2-1.5B-instruct",
+      "local_revision": "a9af15a6372d7d6b25e9fb07c2ccb9e1fe645644",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778743431
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Alibaba-NLP",
+      "model_name": "gte-modernbert-base",
+      "local_revision": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878443
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Alibaba-NLP",
+      "model_name": "gte-multilingual-base",
+      "local_revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878319
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Alibaba-NLP",
+      "model_name": "gte-multilingual-reranker-base",
+      "local_revision": "8215cf04918ba6f7b6a62bb44238ce2953d8831c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878863
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Alibaba-NLP",
+      "model_name": "gte-reranker-modernbert-base",
+      "local_revision": "f7481e6055501a30fb19d090657df9ec1f79ab2c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878719
+    },
+    {
+      "platform": "huggingface",
+      "organization": "AngelSlim",
+      "model_name": "Qwen3-8B_eagle3",
+      "local_revision": "9629dfce7a4a10564dd48d3e5485c3976095653c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795835520
+    },
+    {
+      "platform": "huggingface",
+      "organization": "BAAI",
+      "model_name": "bge-base-en",
+      "local_revision": "b737bf5dcc6ee8bdc530531266b4804a5d77b5d8",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784090455
+    },
+    {
+      "platform": "huggingface",
+      "organization": "BAAI",
+      "model_name": "bge-base-en-v1.5",
+      "local_revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788698241
+    },
+    {
+      "platform": "huggingface",
+      "organization": "BAAI",
+      "model_name": "bge-code-v1",
+      "local_revision": "bd67852057c5d7ddcc7b8234d9d6c410117ed851",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776681929
+    },
+    {
+      "platform": "huggingface",
+      "organization": "BAAI",
+      "model_name": "bge-m3",
+      "local_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784091046
+    },
+    {
+      "platform": "huggingface",
+      "organization": "BAAI",
+      "model_name": "bge-multilingual-gemma2",
+      "local_revision": "8365500e19bc804136f4ad12c2494430239a2d72",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781169913
+    },
+    {
+      "platform": "huggingface",
+      "organization": "BAAI",
+      "model_name": "bge-reranker-base",
+      "local_revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784090662
+    },
+    {
+      "platform": "huggingface",
+      "organization": "BAAI",
+      "model_name": "bge-reranker-v2-gemma",
+      "local_revision": "1787044f8b6fb740a9de4557c3a12377f84d9e17",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781169802
+    },
+    {
+      "platform": "huggingface",
+      "organization": "BAAI",
+      "model_name": "bge-reranker-v2-m3",
+      "local_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1775707095
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ByteDance-Seed",
+      "model_name": "Seed-OSS-36B-Instruct",
+      "local_revision": "497f1dca95ebdec98e41d517b9f060ee753c902f",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773721721
+    },
+    {
+      "platform": "huggingface",
+      "organization": "EpochEcho",
+      "model_name": "qwen2.5-3b-vl-lora-vision-connector",
+      "local_revision": "861cbedcccad1861ee0f430ea951372148a8d97c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781239948
+    },
+    {
+      "platform": "huggingface",
+      "organization": "EpochEcho",
+      "model_name": "qwen3-4b-vl-lora-vision-connector",
+      "local_revision": "32e223fc7950ea5d873b19d2bdac85ef3fc670b7",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781240216
+    },
+    {
+      "platform": "huggingface",
+      "organization": "FacebookAI",
+      "model_name": "roberta-base",
+      "local_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788698408
+    },
+    {
+      "platform": "huggingface",
+      "organization": "HCompany",
+      "model_name": "Holo2-4B",
+      "local_revision": "44b125965ebefea6c04958f972a0219cff36e90d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1775545590
+    },
+    {
+      "platform": "huggingface",
+      "organization": "HuggingFaceH4",
+      "model_name": "zephyr-7b-beta",
+      "local_revision": "892b3d7a7b1cf10c7a701c60881cd93df615734c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1780912689
+    },
+    {
+      "platform": "huggingface",
+      "organization": "HuggingFaceM4",
+      "model_name": "Idefics3-8B-Llama3",
+      "local_revision": "fddb4ff79181e55a994674777e06cd5456ce3dc3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1777802196
+    },
+    {
+      "platform": "huggingface",
+      "organization": "HuggingFaceTB",
+      "model_name": "SmolLM2-135M-Instruct",
+      "local_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778742838
+    },
+    {
+      "platform": "huggingface",
+      "organization": "HuggingFaceTB",
+      "model_name": "SmolVLM-256M-Instruct",
+      "local_revision": "7e3e67edbbed1bf9888184d9df282b700a323964",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784090675
+    },
+    {
+      "platform": "huggingface",
+      "organization": "HuggingFaceTB",
+      "model_name": "SmolVLM2-2.2B-Instruct",
+      "local_revision": "482adb537c021c86670beed01cd58990d01e72e4",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1777802503
+    },
+    {
+      "platform": "huggingface",
+      "organization": "JackFram",
+      "model_name": "llama-160m",
+      "local_revision": "aca9b687d1425f863dcf5de9a4c96e3fe36266dd",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778574847
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Jackmin108",
+      "model_name": "Qwen3-0.6B-Meow-LoRA",
+      "local_revision": "59211b2429f98839b7f46972e050d94bf98c5ec7",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778746982
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Jackmin108",
+      "model_name": "Qwen3-0.6B-Woof-LoRA",
+      "local_revision": "de7747c2a61dfaa9fa3267650e352dc4062aa90e",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778746982
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Kwai-Keye",
+      "model_name": "Keye-VL-8B-Preview",
+      "local_revision": "3d3f8accda3e8ef161249b23672f777215878105",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779088004
+    },
+    {
+      "platform": "huggingface",
+      "organization": "LiquidAI",
+      "model_name": "LFM2.5-1.2B-Instruct",
+      "local_revision": "6314d2b7cf28a6ae9de9d3e77dcfcd9c9f281c77",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1780993216
+    },
+    {
+      "platform": "huggingface",
+      "organization": "MiniMaxAI",
+      "model_name": "MiniMax-H3",
+      "local_revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486097
+    },
+    {
+      "platform": "huggingface",
+      "organization": "MiniMaxAI",
+      "model_name": "MiniMax-H3-Image",
+      "local_revision": "8ced60068623def5b74b4d10558117cb61d6482d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795511704
+    },
+    {
+      "platform": "huggingface",
+      "organization": "MiniMaxAI",
+      "model_name": "MiniMax-M2",
+      "local_revision": "757303d492a50514c312788b5247a4f696a4c6a3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716791
+    },
+    {
+      "platform": "huggingface",
+      "organization": "MiniMaxAI",
+      "model_name": "MiniMax-VL-01",
+      "local_revision": "308b79934be140a43a0fb80f82b4e20d0ebe3cb8",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773715521
+    },
+    {
+      "platform": "huggingface",
+      "organization": "MiniMaxAi",
+      "model_name": "MiniMax-M1-40k",
+      "local_revision": "2d1d1c2f00c97fc1245bfce7648649b76e0a8e6e",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773721597
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ModernVBERT",
+      "model_name": "colmodernvbert-merged",
+      "local_revision": "60a93ba873c2e6db2aa4f4f509f9265068225c14",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1780991996
+    },
+    {
+      "platform": "huggingface",
+      "organization": "MrLight",
+      "model_name": "dse-qwen2-2b-mrl-v1",
+      "local_revision": "3fde4464ea72da2a863ed8fa51f0f1b8045f0426",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778744075
+    },
+    {
+      "platform": "huggingface",
+      "organization": "NousResearch",
+      "model_name": "Hermes-3-Llama-3.1-8B",
+      "local_revision": "896ea440e5a9e6070e3d8a2774daf2b481ab425b",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778574339
+    },
+    {
+      "platform": "huggingface",
+      "organization": "OpenGVLab",
+      "model_name": "InternVL2-2B",
+      "local_revision": "e4f6747bd20f139e637642c6a058c6bd00b36919",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773715200
+    },
+    {
+      "platform": "huggingface",
+      "organization": "OpenMOSS-Team",
+      "model_name": "MOSS-Audio-Tokenizer-v2",
+      "local_revision": "f6e20e543b33d2c252a7ef71bdf8aa71e5ff9169",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795066431
+    },
+    {
+      "platform": "huggingface",
+      "organization": "OpenMOSS-Team",
+      "model_name": "MOSS-Image-Base",
+      "local_revision": "85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795065596
+    },
+    {
+      "platform": "huggingface",
+      "organization": "OpenMOSS-Team",
+      "model_name": "MOSS-Image-SFT",
+      "local_revision": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795065860
+    },
+    {
+      "platform": "huggingface",
+      "organization": "OpenMOSS-Team",
+      "model_name": "MOSS-TTS-Local-Transformer-v1.5",
+      "local_revision": "be7766a6735b98bd793f7c79fb720b4d0f5d13b8",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795066127
+    },
+    {
+      "platform": "huggingface",
+      "organization": "OpenSearch-AI",
+      "model_name": "Ops-Colqwen3-4B",
+      "local_revision": "e9046ac9487626e3963f20e522dab882ac6d9ba6",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776685011
+    },
+    {
+      "platform": "huggingface",
       "organization": "Qwen",
-      "model_name": "Qwen3-0.6B"
+      "model_name": "Qwen-Image-2.1",
+      "local_revision": "790c92633540aa0cb11d9abf19eb46d861714758",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1790232526
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen-Image-2.1-Turbo",
+      "local_revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795064880
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen-Image-Edit",
+      "local_revision": "ac7f9318f633fc4b5778c59367c8128225f1e3de",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486102
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen-Image-Edit-2511",
+      "local_revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486103
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen-VL",
+      "local_revision": "0547ed36a86561e2e42fecec8fd0c4f6953e33c4",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773721306
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen-VL-Chat",
+      "local_revision": "f57cfbd358cb56b710d963669ad1bcfb44cdcdd8",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781591167
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen2-0.5B-Instruct",
+      "local_revision": "c540970f9e29518b1d8f06ab8b24cba66ad77b6d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716260
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen2-1.5B-Instruct",
+      "local_revision": "ba1cf1846d7df0a0591d6c00649f57e798519da8",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1787629435
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen2-Audio-7B-Instruct",
+      "local_revision": "0a095220c30b7b31434169c3086508ef3ea5bf0a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784861184
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen2-VL-2B-Instruct",
+      "local_revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784861343
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-0.5B-Instruct",
+      "local_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1769589140
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-1.5B-Instruct",
+      "local_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1785810360
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-Math-PRM-7B",
+      "local_revision": "0610740060112df12585d00a1c5f4624d2f59051",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778743816
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-Omni-3B",
+      "local_revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784962856
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-VL-3B-Instruct",
+      "local_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784962852
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-0.6B",
+      "local_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788697845
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-1.7B",
+      "local_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784962585
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-30B-A3B",
+      "local_revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779088155
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-32B",
+      "local_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778575459
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-4B",
+      "local_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773666258
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-4B-Instruct-2507",
+      "local_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795542282
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-4B-Thinking-2507",
+      "local_revision": "768f209d9ea81521153ed38c47d515654e938aea",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716982
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-8B",
+      "local_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778741352
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-Coder-30B-A3B-Instruct-FP8",
+      "local_revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773721682
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-Embedding-0.6B",
+      "local_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784963638
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-ForcedAligner-0.6B",
+      "local_revision": "c7cbfc2048c462b0d63a45797104fc9db3ad62b7",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778744526
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-Reranker-0.6B",
+      "local_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878019
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-TTS-12Hz-1.7B-Base",
+      "local_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486105
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "local_revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486106
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "local_revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486107
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-VL-2B-Instruct",
+      "local_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1787629701
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-VL-4B-Instruct",
+      "local_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781240303
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-VL-Reranker-2B",
+      "local_revision": "4bd860ac4f15ad1897a214615cccc700f8f71818",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778744943
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3.5-0.8B",
+      "local_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778493431
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3.5-397B-A17B",
+      "local_revision": "8472618112abcbd45acbcdc58436aff4233c23f7",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1777205005
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3.5-4B",
+      "local_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788697204
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Rami",
+      "model_name": "multi-label-class-classification-on-github-issues",
+      "local_revision": "2d82089b480c5777b50f2d38c4949476641c5610",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778407447
+    },
+    {
+      "platform": "huggingface",
+      "organization": "RedHatAI",
+      "model_name": "Qwen3-8B-speculator.eagle3",
+      "local_revision": "fd764ef90af0f1f27b7d209ba70a25af54e73bd0",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1771053834
+    },
+    {
+      "platform": "huggingface",
+      "organization": "RedHatAI",
+      "model_name": "Qwen3.6-35B-A3B-speculator.dspark",
+      "local_revision": "53814b238c3a6ce5f332066a6bedb9d179777ede",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1789455399
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Salesforce",
+      "model_name": "Llama-xLAM-2-8B-fc-r",
+      "local_revision": "a0efe39a575ef33d1d233cb2e799ae053b636c0e",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773721756
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Snowflake",
+      "model_name": "snowflake-arctic-embed-l-v2.0",
+      "local_revision": "ac6544c8a46e00af67e330e85a9028c66b8cfd9a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878502
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Snowflake",
+      "model_name": "snowflake-arctic-embed-m-long",
+      "local_revision": "92d97331f1f4b6a366c1f161354b9f3390cc219f",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878293
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Snowflake",
+      "model_name": "snowflake-arctic-embed-m-v1.5",
+      "local_revision": "e58a8f756156a1293d763f17e3aae643474e9b8a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781169581
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Snowflake",
+      "model_name": "snowflake-arctic-embed-m-v2.0",
+      "local_revision": "95c2741480856aa9666782eb4afe11959938017f",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878661
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Snowflake",
+      "model_name": "snowflake-arctic-embed-xs",
+      "local_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878191
+    },
+    {
+      "platform": "huggingface",
+      "organization": "TIGER-Lab",
+      "model_name": "VLM2Vec-Full",
+      "local_revision": "a0dcd8153e2563f1b39d80ae9afd71a4394773fb",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878374
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Team-ACE",
+      "model_name": "ToolACE-8B",
+      "local_revision": "e9ee4e01673919f5e291fbc37be31643f330b20c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778575177
+    },
+    {
+      "platform": "huggingface",
+      "organization": "TinyLlama",
+      "model_name": "TinyLlama-1.1B-Chat-v1.0",
+      "local_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784090777
+    },
+    {
+      "platform": "huggingface",
+      "organization": "TitanML",
+      "model_name": "tiny-mixtral",
+      "local_revision": "40b934a7efa1bf6732ba19ed7a97956c201fd775",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784860745
+    },
+    {
+      "platform": "huggingface",
+      "organization": "TomoroAI",
+      "model_name": "tomoro-colqwen3-embed-4b",
+      "local_revision": "bf790bd8780b098b86453444632a184bb770be1a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776684939
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Wan-AI",
+      "model_name": "Wan2.2-I2V-A14B",
+      "local_revision": "206a9ee1b7bfaaf8f7e4d81335650533490646a3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778553325
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Wan-AI",
+      "model_name": "Wan2.2-I2V-A14B-Diffusers",
+      "local_revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486253
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Wan-AI",
+      "model_name": "Wan2.2-T2V-A14B-Diffusers",
+      "local_revision": "5be7df9619b54f4e2667b2755bc6a756675b5cd7",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1790238439
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ai21labs",
+      "model_name": "Jamba-tiny-dev",
+      "local_revision": "ed303361004ac875426a61675edecf8e9d976882",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773721519
+    },
+    {
+      "platform": "huggingface",
+      "organization": "allenai",
+      "model_name": "OLMoE-1B-7B-0924",
+      "local_revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784963155
+    },
+    {
+      "platform": "huggingface",
+      "organization": "allenai",
+      "model_name": "Olmo-3-7B-Think",
+      "local_revision": "d97e442d7cc678210054dbcc9b440894d62c89a4",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1782645361
+    },
+    {
+      "platform": "huggingface",
+      "organization": "allenai",
+      "model_name": "dolma2-tokenizer",
+      "local_revision": "5292e5d6c0f40b67cc765fe41bec991cf4345b5c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716908
+    },
+    {
+      "platform": "huggingface",
+      "organization": "amd",
+      "model_name": "PARD-Llama-3.2-1B",
+      "local_revision": "7b4425f65253a5171bcd757b608b105cf9293391",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1772789612
+    },
+    {
+      "platform": "huggingface",
+      "organization": "answerdotai",
+      "model_name": "answerai-colbert-small-v1",
+      "local_revision": "c72aa89bc61afdd85373643f3a1a75b2aad6e0fe",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779692897
+    },
+    {
+      "platform": "huggingface",
+      "organization": "athrael-soju",
+      "model_name": "colqwen3.5-4.5B-v3",
+      "local_revision": "a074904b2eb8b253684c93ad0f8f73de25f51835",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1786964479
+    },
+    {
+      "platform": "huggingface",
+      "organization": "baidu",
+      "model_name": "ERNIE-4.5-21B-A3B-Thinking",
+      "local_revision": "4341bb42644d5422859509fa25d41544c57181f8",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716546
+    },
+    {
+      "platform": "huggingface",
+      "organization": "charent",
+      "model_name": "self_cognition_Alice",
+      "local_revision": "e260d821b644cbb6ac323189a3ca8b3f9d8bc8a1",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784962894
+    },
+    {
+      "platform": "huggingface",
+      "organization": "charent",
+      "model_name": "self_cognition_Bob",
+      "local_revision": "b752160d857465255e226a1b8a673a81ec832256",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784962895
+    },
+    {
+      "platform": "huggingface",
+      "organization": "cross-encoder",
+      "model_name": "ms-marco-MiniLM-L-6-v2",
+      "local_revision": "c5ee24cb16019beea0893ab7796b1df96625c6b8",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778744972
+    },
+    {
+      "platform": "huggingface",
+      "organization": "cross-encoder",
+      "model_name": "ms-marco-TinyBERT-L-2-v2",
+      "local_revision": "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778743749
+    },
+    {
+      "platform": "huggingface",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-OCR",
+      "local_revision": "9f30c71f441d010e5429c532364a86705536c53a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776309244
+    },
+    {
+      "platform": "huggingface",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "local_revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1785810611
+    },
+    {
+      "platform": "huggingface",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V2-Lite-Chat",
+      "local_revision": "85864749cd611b4353ce1decdb286193298f64c7",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779088124
+    },
+    {
+      "platform": "huggingface",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V3",
+      "local_revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773721303
+    },
+    {
+      "platform": "huggingface",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V3.1",
+      "local_revision": "c0781d039fb7a1ba2abc4add0bdc293e92d2b8db",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716518
+    },
+    {
+      "platform": "huggingface",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V3.2",
+      "local_revision": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778575315
+    },
+    {
+      "platform": "huggingface",
+      "organization": "deepseek-ai",
+      "model_name": "dspark_qwen3_8b_block7",
+      "local_revision": "03326e5043815da1f81b109078b2889737c26017",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795835520
+    },
+    {
+      "platform": "huggingface",
+      "organization": "distilbert",
+      "model_name": "distilgpt2",
+      "local_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778741207
+    },
+    {
+      "platform": "huggingface",
+      "organization": "facebook",
+      "model_name": "opt-125m",
+      "local_revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788697781
+    },
+    {
+      "platform": "huggingface",
+      "organization": "fishaudio",
+      "model_name": "drama-3",
+      "local_revision": "78e5ab79e49aa9a25abe8799eff2c4d73a1c3216",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795067960
+    },
+    {
+      "platform": "huggingface",
+      "organization": "google",
+      "model_name": "gemma-4-E2B-it",
+      "local_revision": "b324173c7d5721c2baba7f3b17b3b9b3d34ab1e9",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778575235
+    },
+    {
+      "platform": "huggingface",
+      "organization": "google",
+      "model_name": "siglip-base-patch16-224",
+      "local_revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781242056
+    },
+    {
+      "platform": "huggingface",
+      "organization": "google",
+      "model_name": "siglip-so400m-patch14-384",
+      "local_revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781169408
+    },
+    {
+      "platform": "huggingface",
+      "organization": "google",
+      "model_name": "siglip2-base-patch16-224",
+      "local_revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781242154
+    },
+    {
+      "platform": "huggingface",
+      "organization": "google",
+      "model_name": "siglip2-giant-opt-patch16-384",
+      "local_revision": "a713301b217d38485fb2204c808367d10bc3cc40",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781242294
+    },
+    {
+      "platform": "huggingface",
+      "organization": "hmellor",
+      "model_name": "Ilama-3.2-1B",
+      "local_revision": "923c85f0b1c189d68905dd2f6949590b2a5d2016",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784963019
+    },
+    {
+      "platform": "huggingface",
+      "organization": "hmellor",
+      "model_name": "tiny-random-Gemma2ForCausalLM",
+      "local_revision": "7551e53abee9dd16896a86847cd137cbfe41764f",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784963543
+    },
+    {
+      "platform": "huggingface",
+      "organization": "hmellor",
+      "model_name": "tiny-random-LlamaForCausalLM",
+      "local_revision": "9408c553e5c189a7dcdc5a5dbd2feb476b061759",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779075873
+    },
+    {
+      "platform": "huggingface",
+      "organization": "hunyuanvideo-community",
+      "model_name": "HunyuanVideo-1.5-Diffusers-480p_i2v",
+      "local_revision": "5a700ee883ff4c1b3d887ec4188755a7a5e2f698",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486094
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm-granite",
+      "model_name": "granite-3.0-8b-instruct",
+      "local_revision": "5af56291a1c6ca9056df597aab0cff53edabddb0",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778574694
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm-granite",
+      "model_name": "granite-3.1-8b-instruct",
+      "local_revision": "4009206d5fc95d2e65a7b7633e159d6e97e25d35",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778574854
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm-granite",
+      "model_name": "granite-3.3-8b-rag-agent-lib",
+      "local_revision": "0a3d5bd860543db5881222498bf1a3899548f8e6",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788697713
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm-granite",
+      "model_name": "granite-4.0-h-tiny",
+      "local_revision": "791e0d3d28c86e106c9b6e0b4cecdee0375b6124",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778576168
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm-nasa-geospatial",
+      "model_name": "Prithvi-EO-2.0-300M",
+      "local_revision": "9eb1b1102806593963daa333bcc491b1c6f8562f",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776682860
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm-nasa-geospatial",
+      "model_name": "Prithvi-EO-2.0-300M-BurnScars",
+      "local_revision": "a3f2c410e45b8ac7417976614528a872f024d831",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1787630183
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm-nasa-geospatial",
+      "model_name": "Prithvi-EO-2.0-300M-TL",
+      "local_revision": "63adbd39c271da4c42f447e69b1a7c91a338cdc9",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776682712
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm-nasa-geospatial",
+      "model_name": "Prithvi-EO-2.0-300M-TL-Sen1Floods11",
+      "local_revision": "918b9f140bb1783716664a2421ea3253d806017d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1787630081
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm-research",
+      "model_name": "PowerMoE-3b",
+      "local_revision": "13fcb5a98001438bed01cf1ac4b423751dc4c2ea",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779077042
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm",
+      "model_name": "PowerLM-3b",
+      "local_revision": "38a624db4c8c9dd15d8bfb51845b7b177348e104",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778743284
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ibm",
+      "model_name": "PowerMoE-3b",
+      "local_revision": "13fcb5a98001438bed01cf1ac4b423751dc4c2ea",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778743557
+    },
+    {
+      "platform": "huggingface",
+      "organization": "inference-optimization",
+      "model_name": "DeepSeek-V3-debug-empty",
+      "local_revision": "2964991b63ddf7f0e97d7aad5bc3824f9679e590",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778551927
+    },
+    {
+      "platform": "huggingface",
+      "organization": "inference-optimization",
+      "model_name": "DeepSeek-V3-debug-empty-NVFP4A16",
+      "local_revision": "61a2bfeafd8c7ec0c5290f75a1f2b668121189ce",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778410313
+    },
+    {
+      "platform": "huggingface",
+      "organization": "inference-optimization",
+      "model_name": "Qwen3-0.6B-W4A16-G128",
+      "local_revision": "57557704d4af029b6bfd31db4533d9776d00a1fa",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778410124
+    },
+    {
+      "platform": "huggingface",
+      "organization": "internlm",
+      "model_name": "internlm2-1_8b-reward",
+      "local_revision": "25f3593492ab4625ce00fce8c5e67802d6e702ca",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781169720
+    },
+    {
+      "platform": "huggingface",
+      "organization": "internlm",
+      "model_name": "internlm2_5-7b-chat",
+      "local_revision": "eb72b541689b0432dade0435feb339b89fdd39ff",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778575021
+    },
+    {
+      "platform": "huggingface",
+      "organization": "intfloat",
+      "model_name": "e5-mistral-7b-instruct",
+      "local_revision": "d62cc4417be0e3289c03dd459d1ef2d137e2554e",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781170167
+    },
+    {
+      "platform": "huggingface",
+      "organization": "intfloat",
+      "model_name": "e5-small",
+      "local_revision": "e272f3049e853b47cb5ca3952268c6662abda68f",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784090817
+    },
+    {
+      "platform": "huggingface",
+      "organization": "intfloat",
+      "model_name": "multilingual-e5-base",
+      "local_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788698328
+    },
+    {
+      "platform": "huggingface",
+      "organization": "intfloat",
+      "model_name": "multilingual-e5-small",
+      "local_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1785809572
+    },
+    {
+      "platform": "huggingface",
+      "organization": "istupakov",
+      "model_name": "silero-vad-onnx",
+      "local_revision": "8b14476858ef240c50b3884bb38cc67290c1cc70",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795511703
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jason9693",
+      "model_name": "Qwen2.5-1.5B-apeach",
+      "local_revision": "615164d42ef211cb774910cafe5fbc63872366d6",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781239023
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jeeejeee",
+      "model_name": "baichuan-7b-lora-zero-regex",
+      "local_revision": "68f6fe7edce0bc0558ac0a639a511d8403693642",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778407106
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jeeejeee",
+      "model_name": "baichuan7b-text2sql-spider",
+      "local_revision": "f47fc8dda98ace35bd610e353fe296c8a8ca0615",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778407105
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jeeejeee",
+      "model_name": "baichuan7b-zero-init",
+      "local_revision": "9fd014b66d6901063775eee15f3c9afca13cc825",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778407106
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jeeejeee",
+      "model_name": "chatglm3-text2sql-spider",
+      "local_revision": "40b67199857e644fe10260b9b3366d1203065c63",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781239250
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jeeejeee",
+      "model_name": "llama32-3b-text2sql-spider",
+      "local_revision": "1e3fef0ffed915a4fde79c9876c1bc1184fbc59b",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778407157
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jeeejeee",
+      "model_name": "minicpmv25-lora-pokemon",
+      "local_revision": "296306db55088bb7c01a72e4ceebfdf32c77279d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1775717781
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jeeejeee",
+      "model_name": "qwen2-vl-lora-pokemon",
+      "local_revision": "c7df8140261e092a1802a380562d3dc482703a19",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781239140
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jeeejeee",
+      "model_name": "qwen25-vl-lora-pokemon",
+      "local_revision": "2d1df9ebe70faf298f9606f357cf869c5569c2ee",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781239638
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jeeejeee",
+      "model_name": "qwen3-moe-text2sql-spider",
+      "local_revision": "9050939c74933cc1f7c8b5fa796082a9d6496b61",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1783588680
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jekunz",
+      "model_name": "smollm-135m-lora-fineweb-faroese",
+      "local_revision": "e55c7de03389189dcf52a0c27360984eb1eda675",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778742780
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jinaai",
+      "model_name": "jina-colbert-v2",
+      "local_revision": "4552c4dc1ffd7d7a635b6a41a1077fe9c9cdd974",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784861736
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jinaai",
+      "model_name": "jina-embeddings-v3",
+      "local_revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1787015921
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jinaai",
+      "model_name": "jina-embeddings-v5-text-nano",
+      "local_revision": "8a7f00aac812071b69403df470f1038ec85f8925",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1787016256
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jinaai",
+      "model_name": "jina-embeddings-v5-text-small",
+      "local_revision": "dd76d535f5447ca3897a9c893fb1e612ead98192",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1787016048
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jinaai",
+      "model_name": "jina-reranker-v2-base-multilingual",
+      "local_revision": "9cfeff2df7d40d1b78e75e5e9cebec92a99813c9",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1787016358
+    },
+    {
+      "platform": "huggingface",
+      "organization": "jinaai",
+      "model_name": "jina-reranker-v3",
+      "local_revision": "10fb694fc21f7a710a563ff1eb977a460f3868e4",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778748703
+    },
+    {
+      "platform": "huggingface",
+      "organization": "lightonai",
+      "model_name": "GTE-ModernColBERT-v1",
+      "local_revision": "cbbe53366e564450558f5e639dd499171f127538",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776682055
+    },
+    {
+      "platform": "huggingface",
+      "organization": "llamafactory",
+      "model_name": "tiny-random-Llama-3",
+      "local_revision": "bf2a2e3bf199ad2ee96f02a3c00246c608db22a8",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795541708
+    },
+    {
+      "platform": "huggingface",
+      "organization": "llamafactory",
+      "model_name": "tiny-random-Llama-3-pissa",
+      "local_revision": "f31bc15d8ed2d9097160cdad2d14d9f9fb5382d5",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795542143
+    },
+    {
+      "platform": "huggingface",
+      "organization": "llamafactory",
+      "model_name": "tiny-random-qwen3",
+      "local_revision": "81d6f5f5e05ed53ea8a1d19431266a486e46bbd8",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795542246
+    },
+    {
+      "platform": "huggingface",
+      "organization": "llava-hf",
+      "model_name": "LLaVA-NeXT-Video-7B-hf",
+      "local_revision": "f417d9edeb69a9eaa88283780332d00ce3c66593",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1785810552
+    },
+    {
+      "platform": "huggingface",
+      "organization": "llava-hf",
+      "model_name": "llava-1.5-7b-hf",
+      "local_revision": "b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784861211
+    },
+    {
+      "platform": "huggingface",
+      "organization": "llava-hf",
+      "model_name": "llava-onevision-qwen2-0.5b-ov-hf",
+      "local_revision": "74dd0bf867a4cda7950c17663794267c60cf4b40",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778746658
+    },
+    {
+      "platform": "huggingface",
+      "organization": "llava-hf",
+      "model_name": "llava-v1.6-mistral-7b-hf",
+      "local_revision": "2424fdd47412fccc66d91719126b420e9fbd7065",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716172
+    },
+    {
+      "platform": "huggingface",
+      "organization": "meta-llama",
+      "model_name": "Llama-3.2-3B-Instruct",
+      "local_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778574441
+    },
+    {
+      "platform": "huggingface",
+      "organization": "microsoft",
+      "model_name": "Phi-3.5-vision-instruct",
+      "local_revision": "12b77fb40b63a2c73c68243d3f767aab688a1b2a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784860958
+    },
+    {
+      "platform": "huggingface",
+      "organization": "microsoft",
+      "model_name": "Phi-4-multimodal-instruct",
+      "local_revision": "93f923e1a7727d1c4f446756212d9d3e8fcc5d81",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781239516
+    },
+    {
+      "platform": "huggingface",
+      "organization": "microsoft",
+      "model_name": "wavlm-base-plus",
+      "local_revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486096
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mistralai",
+      "model_name": "Magistral-Small-2509",
+      "local_revision": "a31cc96ab10cf19bc42c628fedf1e359e0853c49",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716867
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mistralai",
+      "model_name": "Ministral-3-3B-Instruct-2512",
+      "local_revision": "cfcb068fa7c44114cf77a462357c6cdcd2c304b4",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778573471
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mistralai",
+      "model_name": "Ministral-8B-Instruct-2410",
+      "local_revision": "2f494a194c5b980dfb9772cb92d26cbb671fce5a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778743451
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mistralai",
+      "model_name": "Mistral-7B-Instruct-v0.1",
+      "local_revision": "ec5deb64f2c6e6fa90c1abf74a91d5c93a9669ca",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788697906
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mistralai",
+      "model_name": "Mistral-7B-Instruct-v0.3",
+      "local_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778743375
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mistralai",
+      "model_name": "Mistral-Small-3.2-24B-Instruct-2506",
+      "local_revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773721642
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mistralai",
+      "model_name": "Mistral-Small-4-119B-2603",
+      "local_revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1786870434
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mistralai",
+      "model_name": "Voxtral-4B-TTS-2603",
+      "local_revision": "b81be46c3777f88621676791b512bb01dc1cb970",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486098
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mistralai",
+      "model_name": "Voxtral-Mini-3B-2507",
+      "local_revision": "3060fe34b35ba5d44202ce9ff3c097642914f8f3",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1783588699
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mixedbread-ai",
+      "model_name": "mxbai-rerank-base-v2",
+      "local_revision": "3ea9d4dffa7d12a4f366be8e275c349de9fc9865",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778743450
+    },
+    {
+      "platform": "huggingface",
+      "organization": "moondream",
+      "model_name": "starmie-v1",
+      "local_revision": "35192e10a54e36eabe0a7cc57a2c1aab371cafc5",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1780993291
+    },
+    {
+      "platform": "huggingface",
+      "organization": "moonshotai",
+      "model_name": "Kimi-K2-Instruct",
+      "local_revision": "fd1984e2b7a3350dbf7305fe73a4ede25c14de50",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1777196673
+    },
+    {
+      "platform": "huggingface",
+      "organization": "moonshotai",
+      "model_name": "Kimi-K2.5",
+      "local_revision": "4d01dfe0332d63057c186e0b262165819efb6611",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778575024
+    },
+    {
+      "platform": "huggingface",
+      "organization": "muziyongshixin",
+      "model_name": "Qwen2.5-VL-7B-for-VideoCls",
+      "local_revision": "976a251e185c8684cdd599dfedb4fda28e29aefd",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778741881
+    },
+    {
+      "platform": "huggingface",
+      "organization": "nie3e",
+      "model_name": "sentiment-polish-gpt2-small",
+      "local_revision": "0f42779ae7e0327b2f3bd25bc90e38b74cea40b9",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778743638
+    },
+    {
+      "platform": "huggingface",
+      "organization": "nvidia",
+      "model_name": "Llama-3.1-Nemotron-Nano-VL-8B-V1",
+      "local_revision": "437f4e28b989cc2d9a16b6767cc930cdf48797ff",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776761821
+    },
+    {
+      "platform": "huggingface",
+      "organization": "nvidia",
+      "model_name": "NVIDIA-Nemotron-Parse-v1.1",
+      "local_revision": "d96d5d0e482f14ceccea5633e96f891c260e2f13",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776682398
+    },
+    {
+      "platform": "huggingface",
+      "organization": "nvidia",
+      "model_name": "llama-nemotron-embed-1b-v2",
+      "local_revision": "b4caa8456edd360b3b4e938d94ed4398dd437fad",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778410003
+    },
+    {
+      "platform": "huggingface",
+      "organization": "nvidia",
+      "model_name": "llama-nemotron-embed-vl-1b-v2",
+      "local_revision": "6ebd5420fb7e12686b6139f02a9e93181967b72a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778409443
+    },
+    {
+      "platform": "huggingface",
+      "organization": "nvidia",
+      "model_name": "llama-nemotron-rerank-1b-v2",
+      "local_revision": "8fd3e5d962d44cfe65d4ba0784eebed44cf136b0",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778410096
+    },
+    {
+      "platform": "huggingface",
+      "organization": "nvidia",
+      "model_name": "llama-nemotron-rerank-vl-1b-v2",
+      "local_revision": "edc083f4b3a433d65287cbca916759c9f88fa887",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778409650
+    },
+    {
+      "platform": "huggingface",
+      "organization": "nvidia",
+      "model_name": "nemotron-colembed-vl-4b-v2",
+      "local_revision": "0ed152d91f8ad4c5d48296b51c220f686641a398",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776685090
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openai-community",
+      "model_name": "gpt2",
+      "local_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788696403
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openai-community",
+      "model_name": "gpt2-large",
+      "local_revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1785490061
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openai",
+      "model_name": "gpt-oss-120b",
+      "local_revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716623
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openai",
+      "model_name": "gpt-oss-20b",
+      "local_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784812271
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openai",
+      "model_name": "whisper-large-v3",
+      "local_revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486099
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openai",
+      "model_name": "whisper-large-v3-turbo",
+      "local_revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773748017
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openai",
+      "model_name": "whisper-small",
+      "local_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486100
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openbmb",
+      "model_name": "MiniCPM-Llama3-V-2_5",
+      "local_revision": "fd7f352fac0e06d0d818b23f98e3ec8c64267a57",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1775717871
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openbmb",
+      "model_name": "MiniCPM-o-4_5",
+      "local_revision": "503e754207c94da6bb26850b4469f367c9ea3582",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486101
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openbmb",
+      "model_name": "VoxCPM2",
+      "local_revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795068351
+    },
+    {
+      "platform": "huggingface",
+      "organization": "papluca",
+      "model_name": "xlm-roberta-base-language-detection",
+      "local_revision": "9865598389ca9d95637462f743f683b51d75b87b",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1784963867
+    },
+    {
+      "platform": "huggingface",
+      "organization": "parasail-ai",
+      "model_name": "GritLM-7B-vllm",
+      "local_revision": "d6ec7afefec5032020b47db967a86e556312c957",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779693204
+    },
+    {
+      "platform": "huggingface",
+      "organization": "peft-internal-testing",
+      "model_name": "opt-125m-dummy-lora",
+      "local_revision": "616563596bb77a806f37664b65a05f1c277494b9",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778745532
+    },
+    {
+      "platform": "huggingface",
+      "organization": "prashanth058",
+      "model_name": "qwen2vl-flickr-lora-language",
+      "local_revision": "9a9b9bdc8fac78d01e0cd2fe65b3c1bb0f6c6bc0",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781240707
+    },
+    {
+      "platform": "huggingface",
+      "organization": "prashanth058",
+      "model_name": "qwen2vl-flickr-lora-tower",
+      "local_revision": "bdf3869e3722f91d8c2c64780f8fb837dc0b8265",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781240857
+    },
+    {
+      "platform": "huggingface",
+      "organization": "prashanth058",
+      "model_name": "qwen2vl-flickr-lora-tower-connector",
+      "local_revision": "852d920da835c7efdb9b927e6aa05d7bf9958b78",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781240789
+    },
+    {
+      "platform": "huggingface",
+      "organization": "robbyant",
+      "model_name": "lingbot-world-v2-14b-causal-fast-diffusers",
+      "local_revision": "59cccf49f2d2dd27418ae7a04b82b10868d455c2",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795064141
+    },
+    {
+      "platform": "huggingface",
+      "organization": "sentence-transformers",
+      "model_name": "all-MiniLM-L12-v2",
+      "local_revision": "a50ef00143b4d5391434df20ae11632588ac25be",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781170476
+    },
+    {
+      "platform": "huggingface",
+      "organization": "sentence-transformers",
+      "model_name": "stsb-roberta-base-v2",
+      "local_revision": "e912d853e58141c06b0529efae1b46bee1bf2ba1",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781170688
+    },
+    {
+      "platform": "huggingface",
+      "organization": "shibing624",
+      "model_name": "text2vec-base-chinese-sentence",
+      "local_revision": "01d763c526daa5fc95b2b590c201a4b22c57f9dd",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778409982
+    },
+    {
+      "platform": "huggingface",
+      "organization": "ssmits",
+      "model_name": "Qwen2-7B-Instruct-embed-base",
+      "local_revision": "e86f50b9da0c5b62476200654225dd3d5c4684ba",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781170317
+    },
+    {
+      "platform": "huggingface",
+      "organization": "stepfun-ai",
+      "model_name": "Step-3.5-Flash",
+      "local_revision": "ab446a3de5e171ea341227e24bb1f090e1b771f7",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1776309239
+    },
+    {
+      "platform": "huggingface",
+      "organization": "stepfun-ai",
+      "model_name": "step3",
+      "local_revision": "e2d67fc936dc60f8f606f2429728f1dea503e10d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778576255
+    },
+    {
+      "platform": "huggingface",
+      "organization": "tencent",
+      "model_name": "Hunyuan-A13B-Instruct",
+      "local_revision": "290ddb9a56ed23c2c83a1c8081533e58925df952",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716742
+    },
+    {
+      "platform": "huggingface",
+      "organization": "tencent",
+      "model_name": "HunyuanVideo-1.5",
+      "local_revision": "9b49404b3f5df2a8f0b31df27a0c7ab872e7b038",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788486109
+    },
+    {
+      "platform": "huggingface",
+      "organization": "tencent",
+      "model_name": "Hy3-preview",
+      "local_revision": "549c2b3a0fd5b9a6c6059a9935bf0d59ab69d75a",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778578970
+    },
+    {
+      "platform": "huggingface",
+      "organization": "thenlper",
+      "model_name": "gte-large",
+      "local_revision": "4bef63f39fcc5e2d6b0aae83089f307af4970164",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779878176
+    },
+    {
+      "platform": "huggingface",
+      "organization": "tomaarsen",
+      "model_name": "Qwen3-Reranker-0.6B-seq-cls",
+      "local_revision": "6a5829f5079c66e78d911e06fe21931cc00232f7",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778745608
+    },
+    {
+      "platform": "huggingface",
+      "organization": "typeof",
+      "model_name": "zephyr-7b-beta-lora",
+      "local_revision": "0af61c575d6f3fd34cfe2e269becfd232312a0b5",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1780912621
+    },
+    {
+      "platform": "huggingface",
+      "organization": "vidore",
+      "model_name": "colpali-v1.3-hf",
+      "local_revision": "7d3c8ab1c1908b32d701308fb1dfb2968d150c67",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781170910
     },
     {
       "platform": "huggingface",
       "organization": "vllm-project",
-      "model_name": "self_cognition_Alice"
+      "model_name": "self_cognition_Alice",
+      "local_revision": "0ac729a5c52a863562ff9c27f150b3e1f69cb550",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794974790
+    },
+    {
+      "platform": "huggingface",
+      "organization": "voyageai",
+      "model_name": "voyage-4-nano",
+      "local_revision": "67fabc9bef010dabc5f6024aa1b1b6b93410426f",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1778410439
+    },
+    {
+      "platform": "huggingface",
+      "organization": "wuchen01",
+      "model_name": "DeepSeek-V2-Lite-Chat-All-LoRA",
+      "local_revision": "2d66f6991fc4404c766b33e145acf7d257c0fca1",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1779087545
+    },
+    {
+      "platform": "huggingface",
+      "organization": "xai-org",
+      "model_name": "grok-2",
+      "local_revision": "daf4395a80ad177386cfe39641b64fc12b1d70ed",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773721300
+    },
+    {
+      "platform": "huggingface",
+      "organization": "yard1",
+      "model_name": "llama-2-7b-sql-lora-test",
+      "local_revision": "0dfa347e8877a4d4ed19ee56c140fa518470028c",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1788697708
+    },
+    {
+      "platform": "huggingface",
+      "organization": "z-lab",
+      "model_name": "Qwen3-8B-DFlash-b16",
+      "local_revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795836033
+    },
+    {
+      "platform": "huggingface",
+      "organization": "zai-org",
+      "model_name": "GLM-4.1V-9B-Thinking",
+      "local_revision": "3c1471e51dc811b589d4d12b1c1c7c1c941267c2",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1787015907
+    },
+    {
+      "platform": "huggingface",
+      "organization": "zai-org",
+      "model_name": "GLM-4.5",
+      "local_revision": "cbb2c7cfb52fa128a9660cb1a7a78e017899e115",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1773716583
+    },
+    {
+      "platform": "huggingface",
+      "organization": "zai-org",
+      "model_name": "chatglm3-6b",
+      "local_revision": "e9e0406d062cdb887444fe5bd546833920abd4ac",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1781239286
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope",
+      "model_name": "AI21-Jamba-1.5-Mini",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784518803
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope",
+      "model_name": "NVLM-D-72B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784125071
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope",
+      "model_name": "Nemotron-Mini-4B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794918135
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AMD",
+      "model_name": "PARD-Llama-3.2-1B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1772718873
+    },
+    {
+      "platform": "modelscope",
+      "organization": "BAAI",
+      "model_name": "bge-m3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1776977566
+    },
+    {
+      "platform": "modelscope",
+      "organization": "BAAI",
+      "model_name": "bge-reranker-v2-m3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781580587
     },
     {
       "model_name": "DeepSeek-OCR",
       "organization": "DeepSeek-ai",
-      "platform": "modelscope"
+      "platform": "modelscope",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795576818
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "DeepSeek-R1-0528-w8a8-mtp-QuaRot",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1785748249
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "DeepSeek-V3.1-Terminus-w8a8-mtp-QuaRot",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1783994468
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "DeepSeek-V4-Pro-w4a8-mtp",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1785557902
     },
     {
       "platform": "modelscope",
       "organization": "Eco-Tech",
       "model_name": "DeepSeek-V4.1-Flash-w4a8",
-      "legacy_layout": true
+      "legacy_layout": true,
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795432483
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "DeepSeek-V4.1-Flash-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1789611436
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "GLM-5.1-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1777432545
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "GLM-5.2-w4a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1786071879
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "GLM-5.3-Flash-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1789614029
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "GLM-5.3-w8a8c8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1789559210
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Kimi-K2.5-W4A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1773814720
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Kimi-K2.6-w4a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784251534
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "MiniMax-M2.5-w8a8-QuaRot",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1775036103
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "MiniMax-M3-w8a8-0626",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1786415263
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Qwen3-30B-A3B-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1764770279
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Qwen3-32B-w8a8c8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1785306900
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Qwen3-VL-32B-Instruct-w8a8-QuaRot",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1775189015
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Qwen3.5-27B-w8a8-mtp",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1775036099
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Qwen3.5-397B-A17B-w4a8-mtp",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1777524780
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Qwen3.6-27B-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1785748794
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Qwen3.6-35B-A3B-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1785496276
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Qwen3.8-27B-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1787381263
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Howeee",
+      "model_name": "Qwen2.5-1.5B-apeach",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781580248
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Inferact",
+      "model_name": "MiniMax-M3-EAGLE3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784951171
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Inferact",
+      "model_name": "MiniMax-M3-EAGLE3-GQA",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1787534379
+    },
+    {
+      "platform": "modelscope",
+      "organization": "LLM-Research",
+      "model_name": "Llama-3.2-3B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1787415121
+    },
+    {
+      "platform": "modelscope",
+      "organization": "LLM-Research",
+      "model_name": "Meta-Llama-3.1-8B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781581120
+    },
+    {
+      "platform": "modelscope",
+      "organization": "LLM-Research",
+      "model_name": "Molmo-7B-D-0924",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1787414829
+    },
+    {
+      "platform": "modelscope",
+      "organization": "MiniMax",
+      "model_name": "MiniMax-M3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1793251070
+    },
+    {
+      "platform": "modelscope",
+      "organization": "OpenBMB",
+      "model_name": "MiniCPM4-0.5B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1776975906
+    },
+    {
+      "platform": "modelscope",
+      "organization": "PaddlePaddle",
+      "model_name": "ERNIE-4.5-21B-A3B-PT",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1787414257
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "20260806",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1785984389
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen-Image",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768707123
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen-Image-Edit-2511",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778484125
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen-Image-Layered",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767109137
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen1.5-MoE-A2.7B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1755226136
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2-0.5B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794917666
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2-Audio-7B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796289951
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2-VL-2B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1761562237
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-0.5B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1780910392
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-3B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1788338706
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-7B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794918247
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-7b-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1756103715
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-Math-RM-72B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1777457368
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-Omni-3B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1765899453
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-VL-3B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767107758
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen2.5-VL-7B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1780909620
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-0.6B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796343327
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-1.7B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778488984
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-235B-A22B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767944712
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-235B-A22B-Instruct-2507",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1765334716
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-30B-A3B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796089750
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-32B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767771575
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-8B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796209400
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-8B-w4a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1764072664
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-8b",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1773977038
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-Coder-30B-A3B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1754469889
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-Embedding-0.6B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795849508
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-Next-80B-A3B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796219420
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-Omni-30B-A3B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796219968
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-Reranker-0.6B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767922094
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-VL-30B-A3B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796316196
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-VL-32B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1765872449
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-VL-4B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1786082939
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-VL-8B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796210765
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-VL-Reranker-2B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768883099
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3.5-0.8B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778493100
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3.5-27B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1773192146
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3.5-2B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796052752
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3.5-35B-A3B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794986915
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3.5-4B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796337265
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3.5-9B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795425322
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3.6-27B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1779709961
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3.8-27B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1788318538
+    },
+    {
+      "platform": "modelscope",
+      "organization": "RedHatAI",
+      "model_name": "GLM-5.2-speculator.dspark",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784874022
+    },
+    {
+      "platform": "modelscope",
+      "organization": "RedHatAI",
+      "model_name": "Qwen3-8B-speculator.eagle3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1773404560
+    },
+    {
+      "platform": "modelscope",
+      "organization": "RedHatAI",
+      "model_name": "Qwen3.6-35B-A3B-speculator.dspark",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1789468532
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Tencent-Hunyuan",
+      "model_name": "Hunyuan-A13B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1783675789
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Tencent-Hunyuan",
+      "model_name": "HunyuanOCR",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1786522956
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Tongyi-MAI",
+      "model_name": "Z-Image-Turbo",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778262692
+    },
+    {
+      "platform": "modelscope",
+      "organization": "UploadWeight",
+      "model_name": "DeepSeek-V4-Flash-DSpark-w4a8-test",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784562564
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Wan-AI",
+      "model_name": "Wan2.2-I2V-A14B-Diffusers",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778487445
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Wan-AI",
+      "model_name": "Wan2.2-TI2V-5B-Diffusers",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768138495
+    },
+    {
+      "platform": "modelscope",
+      "organization": "allenai",
+      "model_name": "OLMoE-1B-7B-0125-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1783514781
+    },
+    {
+      "platform": "modelscope",
+      "organization": "amd",
+      "model_name": "PARD-Llama-3.2-1B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1773329114
+    },
+    {
+      "platform": "modelscope",
+      "organization": "billy800",
+      "model_name": "Qwen3-30B-A3B-Instruct-2507-AWQ",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1764647727
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V2",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1788139739
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V2-Lite-Chat",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1793975889
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V3.2",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767593859
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V3.2-Exp",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781584625
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "Deepseek-V2-Lite",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1755518477
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "dspark_qwen3_8b_block7",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1783589378
+    },
+    {
+      "platform": "modelscope",
+      "organization": "dengcao",
+      "model_name": "ms-marco-MiniLM-L6-v2",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781580420
+    },
+    {
+      "platform": "modelscope",
+      "organization": "gdydems",
+      "model_name": "DeepSeek-V4-Flash-w4a8-mtp",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1779445715
+    },
+    {
+      "platform": "modelscope",
+      "organization": "gdydems",
+      "model_name": "GLM-5.1-w8a8c8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1785812813
+    },
+    {
+      "platform": "modelscope",
+      "organization": "google",
+      "model_name": "gemma-2-9b",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1761654338
+    },
+    {
+      "platform": "modelscope",
+      "organization": "google",
+      "model_name": "gemma-4-26B-A4B-it",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784096171
+    },
+    {
+      "platform": "modelscope",
+      "organization": "google",
+      "model_name": "gemma-4-31B-it",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784096175
+    },
+    {
+      "platform": "modelscope",
+      "organization": "google",
+      "model_name": "gemma-4-E2B-it",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784112035
+    },
+    {
+      "platform": "modelscope",
+      "organization": "google",
+      "model_name": "gemma-4-E4B-it",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784129035
+    },
+    {
+      "platform": "modelscope",
+      "organization": "ibm-research",
+      "model_name": "PowerMoE-3b",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1760535571
+    },
+    {
+      "platform": "modelscope",
+      "organization": "intfloat",
+      "model_name": "multilingual-e5-small",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1776977501
+    },
+    {
+      "platform": "modelscope",
+      "organization": "lightseekorg",
+      "model_name": "kimi-k2.5-eagle3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1777389871
+    },
+    {
+      "platform": "modelscope",
+      "organization": "lightseekorg",
+      "model_name": "kimi-k2.6-eagle3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784251537
+    },
+    {
+      "platform": "modelscope",
+      "organization": "meituan-longcat",
+      "model_name": "LongCat-Image",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768583226
+    },
+    {
+      "platform": "modelscope",
+      "organization": "mistralai",
+      "model_name": "Mistral-Small-3.1-24B-Instruct-2503",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1763462669
+    },
+    {
+      "platform": "modelscope",
+      "organization": "mistralai",
+      "model_name": "Mixtral-8x7B-Instruct-v0.1",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796220677
+    },
+    {
+      "platform": "modelscope",
+      "organization": "mistralai",
+      "model_name": "Pixtral-12B-2409",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1784718079
+    },
+    {
+      "platform": "modelscope",
+      "organization": "mlx-community",
+      "model_name": "DeepSeek-V3-3bit-bf16",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1763019929
+    },
+    {
+      "platform": "modelscope",
+      "organization": "moonshotai",
+      "model_name": "Kimi-K2-Thinking",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767942521
+    },
+    {
+      "platform": "modelscope",
+      "organization": "moonshotai",
+      "model_name": "Kimi-Linear-48B-A3B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1765270047
+    },
+    {
+      "platform": "modelscope",
+      "organization": "neuralmagic",
+      "model_name": "Qwen2.5-3B-quantized.w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768908627
+    },
+    {
+      "platform": "modelscope",
+      "organization": "nv-community",
+      "model_name": "Minitron-8B-Base",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796211648
+    },
+    {
+      "platform": "modelscope",
+      "organization": "nv-community",
+      "model_name": "audio-flamingo-3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1766459452
+    },
+    {
+      "platform": "modelscope",
+      "organization": "nv-community",
+      "model_name": "audio-flamingo-3-hf",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1766460666
+    },
+    {
+      "platform": "modelscope",
+      "organization": "openai-mirror",
+      "model_name": "whisper-large-v3-turbo",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1776976009
+    },
+    {
+      "platform": "modelscope",
+      "organization": "openbmb",
+      "model_name": "MiniCPM-2B-sft-bf16",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1776975768
+    },
+    {
+      "platform": "modelscope",
+      "organization": "openbmb",
+      "model_name": "MiniCPM-V-2_6",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1766643099
+    },
+    {
+      "platform": "modelscope",
+      "organization": "openbmb",
+      "model_name": "MiniCPM-V-4_5",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1766643977
+    },
+    {
+      "platform": "modelscope",
+      "organization": "opendatalab",
+      "model_name": "MinerU2.5-2509-1.2B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1763301255
+    },
+    {
+      "platform": "modelscope",
+      "organization": "openmoss",
+      "model_name": "MOSS-VL-Instruct-0708",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794918765
+    },
+    {
+      "platform": "modelscope",
+      "organization": "popowww",
+      "model_name": "MiniMax-M2.5-Eagle3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1777097256
+    },
+    {
+      "platform": "modelscope",
+      "organization": "qwen",
+      "model_name": "Qwen1.5-0.5B-Chat",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778573444
+    },
+    {
+      "platform": "modelscope",
+      "organization": "rhymes-ai",
+      "model_name": "Aria",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1761552804
+    },
+    {
+      "platform": "modelscope",
+      "organization": "riverclouds",
+      "model_name": "qwen_image_random",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778262313
+    },
+    {
+      "platform": "modelscope",
+      "organization": "sentence-transformers",
+      "model_name": "all-MiniLM-L12-v2",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781580843
+    },
+    {
+      "platform": "modelscope",
+      "organization": "swift",
+      "model_name": "Qwen3-235B-A22B-Instruct-2507-AWQ",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1764213316
+    },
+    {
+      "platform": "modelscope",
+      "organization": "tclf90",
+      "model_name": "Qwen3-VL-235B-A22B-Instruct-AWQ",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1764061580
+    },
+    {
+      "platform": "modelscope",
+      "organization": "unsloth",
+      "model_name": "Kimi-K2-Thinking-BF16",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1763090996
+    },
+    {
+      "platform": "modelscope",
+      "organization": "unsloth",
+      "model_name": "gpt-oss-20b-BF16",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1762847694
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-R1-0528-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768807436
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-R1-fa3-pruning",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1752119080
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-R1-w4a8-pruning",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1756864406
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-V2-Lite-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781582583
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-V3-Pruning",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768897393
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-V3-W4A8-Pruing",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1765807537
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-V3-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795426393
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-V3.1-W4A8-puring",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768907080
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-V3.2-4layers",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768462718
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-V3.2-Exp-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768803823
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "DeepSeek-V3.2-W8A8-Pruning",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768897991
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "EAGLE-LLaMA3.1-Instruct-8B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781581024
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "EAGLE3-LLaMA3.1-Instruct-8B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1773403179
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "GLM-4.7-W8A8C8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778231148
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "HunyuanOCR",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1786514813
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Kimi-K2-Thinking-Pruning",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768897898
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Llama-2-7b-hf",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1766129006
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Llama-3.2-3B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768908322
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Meta-Llama-3-8B-Instruct",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1747816887
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "MiniMax-M2.5-eagel-model-0318",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1777466964
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "MiniMax-M2.5-eagle-model-0318",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1777514901
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "MiniMax-M2.7-w8a8-QuaRot",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1780907235
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "MiniMax-M2.7-w8a8c8-QuaRot",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1780918034
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "QwQ-32B-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1764676777
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "QwQ-32B-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1764675320
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen2-7B-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1757490150
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen2.5-0.5B-Instruct-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767107508
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen2.5-0.5B-Instruct-W8A8-new",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1749599188
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen2.5-0.5B-Instruct-fa3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1752821639
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen2.5-0.5B-Instruct-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1749738675
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-0.6B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768908541
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-0.6B-W8A16",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1776976413
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-0.6B-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778219495
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-1.7B-W4A8-V1",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768906832
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-1.7B_eagle3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1778488998
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-14B-w8a8sc-310-vllm-tp1",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1783991653
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-235B-A22B-W4A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1766739940
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-235B-A22B-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1772169877
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-235B-A22B-w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1772087104
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-30B-A3B-Instruct-2507-quantized.w8a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768908704
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-30B-A3B-Puring",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1754989946
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-30B-A3B-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796091608
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-30B-A3B-W8A8-Pruning",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1752823974
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-30B-A3B-quantized.w4a8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1786102503
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-30B-A3B-vwn-eagle-model",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781767712
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-32B-W4A4",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1764138187
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-32B-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767851118
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-32B-W8A8-QuaRot",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1790647511
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-32B-w8a8sc-310-vllm-tp4",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1783991656
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-8B-W4A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1767086275
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-8B-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796210365
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-8B-w8a8sc-310-vllm-tp1",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1783991649
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-Next-80B-A3B-Instruct-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768908438
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-Next-80B-A3B-Instruct-W8A8-Pruning",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1765883950
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-Omni-30B-A3B-Thinking",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1761791606
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-VL-8B-Instruct-W8A8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796208528
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-VL-8B-Instruct-w8a8sc-310-vllm-tp1",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1788773646
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "Qwen3-a3B_eagle3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1770627518
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "TinyLlama-1.1B-Chat-v0.3",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1747319003
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "benchmark",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1761016199
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "ilama-3.2-1B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781580044
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "ilama-text2sql-spider",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781579948
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "llama-160m",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1752037421
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "llama-160m-accelerator",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1752042587
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "llama-2-7b-sql-lora-test",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1766129005
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "llama-68m",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1752028036
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "llama32-3b-text2sql-spider",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768908320
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "olmoe-instruct-text2sql-spider",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796352815
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "pangu-pro-moe-pruing",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1764579491
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen-linear-algebra-coder",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796353101
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen2-vl-lora-pokemon",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796353187
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen2.5-3b-vl-lora-vision-connector",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796025653
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen25-vl-lora-pokemon",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796025652
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen2vl-flickr-lora-language",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796353190
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen2vl-flickr-lora-tower",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796353195
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen2vl-flickr-lora-tower-connector",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796353192
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen3-4b-vl-lora-vision-connector",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796353409
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen3-moe-text2sql-spider",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1783514785
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen35-4b-text-only-sql-lora",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796337267
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen36-35ba3b-2d-weights-poken-lora",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1787627126
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "qwen36-35ba3b-moe-all-linear-poken-lora",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1787627132
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "self_cognition_Alice",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768908619
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "self_cognition_Bob",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1768908616
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "tinyllama-colorist-lora",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1747321881
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "vllm-eagle-llama-68m-random",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1752042342
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-sr",
+      "model_name": "d3-edge",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1794366840
+    },
+    {
+      "platform": "modelscope",
+      "organization": "wemaster",
+      "model_name": "deepseek_mtp_main_random_bf16",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1781581967
+    },
+    {
+      "platform": "modelscope",
+      "organization": "wemaster",
+      "model_name": "deepseek_mtp_main_random_w8a8_part",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1761723773
+    },
+    {
+      "platform": "modelscope",
+      "organization": "xlangai",
+      "model_name": "OpenCUA-7B",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1765629004
+    },
+    {
+      "platform": "modelscope",
+      "organization": "z-lab",
+      "model_name": "Qwen3-8B-DFlash-b16",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1776773358
+    },
+    {
+      "platform": "modelscope",
+      "organization": "z-lab",
+      "model_name": "Qwen3.8-27B-DFlash2",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1787535026
+    },
+    {
+      "platform": "modelscope",
+      "organization": "zai-org",
+      "model_name": "GLM-4.1V-9B-Thinking",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1779267969
+    },
+    {
+      "platform": "modelscope",
+      "organization": "zai-org",
+      "model_name": "GLM-5.1",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1791865973
     }
   ],
-  "datasets": []
+  "datasets": [
+    {
+      "platform": "huggingface",
+      "organization": "BytedTsinghua-SIA",
+      "dataset_name": "DAPO-Math-17k"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Hothan",
+      "dataset_name": "Omni-DuplexEval"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "MMMU",
+      "dataset_name": "MMMU"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Salesforce",
+      "dataset_name": "wikitext"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "YiYiXu",
+      "dataset_name": "testing-images"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "anon8231489123",
+      "dataset_name": "ShareGPT_Vicuna_unfiltered"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "cais",
+      "dataset_name": "mmlu"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "liarliar",
+      "dataset_name": "Daily-Omni"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "lmarena-ai",
+      "dataset_name": "vision-arena-bench-v0.1"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "lmms-eval",
+      "dataset_name": "Video-MME"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "lmms-lab",
+      "dataset_name": "Video-MME"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "maoxx241",
+      "dataset_name": "textvqa_subset"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "mteb",
+      "dataset_name": "nfcorpus"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "openai",
+      "dataset_name": "gsm8k"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "raushan-testing-hf",
+      "dataset_name": "videos-test"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "zai-org",
+      "dataset_name": "LongBench-v2"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope",
+      "dataset_name": "alpaca-gpt4-data-zh"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___gsm8k",
+      "dataset_name": "main-037a92825d6197fc"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Accounting-a30841765f68b112"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Agriculture-c72020cee761ff9b"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Architecture_and_Engineering-324bde3045f28917"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Art-96e7f3863f9e9ab3"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Art_Theory-c7f85135321569f8"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Basic_Medical_Science-8a5671935876184b"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Biology-72c0e2916781ae66"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Chemistry-fc16c41ff6e3a6c5"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Clinical_Medicine-bb307f827095fd92"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Computer_Science-013079fb9e26c9a4"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Design-4609148a48a71ec5"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Diagnostics_and_Laboratory_Medicine-723e6caadf790eda"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu",
+      "dataset_name": "Economics-74809d5dc0712375"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "AI-ModelScope___mmmu_pro",
+      "dataset_name": "standard (4 options)-3ccab837bdbbf328"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "evalscope",
+      "dataset_name": "Qwen3-Test-Collection"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "m-a-p___omni_bench",
+      "dataset_name": "default-b327bcbc6b735582"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "mlfoundations-dev",
+      "dataset_name": "cogito-v1-preview-llama-3B_eval_2e29"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "modelscope___gsm8k",
+      "dataset_name": "main"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "opencompass___gsm8k",
+      "dataset_name": "default-8a7d7f71e02b4371"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "opencompass___mmlu",
+      "dataset_name": "professional_law-778d432dd41c26be"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "openslr___librispeech_asr",
+      "dataset_name": "clean-147fd0c14d925272"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "swift",
+      "dataset_name": "stsb"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in1007616-bs16-prefix0-qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in128k-bs512-prefix90-ds"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in16384-bs1024-prefix0-qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in1M-bs4-prefix99-ds"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in2048-bs4000-ds3.2"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in254k-bs16-prefix99-kimi"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in3500-bs2800"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in3500-bs2800-qwen3"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in3500-bs400"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in3500-bs4096-prefix0-ds"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in3500-bs4096-prefix0-kimi"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in3500-bs8000-qwen3"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in65536-bs16-prefix70-qwen35"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K-in65536-bs512-prefix90-ds"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_in131072_bs100_deepseek"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_in3500_bs2800_deepseek"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_in3500_bs4000_minimax"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in16384_bs100_glm"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in16384_bs1024_kimi25"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in16384_bs1200_deepseek"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in16384_bs200_Minimax"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in16384_bs200_kimi"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in16384_bs200_qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in32768_bs1000_Minimax"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in32768_bs1000_deepseek"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in32768_bs100_glm"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in32768_bs100_qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in32768_bs200_kimi"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in65536_bs100_qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in65536_bs400_deepseek"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix100_in16384_bs500_GLM5_3_flash_w8a8"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in131072_bs1000_Minimax"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in131072_bs1000_kimi"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in131072_bs100_deepseek"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in131072_bs100_glm"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in131072_bs100_qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in198656_bs10_glm5"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in202752_bs10_glm5"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in32768_bs1000_kimi"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in32768_bs1000_qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in32768_bs100_glm"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in32768_bs100_qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in32768_bs800_Minimax"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in65536_bs1000_Minimax"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in65536_bs1000_kimi"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in65536_bs1000_qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in65536_bs100_glm"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in65536_bs100_qwen"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix99_in204800_bs4_mini"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "gpqa"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "gsm8k"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "math"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "math500"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "prefix0-in3500-bs210"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "prefix75-in3500-bs210"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "textvqa-lite"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "textvqa-perf-1080p"
+    }
+  ]
 }

@@ -1,0 +1,95 @@
+name: Dual-Arch Verify (one-off, real SWR)
+
+# 一次性真实验证（临时分支，勿合并）：在真实 SWR HK 上验证双架构并行方案
+# 的两个未验环节——① SWR 接受 _fastsync_arch_N temp tag；② blob 已在 dest
+# 时，子复制与 --all 组装是否跳过传输（本地 registry:2 已验，SWR 未验）。
+#
+# 对象：昨天的 910b-ubuntu tag（blob 已全部同步到 HK）。
+# 预期（跳过生效）：子复制秒级、组装秒级、源端 RX≈0、dest 真实 tag digest
+# 不变。若子复制各拉 ~4.9GB（~12min）→ SWR 跳过不生效，方案需要回炉。
+# 写入：2 个 temp tag + 重推一次同内容 manifest（用户已同意）。
+
+on:
+  workflow_dispatch: {}
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Dual-arch path on real SWR
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    container:
+      image: quay.io/skopeo/stable:latest
+    env:
+      SRC_USER: ${{ vars.SWR_NORTH12_USER }}
+      SRC_PWD: ${{ secrets.SWR_NORTH12_SECRET }}
+      DST_USER: ${{ vars.REGISTRY_HK_USER }}
+      DST_PWD: ${{ secrets.SWR_HK_SECRET }}
+    steps:
+      - name: Verify
+        run: |
+          set +e
+          SRC="swr.cn-north-12.myhuaweicloud.com/atlas_inference/cann"
+          DST="swr.ap-southeast-1.myhuaweicloud.com/base_image/ascend-ci/atlas_inference/cann"
+          TAG="9.3.0_20261203200000-910b-ubuntu22.04-py3.12"
+          SC="${SRC_USER}:${SRC_PWD}"
+          DC="${DST_USER}:${DST_PWD}"
+          # 该 tag 的两个子 manifest（probe 时从 quay index 取得，与源一致）
+          AMD="sha256:0c45c136ab43292398390e32724287c142e22cf90cde160647f632957e7abacd"
+          ARM="sha256:074b41fc645cfb22e897fbf71e4ab30a4b0f590a192a56e54b9ada6a121ac8a6"
+
+          mid() {  # $@ = --creds 或 --no-creds + image → manifest id（与同步脚本同口径）
+            skopeo --command-timeout 60s inspect --raw "$@" 2>/dev/null \
+              | jq -r 'if .manifests then [.manifests[].digest] | sort | join(",") else .config.digest // empty end' 2>/dev/null
+          }
+          rx_now() { awk '$1 != "lo:" {rx += $2} END {print rx+0}' /proc/net/dev; }
+          report() {  # $1=label $2=t0epoch $3=rx0
+            local t1=$(date +%s) rx1=$(rx_now)
+            awk -v l="$1" -v d=$((t1 - $2)) -v b=$((rx1 - $3)) \
+              'BEGIN{printf "  [%s] wall=%ds source_rx=%.2fGB\n", l, d, b/1073741824}'
+          }
+
+          echo "=== 前置：src/dest 真实 tag 当前 digest（应一致，昨天已同步） ==="
+          echo "  src:  $(mid --creds "$SC" docker://$SRC:$TAG)"
+          echo "  dest: $(mid --creds "$DC" docker://$DST:$TAG)"
+
+          echo "=== 1) 子 manifest 并行复制到 temp tag（预期：秒级、RX≈0） ==="
+          t0=$(date +%s); rx0=$(rx_now)
+          skopeo copy --retry-times 3 --retry-delay 5s --src-creds "$SC" --dest-creds "$DC" \
+            "docker://$SRC@$AMD" "docker://$DST:_fastsync_arch_1" >/tmp/amd.log 2>&1 &
+          p1=$!
+          skopeo copy --retry-times 3 --retry-delay 5s --src-creds "$SC" --dest-creds "$DC" \
+            "docker://$SRC@$ARM" "docker://$DST:_fastsync_arch_2" >/tmp/arm.log 2>&1 &
+          p2=$!
+          rc1=0; rc2=0
+          wait $p1 || rc1=$?
+          wait $p2 || rc2=$?
+          echo "  sub-copy rc: amd=$rc1 arm=$rc2"
+          [ $rc1 -ne 0 ] && echo "  --- amd log ---" && tail -5 /tmp/amd.log
+          [ $rc2 -ne 0 ] && echo "  --- arm log ---" && tail -5 /tmp/arm.log
+          report "sub-copies (parallel)" $t0 $rx0
+
+          echo "=== 2) temp tag 在 SWR 上可读、指向子 manifest ==="
+          echo "  _fastsync_arch_1: $(mid --creds "$DC" docker://$DST:_fastsync_arch_1)"
+          echo "  _fastsync_arch_2: $(mid --creds "$DC" docker://$DST:_fastsync_arch_2)"
+
+          echo "=== 3) --all 组装真实 tag（预期：秒级、RX≈0、内容不变） ==="
+          t0=$(date +%s); rx0=$(rx_now)
+          skopeo copy --all --retry-times 3 --retry-delay 5s --src-creds "$SC" --dest-creds "$DC" \
+            "docker://$SRC:$TAG" "docker://$DST:$TAG" 2>&1 | tail -2
+          rc=$?
+          report "assembly --all" $t0 $rx0
+          echo "  assembly rc=$rc"
+
+          echo "=== 4) 验证 dest 真实 tag digest 与 src 一致（未被破坏） ==="
+          s=$(mid --creds "$SC" docker://$SRC:$TAG)
+          d=$(mid --creds "$DC" docker://$DST:$TAG)
+          echo "  src:  $s"
+          echo "  dest: $d"
+          if [ -n "$s" ] && [ "$s" = "$d" ]; then
+            echo "  ✅ dest tag 保持正确（digest 与 src 一致）"
+          else
+            echo "  ❌ digest 不一致！"
+          fi
+          echo "=== verify done ==="

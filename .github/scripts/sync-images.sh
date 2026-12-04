@@ -125,21 +125,6 @@ mkdir -p /tmp/digest-cache
 DESTS=$(jq -r --arg src "$SRC" '.[] | select(.src == $src) | .dest' "$CONFIG")
 TAG_FILTER=$(jq -r --arg src "$SRC" 'first(.[] | select(.src == $src) | .tag_filter // empty)' "$CONFIG")
 
-# 运行级覆盖（默认空 = 与 sync-images.yml 的行为完全一致；快环按 dest 拆 job 用）：
-#   SYNC_ONLY_DEST：  只同步这一个 dest（image-sync.json 里该 src 的 dest 精确匹配）。
-#                     拆分后每个 job 只负责一对 src→dest，dest 之间在不同 runner 上并行，
-#                     慢 dest 不再串行拖住后面的 dest。
-#   TAG_PRIORITY_RE： 匹配的 tag 在「优先波」先行复制（优先波全部完成后才开始其余
-#                     tag），SLA 关键 tag 独享本 job 的带宽；其余 tag 顺延，不影响正确性
-#                     （下一轮 digest 比对收敛）。
-if [ -n "${SYNC_ONLY_DEST:-}" ]; then
-  if ! printf '%s\n' "$DESTS" | grep -Fxq "$SYNC_ONLY_DEST"; then
-    echo "::error title=Unknown dest::SYNC_ONLY_DEST='$SYNC_ONLY_DEST' 不在 image-sync.json 中该 src 的 dest 列表里"
-    exit 1
-  fi
-  DESTS="$SYNC_ONLY_DEST"
-fi
-
 SRC_CREDS=$(get_creds "$SRC")
 SRC_INSPECT_ARGS_ARRAY=()
 build_inspect_args SRC_INSPECT_ARGS_ARRAY "$SRC_CREDS"
@@ -222,18 +207,6 @@ fi
 
 TAG_COUNT=$(echo "$TAGS" | wc -l)
 echo "Found $TAG_COUNT tags for $SRC"
-
-# 优先波拆分（TAG_PRIORITY_RE 非空时生效）：优先 tag 先复制、独享本 job 带宽，
-# 优先波完成后才跑其余 tag。TAG_COUNT 仍是两者之和，计数对账口径不变。
-if [ -n "${TAG_PRIORITY_RE:-}" ]; then
-  PRIORITY_TAGS=$(printf '%s\n' "$TAGS" | grep -E "$TAG_PRIORITY_RE" || true)
-  OTHER_TAGS=$(printf '%s\n' "$TAGS" | grep -Ev "$TAG_PRIORITY_RE" || true)
-  PRIORITY_COUNT=$(printf '%s\n' "$PRIORITY_TAGS" | sed '/^$/d' | wc -l)
-  echo "Priority wave: $PRIORITY_COUNT tag(s) match '$TAG_PRIORITY_RE' (copied first)"
-else
-  PRIORITY_TAGS=""
-  OTHER_TAGS="$TAGS"
-fi
 
 # ---------------------------------------------------------------------------
 # 两段式结构（替代原来的「dest 外层 × tag 内层」纯串行双循环）：
@@ -502,11 +475,7 @@ for DEST in $DESTS; do
   rm -f "$ABORT_FILE"
 
   export DEST DEST_CREDS EVENTS ABORT_FILE
-  # 优先波：SLA 关键 tag 先行复制（此时 job 内没有其他 copy 抢占带宽）
-  if [ -n "$PRIORITY_TAGS" ]; then
-    printf '%s\n' "$PRIORITY_TAGS" | xargs -P "$TAG_PARALLELISM" -n 1 bash -c 'dest_tag_worker "$1"' _ || true
-  fi
-  printf '%s\n' "$OTHER_TAGS" | xargs -P "$TAG_PARALLELISM" -n 1 bash -c 'dest_tag_worker "$1"' _ || true
+  printf '%s\n' "$TAGS" | xargs -P "$TAG_PARALLELISM" -n 1 bash -c 'dest_tag_worker "$1"' _ || true
 
   SYNCED=$(awk -F'\t' '$1=="synced"' "$EVENTS" | wc -l)
   SKIPPED=$(awk -F'\t' '$1=="skipped"' "$EVENTS" | wc -l)

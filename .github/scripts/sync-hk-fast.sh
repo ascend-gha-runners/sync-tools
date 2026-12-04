@@ -1,0 +1,193 @@
+set -euo pipefail
+# 快同步单 pair 脚本：只同步 CURRENT_SRC → CURRENT_DEST 这一对（由
+# config/fast-sync.json 定义，即 #148 的两条 HK 同步）。核心语义对齐
+# sync-images.sh 的不变式：
+#   - digest 比对（多架构比较子 manifest digest 集合，content-addressed 跨
+#     registry 稳定），内容未变不重推；
+#   - inspect 失败分类：rc 3 = tag 确认不存在；rc 4 = 重试后仍失败；
+#   - 单 tag 失败记事件不中断整轮，汇总时决定退出码（下一分钟整轮重跑自愈）。
+#
+# 与 sync-images.sh 的差异（刻意，主链路零改动）：
+#   - 只有一个 dest：job 已按 pair 拆分，没有 dest 串行循环；
+#   - 没有 324 tag 的 pre-pass：worker 直接 inspect 自己的 tag，优先波
+#     tag 在 list-tags 之后几秒内就开始复制（SLA 路径尽量薄）；
+#   - TAG_PRIORITY_RE 优先波：匹配的 tag 先复制、独享本 job 带宽，全部
+#     完成后其余 tag 才开始（其余顺延由下一轮 digest 比对收敛）；
+#   - 不走 actions/cache：这两条没有 docker.io dest（缓存对非 docker.io
+#     dest 无意义），还省掉 ~1500 run/天的缓存写入对其他 src digest 缓存
+#     的 LRU 冲击。
+# tag_filter 仍以 image-sync.json 为唯一事实源（同 sync-images.sh 的规则：
+# 取该 src 第一个条目的 filter），保证与小时级主链路过滤口径一致。
+
+get_creds() {
+  local c=""
+  case "$1" in
+    swr.cn-north-12.*)
+      if [ -n "${SWR_NORTH12_USER:-}" ] && [ -n "${SWR_NORTH12_SECRET:-}" ]; then
+        c="${SWR_NORTH12_USER}:${SWR_NORTH12_SECRET}"
+      fi ;;
+    swr.ap-southeast-1.*)
+      if [ -n "${SWR_HK_USER:-}" ] && [ -n "${SWR_HK_SECRET:-}" ]; then
+        c="${SWR_HK_USER}:${SWR_HK_SECRET}"
+      fi ;;
+    quay.io/*)
+      if [ -n "${QUAY_ASCEND_USER:-}" ] && [ -n "${QUAY_ASCEND_PWD:-}" ]; then
+        c="${QUAY_ASCEND_USER}:${QUAY_ASCEND_PWD}"
+      fi ;;
+  esac
+  printf '%s' "$c"
+}
+
+# 与 sync-images.sh 的 get_manifest_id 同口径。
+# 返回码：0=成功（stdout 为 manifest id）；3=tag 确认不存在；4=重试后仍失败。
+manifest_id() {
+  local img="$1"; shift
+  local raw err msg id attempt=1
+  while [ "$attempt" -le 3 ]; do
+    err=$(mktemp)
+    if raw=$(skopeo --command-timeout 60s inspect --raw "$@" "docker://$img" 2>"$err"); then
+      id=$(printf '%s' "$raw" | jq -r 'if .manifests then [.manifests[].digest] | sort | join(",") else .config.digest // empty end' 2>/dev/null || true)
+      rm -f "$err"
+      if [ -n "$id" ]; then
+        printf '%s' "$id"
+        return 0
+      fi
+      msg="manifest 解析后 digest 为空"
+    else
+      msg=$(tr '\n' ' ' < "$err")
+    fi
+    rm -f "$err"
+    if printf '%s' "$msg" | grep -qiE 'manifest unknown|name unknown'; then
+      return 3
+    fi
+    attempt=$((attempt + 1))
+    if [ "$attempt" -le 3 ]; then sleep 3; fi
+  done
+  echo "::warning title=Inspect failed::3 次重试后放弃 $img: $msg" >&2
+  return 4
+}
+
+# 单 tag worker：src digest vs dest digest，一致跳过；dest 缺失或不同才 copy。
+worker() {
+  local tag="$1" s_id="" s_rc=0 d_id="" d_rc=0
+  local -a si=() di=() cp_src=() cp_dst=()
+  if [ -n "$SRC_CREDS" ]; then
+    si=(--creds "$SRC_CREDS"); cp_src=(--src-creds "$SRC_CREDS")
+  else
+    si=(--no-creds); cp_src=(--src-no-creds)
+  fi
+  if [ -n "$DEST_CREDS" ]; then
+    di=(--creds "$DEST_CREDS"); cp_dst=(--dest-creds "$DEST_CREDS")
+  else
+    di=(--no-creds); cp_dst=(--dest-no-creds)
+  fi
+
+  s_id=$(manifest_id "$SRC:$tag" "${si[@]}") || s_rc=$?
+  if [ "$s_rc" -eq 3 ]; then
+    printf 'skipped\t%s\n' "$tag" >> "$EVENTS"
+    return 0
+  fi
+  if [ "$s_rc" -ne 0 ]; then
+    printf 'src_inspect_failed\t%s\n' "$tag" >> "$EVENTS"
+    return 0
+  fi
+
+  d_id=$(manifest_id "$DEST:$tag" "${di[@]}") || d_rc=$?
+  if [ "$d_rc" -eq 0 ] && [ "$s_id" = "$d_id" ]; then
+    printf 'skipped\t%s\n' "$tag" >> "$EVENTS"
+    return 0
+  fi
+  if [ "$d_rc" -ne 0 ] && [ "$d_rc" -ne 3 ]; then
+    printf 'dest_inspect_failed\t%s\n' "$tag" >> "$EVENTS"
+    return 0
+  fi
+
+  # d_rc=3（dest 无此 tag）或 digest 不同（源真变了）→ copy
+  echo "Syncing $tag..."
+  if skopeo copy --all \
+    --retry-times 3 \
+    --retry-delay 5s \
+    "${cp_src[@]}" \
+    "${cp_dst[@]}" \
+    "docker://$SRC:$tag" "docker://$DEST:$tag"; then
+    printf 'synced\t%s\n' "$tag" >> "$EVENTS"
+    echo "✅ Synced $tag"
+  else
+    printf 'copy_failed\t%s\n' "$tag" >> "$EVENTS"
+    echo "❌ Failed $tag"
+  fi
+}
+
+SRC="$CURRENT_SRC"
+DEST="$CURRENT_DEST"
+CONFIG=".github/workflows/config/image-sync.json"
+
+# pair 必须存在于 image-sync.json（防 fast-sync.json 与主配置漂移后孤立同步）
+if ! jq -e --arg s "$SRC" --arg d "$DEST" 'any(.src == $s and .dest == $d)' "$CONFIG" > /dev/null; then
+  echo "::error title=Unknown pair::$SRC → $DEST 不在 $CONFIG 中（fast-sync.json 与 image-sync.json 漂移？）"
+  exit 1
+fi
+
+# tag_filter 同 sync-images.sh 的规则：该 src 第一个条目的 filter
+TAG_FILTER=$(jq -r --arg src "$SRC" 'first(.[] | select(.src == $src) | .tag_filter // empty)' "$CONFIG")
+
+SRC_CREDS=$(get_creds "$SRC")
+DEST_CREDS=$(get_creds "$DEST")
+EVENTS=$(mktemp)
+export SRC DEST SRC_CREDS DEST_CREDS EVENTS
+export -f worker manifest_id
+
+# 列 tag（list-tags 失败必须硬失败：不能把「查不到」当「没有」）
+if [ -n "$SRC_CREDS" ]; then
+  LT=(--creds "$SRC_CREDS")
+else
+  LT=(--no-creds)
+fi
+if ! TAGS_RAW=$(skopeo --command-timeout 60s list-tags --retry-times 3 "${LT[@]}" "docker://$SRC"); then
+  echo "::error title=List tags failed::$SRC（本轮失败，下一分钟重试）"
+  exit 1
+fi
+if [ -n "$TAG_FILTER" ]; then
+  TAGS=$(printf '%s' "$TAGS_RAW" | jq -r --arg f "$TAG_FILTER" '.Tags[] | select(test($f; "i"))')
+else
+  TAGS=$(printf '%s' "$TAGS_RAW" | jq -r '.Tags[]')
+fi
+TAGS=$(printf '%s\n' "$TAGS" | sed '/^$/d' | sort -u)
+
+if [ -z "$TAGS" ]; then
+  echo "No tags found for $SRC (filter=${TAG_FILTER:-none})"
+  exit 0
+fi
+
+TAG_COUNT=$(printf '%s\n' "$TAGS" | wc -l)
+echo "Fast sync $SRC → $DEST：$TAG_COUNT 个 tag（filter=${TAG_FILTER:-无}）"
+
+# 优先波：SLA 关键 tag 先复制、独享本 job 带宽；全部完成后其余 tag 才开始
+if [ -n "${TAG_PRIORITY_RE:-}" ]; then
+  PRIORITY_TAGS=$(printf '%s\n' "$TAGS" | grep -E "$TAG_PRIORITY_RE" || true)
+  OTHER_TAGS=$(printf '%s\n' "$TAGS" | grep -Ev "$TAG_PRIORITY_RE" || true)
+  PRIORITY_COUNT=$(printf '%s\n' "$PRIORITY_TAGS" | sed '/^$/d' | wc -l)
+  echo "Priority wave: $PRIORITY_COUNT tag(s) match '$TAG_PRIORITY_RE' (copied first)"
+else
+  PRIORITY_TAGS=""
+  OTHER_TAGS="$TAGS"
+fi
+
+P="${TAG_PARALLELISM:-8}"
+if [ -n "$PRIORITY_TAGS" ]; then
+  printf '%s\n' "$PRIORITY_TAGS" | xargs -P "$P" -n 1 bash -c 'worker "$1"' _ || true
+fi
+printf '%s\n' "$OTHER_TAGS" | xargs -P "$P" -n 1 bash -c 'worker "$1"' _ || true
+
+SYNCED=$(awk -F'\t' '$1=="synced"' "$EVENTS" | wc -l)
+SKIPPED=$(awk -F'\t' '$1=="skipped"' "$EVENTS" | wc -l)
+S_IFAIL=$(awk -F'\t' '$1=="src_inspect_failed"' "$EVENTS" | wc -l)
+D_IFAIL=$(awk -F'\t' '$1=="dest_inspect_failed"' "$EVENTS" | wc -l)
+FAILED=$(awk -F'\t' '$1=="copy_failed"' "$EVENTS" | wc -l)
+echo "Done [$SRC → $DEST]: $SYNCED synced, $SKIPPED skipped, $((S_IFAIL + D_IFAIL)) inspect-failed, $FAILED copy-failed"
+
+if [ "$((FAILED + S_IFAIL + D_IFAIL))" -ne 0 ]; then
+  echo "失败明细（最多 20 条）："
+  awk -F'\t' '$1!="skipped" && $1!="synced"' "$EVENTS" | head -20 || true
+  exit 1
+fi

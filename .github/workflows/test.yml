@@ -36,36 +36,40 @@ jobs:
             exit 1
           fi
 
-          # 结构：非空数组；每项 {src: 非空字符串, priority_tags?: 非空字符串}；
-          # src 无重复；priority_tags 是合法正则
+          # 结构：非空数组；每项 {src, dest: 非空字符串, priority_tags?: 非空
+          # 字符串}；(src,dest) 无重复；priority_tags 是合法正则
           if ! jq -e '
             type == "array" and length > 0
-            and all(type == "object" and (.src | type == "string" and length > 0))
+            and all(type == "object"
+                    and (.src | type == "string" and length > 0)
+                    and (.dest | type == "string" and length > 0))
             and all(
                  (has("priority_tags") and (.priority_tags | type == "string" and length > 0))
                  or (has("priority_tags") | not)
                )
-            and ((map(.src) | length) == (map(.src) | unique | length))
+            and ((map([.src, .dest]) | length) == (map([.src, .dest]) | unique | length))
             and ([.[] | select(has("priority_tags"))
                   | .priority_tags as $re
                   | try ("x" | test($re) | true) catch false] | all)
           ' "$FAST" > /dev/null; then
-            echo "ERROR: $FAST 结构不合法（每项应为 {src: string, priority_tags?: 合法正则}，src 不得重复）："
+            echo "ERROR: $FAST 结构不合法（每项应为 {src: string, dest: string, priority_tags?: 合法正则}，(src,dest) 不得重复）："
             jq -c . "$FAST" || true
             exit 1
           fi
 
-          # 每个快同步 src 必须存在于 image-sync.json：条目被删/改名时，
-          # sync-hk-fast.yml 的 matrix 会静默缩小、镜像退回小时级，这里在
+          # 每个快同步 pair 必须在 image-sync.json 中精确存在（src+dest 都
+          # 匹配）：条目被删/改名时快环会静默失效、镜像退回小时级，这里在
           # PR 时就把它变红
-          MISSING=$(jq -rn --slurpfile fast "$FAST" --slurpfile cfg "$CFG" \
-            '[ $fast[0][] | select(.src as $s | (($cfg[0] | map(.src)) | index($s) | not)) | .src ] | join("\n")')
+          MISSING=$(jq -rn --slurpfile fast "$FAST" --slurpfile cfg "$CFG" '
+            [ $fast[0][] | . as $e
+              | select(($cfg[0] | any(.src == $e.src and .dest == $e.dest)) | not)
+              | "\(.src) → \(.dest)" ] | join("\n")')
           if [ -n "$MISSING" ]; then
-            echo "ERROR: fast-sync.json 里的 src 在 image-sync.json 中不存在（被删除或改名？）："
+            echo "ERROR: fast-sync.json 里的 pair 在 image-sync.json 中不存在（被删除或改名？）："
             echo "$MISSING"
             exit 1
           fi
-          echo "fast-sync.json: $(jq -c . "$FAST") — 全部存在于 image-sync.json"
+          echo "fast-sync.json: $(jq -c 'map(.src + " → " + .dest)' "$FAST") — 全部精确存在于 image-sync.json"
 
       - name: Validate projects-clusters.json schema
         run: |

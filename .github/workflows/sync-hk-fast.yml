@@ -1,16 +1,16 @@
 name: HK Fast Sync (1min chain)
 
-# 为什么存在：#148 引入的两条香港 SWR 同步（atlas_inference/cann 全量 tag、
-# vllm-ascend 的 lint tag）需要 ~1 分钟级的同步节奏，而 sync-images.yml 是
-# 小时级（由 sync-ticker.yml 驱动）。GitHub 的 schedule 事件在本仓库严重
-# 不可靠（见 sync-ticker.yml 头部注释：小时 cron 落地率 ~10%），分钟级节奏
-# 同样不能指望 cron，因此照搬 sync-ticker.yml 的「tick 自链式
+# 为什么存在：#148 引入的两条香港 SWR 同步需要 ~1 分钟级的同步节奏 + 业务
+# SLA（cann 的 910b-ubuntu 系列镜像在 tag 出现后 20 分钟内落 HK），而
+# sync-images.yml 是小时级。GitHub 的 schedule 事件在本仓库严重不可靠
+# （见 sync-ticker.yml 头部注释：小时 cron 落地率 ~10%），分钟级节奏同样
+# 不能指望 cron，因此照搬 sync-ticker.yml 的「tick 自链式
 # workflow_dispatch」做主时钟，schedule 只做兜底。
 #
-# 与 sync-images.yml 的关系：同一份 image-sync.json 配置、同一个
-# sync-images.sh 脚本、同一套 digest 缓存 key、同样的超时与凭据环境；
-# 节奏（分钟级）与 job 拆分（按 dest）不同。业务 SLA：cann 的 910b-ubuntu
-# 系列镜像需要在 tag 出现后 20 分钟内落到香港 SWR。
+# 范围（刻意收窄）：只覆盖 config/fast-sync.json 里定义的 pair——即 #148
+# 的两条 HK 同步（cann→HK 全量 tag、vllm-ascend→HK 的 lint tag）。cann→
+# quay 与其余所有镜像仍由小时级主链路（sync-images.yml + sync-images.sh）
+# 负责，本 workflow **不改任何共享脚本**，主链路零改动。
 #
 # 实测基线（2026-12-03，run 47120065533，GitHub 美国托管 runner）：
 #   - 单流 ~6.3 MB/s（910b-ubuntu 9.18GB 双架构 → 24.4min），5 并发聚合
@@ -18,45 +18,43 @@ name: HK Fast Sync (1min chain)
 #   - 旧结构（单 job 串行遍历 dest）：910b-ubuntu 从出现到落 HK 60.3min =
 #     35.5min（等 quay 全部复制完）+ 24.4min（自身复制）。
 #
-# 本结构（一个 workflow、多个 job，一个 job 同步一对 src→dest）：
-#   prepare：读 config/fast-sync.json（src 列表 + 可选 priority_tags），
-#     与 image-sync.json 做 join，展开成 pair 级 matrix（cann→quay、
-#     cann→HK、vllm-ascend→HK）。
-#   sync（每 pair 一个 job）：SYNC_ONLY_DEST 锁定单个 dest——dest 之间在
-#     不同 runner 上**并行**，慢 dest 不再串行拖住后面的 dest（这是旧结构
-#     60min 里的 35.5min 的根因）。TAG_PRIORITY_RE 生效时（fast-sync.json
-#     的 priority_tags），job 内先复制匹配的 tag（优先波，独享本 job 带宽），
-#     其余 tag 顺延。
+# 结构（一个 workflow、多个 job，一个 job 同步一对 src→dest）：
+#   prepare：读 fast-sync.json 的 pair，校验每个 (src,dest) 精确存在于
+#     image-sync.json（漂移红 run），展开成 pair 级 matrix。
+#   sync（每 pair 一个 job）：跑 .github/scripts/sync-hk-fast.sh——只同步
+#     本 pair，无 pre-pass、无缓存，优先波 tag 在 list-tags 后几秒内开始
+#     复制。dest 之间（本就只有两条不同 src 的 HK pair）天然在不同 runner
+#     上并行。
 #   tick     (workflow_dispatch)：睡到下一分钟边界 → 自 dispatch 本
-#     workflow（新 run 里 prepare/sync 干活、新 tick 续链）→ 退出。并发组
-#     保证任意时刻至多一条链；对齐到分钟边界是自纠偏的。
-#   watchdog (schedule)：链死了就重新 bootstrap。schedule 触发的 run 也会
-#     跑 prepare+sync（免费冗余，落地多少算多少）。
+#     workflow → 退出。并发组保证任意时刻至多一条链；对齐分钟边界自纠偏。
+#   watchdog (schedule)：链死了重新 bootstrap；schedule 触发的 run 也会跑
+#     prepare+sync（免费冗余，落地多少算多少）。
 #
-# 并发组说明：pair 级组 sync-images-pair-<src>-<dest>（不是 sync-images.yml
-#   的 per-src 组 sync-images-<src>）——pair 并行是本结构的核心，per-src 组
-#   会让同 src 的两个 pair job 互相排队。代价：与小时级 sync-images.yml 的
-#   per-src job 之间失去互斥，同 pair 可能偶发并发 copy（digest 守卫 + blob
-#   内容寻址幂等，两者收敛一致，仅浪费一次带宽；窗口极小）。快环自己的同
-#   pair 重入仍被 pair 组互斥（1 running + 1 pending）。
+# 优先波（SLA 核心）：fast-sync.json 的 priority_tags（正则）→
+#   TAG_PRIORITY_RE → job 内匹配的 tag 先复制、独享本 job 带宽，全部完成
+#   后其余 tag 才开始；其余顺延不影响正确性（下一轮 digest 比对收敛）。
 #
-# 节奏与现实预期：tick 每分钟一次；实际节奏 = max(60s, 单次 run 时长)。
-#   queue: single 下 pending 被分钟级 dispatch 持续刷新，不积压。SLA 的
-#   现实口径：910b-ubuntu 落 HK ≈ 检测(<1min) + 启动/巡检(~2min) + 复制。
-#   复制时间取决于独享带宽后的单流速度：若带宽是聚类型的（旧 24.4min 是
-#   5 路均分），优先波 ~5min 即达标；若是每连接限速 ~6.3MB/s，则 ~24min，
-#   仍差 4min——以合并后首个 daily build 的实测为准，届时再决定是否上
-#   双架构并行复制（可再减半）。
+# 并发组：pair 级 sync-hk-fast-pair-<src>-<dest>（独立命名空间，不与
+#   sync-images.yml 的 per-src 组互斥——互斥会让快环排在小时级 job（最长
+#   ~68min）后面，SLA 不可接受）。代价：与小时级 job 偶发同 tag 并发 copy，
+#   digest 守卫 + blob 内容寻址幂等保证收敛一致，仅浪费一次带宽，窗口极小。
+#   快环自己的同 pair 重入仍被 pair 组互斥（1 running + 1 pending）。
+#
+# 节奏与现实预期：tick 每分钟一次；实际节奏 = max(60s, 单次 run 时长)，
+#   queue: single 下 pending 被分钟级 dispatch 持续刷新，不积压。SLA 口径：
+#   910b-ubuntu 落 HK ≈ 检测(<1min) + 启动(~1.5min) + 复制。复制时间取决于
+#   独享带宽后的单流速度：旧 24.4min 是 5 路均分测得的——若是聚类型带宽，
+#   优先波 ~5min 即达标；若是每连接限速 ~6.3MB/s，则 ~24min 仍差 4min。
+#   以合并后首个 daily build 的优先波日志（Syncing→✅ Synced 间隔）实测
+#   为准，届时再决定是否上双架构并行复制（可再减半）。
 #
 # 运维：
 #   - 启动链：Actions → Run workflow（或 gh workflow run sync-hk-fast.yml）。
 #     请从 main 启动——链会在启动分支上自延续（GITHUB_REF_NAME 语义）。
 #   - 停链：禁用本 workflow。只 cancel 正在 sleep 的 tick run 没用，watchdog
 #     会把链拉起来。
-#   - 增删快同步镜像：改 image-sync.json + 同步改 fast-sync.json（test.yml
-#     校验两者一致，PR 时红；prepare 运行期断言兜底直推 main 的情况）。
-#   - 调整优先 tag：改 fast-sync.json 的 priority_tags（正则，作用于该 src
-#     的所有 pair job）。
+#   - 增删快同步 pair：改 fast-sync.json（src/dest 必须与 image-sync.json
+#     的条目精确一致，test.yml PR 时校验；优先 tag 用 priority_tags）。
 #   - 本链触发的 run：event=workflow_dispatch、actor=github-actions[bot]，
 #     每天约 1500 个 run（Actions 列表会变吵，属预期，告警请按 event 过滤；
 #     对 cancelled run 的告警需排除并发顶掉的情况，以免误报）。
@@ -79,19 +77,20 @@ jobs:
       - run: |
           fast=".github/workflows/config/fast-sync.json"
           cfg=".github/workflows/config/image-sync.json"
-          # pair 级展开：fast-sync.json 的每个 src × image-sync.json 里该 src
-          # 的每个 dest = 一个 job；priority_tags 从 fast-sync.json 带过来
-          matrix=$(jq -c --slurpfile fast "$fast" \
-            '[.[] | select(.src as $s | ($fast[0] | map(.src) | index($s)))
-              | .src as $s
-              | {src: $s, dest: .dest,
-                 priority_tags: (($fast[0][] | select(.src == $s) | .priority_tags) // "")}]' \
-            "$cfg")
-          # 不静默缩小：fast-sync.json 里的每个 src 都必须至少命中一个 dest
+          # pair 级展开：fast-sync.json 的每个 {src, dest, priority_tags?}
+          # 一个 job；只保留在 image-sync.json 中精确存在（src+dest 都匹配）
+          # 的 pair
+          matrix=$(jq -c --slurpfile cfg "$cfg" \
+            '[.[] | . as $e
+              | select($cfg[0] | any(.src == $e.src and .dest == $e.dest))
+              | {src: $e.src, dest: $e.dest, priority_tags: ($e.priority_tags // "")}]' \
+            "$fast")
+          # 不静默缩小：fast-sync.json 里的每个 pair 都必须命中，漂移红 run
+          # （test.yml 在 PR 时也校验，这里是直推 main 的兜底）
           want=$(jq length "$fast")
-          got=$(printf '%s' "$matrix" | jq '[.[].src] | unique | length')
+          got=$(printf '%s' "$matrix" | jq length)
           if [ "$want" -ne "$got" ]; then
-            echo "::error::fast-sync.json 列了 $want 个 src，但只有 $got 个在 image-sync.json 中命中；检查是否被删除或改名"
+            echo "::error::fast-sync.json 列了 $want 个 pair，但只有 $got 个在 image-sync.json 中精确命中；检查 src/dest 是否被删除或改名"
             exit 1
           fi
           echo "matrix=$matrix" >> $GITHUB_OUTPUT
@@ -99,7 +98,7 @@ jobs:
         id: set-matrix
 
   sync:
-    name: Sync ${{ matrix.src }} → ${{ matrix.dest }}
+    name: Fast sync ${{ matrix.src }} → ${{ matrix.dest }}
     needs: prepare
     runs-on: ubuntu-latest
     permissions:
@@ -110,69 +109,37 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJson(needs.prepare.outputs.matrix) }}
-    # pair 级并发组（见头部注释）：同 src 的不同 dest 在不同 job 上并行；
-    # 同 pair 跨 run 互斥（1 running + 1 pending）。与 sync-images.yml 的
-    # per-src 组不同名，两套之间偶发重叠由 digest 守卫收敛。
+    # pair 级并发组（见头部注释）：不与小时级 per-src 组互斥（SLA 优先），
+    # 快环自己的同 pair 重入互斥（1 running + 1 pending）
     concurrency:
-      group: sync-images-pair-${{ matrix.src }}-${{ matrix.dest }}
+      group: sync-hk-fast-pair-${{ matrix.src }}-${{ matrix.dest }}
       cancel-in-progress: false
-    # 与 sync-images.yml 相同的兜底口径：job 级 180 防同步步骤吞掉 SIGINT，
-    # 真正的超时控制在同步步骤自身的 170（step 级超时只取消该步，后续
-    # if: always() 的缓存 save 一定执行，缓存进度不丢）。
-    timeout-minutes: 180
+    # 快环口径比小时级的 180 收紧：正常一轮远小于此（空转 ~1min，daily
+    # batch ~50min）；超时杀掉的进度下一分钟续跑（digest 比对不重推）
+    timeout-minutes: 60
+    env:
+      # 只带这两条 pair 涉及的 registry 凭据（cann 源 / vllm 源 / HK 目标）
+      SWR_NORTH12_USER: ${{ vars.SWR_NORTH12_USER }}
+      SWR_NORTH12_SECRET: ${{ secrets.SWR_NORTH12_SECRET }}
+      SWR_HK_USER: ${{ vars.REGISTRY_HK_USER }}
+      SWR_HK_SECRET: ${{ secrets.SWR_HK_SECRET }}
+      QUAY_ASCEND_USER: ${{ vars.QUAY_ASCEND_USER }}
+      QUAY_ASCEND_PWD: ${{ secrets.QUAY_ASCEND_PWD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install jq and curl
-        run: microdnf install -y jq curl
+      - name: Install jq
+        run: microdnf install -y jq
 
-      - name: Restore digest cache
-        uses: actions/cache/restore@v4
-        with:
-          path: /tmp/digest-cache
-          # key 与 sync-images.yml 同一套，跨 workflow 共享
-          key: digest-cache-${{ matrix.src }}#${{ github.run_id }}
-          # 依次前缀回退（语义与 sync-images.yml 一致，详见其注释）
-          restore-keys: |
-            digest-cache-${{ matrix.src }}#
-            digest-cache-${{ matrix.src }}-
-
-      - name: Sync ${{ matrix.src }} → ${{ matrix.dest }}
+      - name: Fast sync ${{ matrix.src }} → ${{ matrix.dest }}
         env:
-          QUAY_ASCEND_USER: ${{ vars.QUAY_ASCEND_USER }}
-          QUAY_ASCEND_PWD: ${{ secrets.QUAY_ASCEND_PWD }}
-          DOCKERHUB_USER: ${{ vars.DOCKERHUB_USER }}
-          DOCKERHUB_PWD: ${{ secrets.DOCKERHUB_PWD }}
-          DOCKERHUB_PAGE_CAP: ${{ vars.DOCKERHUB_PAGE_CAP }}
-          HWCLOUD_USER: ${{ vars.HWCLOUD_USER }}
-          HWCLOUD_PWD: ${{ secrets.HWCLOUD_PWD }}
-          SWR_EAST3_USER: ${{ vars.SWR_EAST3_USER }}
-          SWR_EAST3_SECRET: ${{ secrets.SWR_EAST3_SECRET }}
-          SWR_HK_USER: ${{ vars.REGISTRY_HK_USER }}
-          SWR_HK_SECRET: ${{ secrets.SWR_HK_SECRET }}
-          SWR_NORTH12_USER: ${{ vars.SWR_NORTH12_USER }}
-          SWR_NORTH12_SECRET: ${{ secrets.SWR_NORTH12_SECRET }}
-          SWR_NORTH4_USER: ${{ vars.SWR_NORTH4_USER }}
-          SWR_NORTH4_SECRET: ${{ secrets.SWR_NORTH4_SECRET }}
-          QUAY_ATLAS_INFERENCE_USER: ${{ vars.QUAY_ATLAS_INFERENCE_USER }}
-          QUAY_ATLAS_INFERENCE_PWD: ${{ secrets.QUAY_ATLAS_INFERENCE_PWD }}
           CURRENT_SRC: ${{ matrix.src }}
-          # 本 job 只同步这一个 dest（脚本运行级覆盖，见 sync-images.sh）
-          SYNC_ONLY_DEST: ${{ matrix.dest }}
+          CURRENT_DEST: ${{ matrix.dest }}
           # 优先波：fast-sync.json 的 priority_tags（空 = 无优先波）
           TAG_PRIORITY_RE: ${{ matrix.priority_tags }}
-        timeout-minutes: 170
-        run: bash .github/scripts/sync-images.sh
-
-      - name: Save digest cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: /tmp/digest-cache
-          # 带 run_attempt：同一 run 被 re-run 时 key 不同，避免 save 撞
-          # already exists（与 sync-images.yml 一致）
-          key: digest-cache-${{ matrix.src }}#${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 55
+        run: bash .github/scripts/sync-hk-fast.sh
 
   tick:
     name: Tick (chain next minute)

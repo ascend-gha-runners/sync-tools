@@ -1,6 +1,7 @@
 set -euo pipefail
-# 快同步单 pair 脚本：只同步 CURRENT_SRC → CURRENT_DEST 这一对（由
-# config/fast-sync.json 定义，即 #148 的两条 HK 同步）。核心语义对齐
+# 快同步单 lane 脚本：只同步 CURRENT_SRC → CURRENT_DEST 这一对中、属于本
+# lane 的 tag（由 config/fast-sync.json 定义，即 #148 的两条 HK 同步；cann
+# 拆成 910b-ubuntu 专线 lane + 其余 tag 的 rest lane）。核心语义对齐
 # sync-images.sh 的不变式：
 #   - digest 比对（多架构比较子 manifest digest 集合，content-addressed 跨
 #     registry 稳定），内容未变不重推；
@@ -8,16 +9,15 @@ set -euo pipefail
 #   - 单 tag 失败记事件不中断整轮，汇总时决定退出码（下一分钟整轮重跑自愈）。
 #
 # 与 sync-images.sh 的差异（刻意，主链路零改动）：
-#   - 只有一个 dest：job 已按 pair 拆分，没有 dest 串行循环；
-#   - 没有 324 tag 的 pre-pass：worker 直接 inspect 自己的 tag，优先波
-#     tag 在 list-tags 之后几秒内就开始复制（SLA 路径尽量薄）；
-#   - TAG_PRIORITY_RE 优先波：匹配的 tag 先复制、独享本 job 带宽，全部
-#     完成后其余 tag 才开始（其余顺延由下一轮 digest 比对收敛）；
+#   - 只有一个 dest：job 已按 lane 拆分，没有 dest 串行循环；
+#   - 没有 324 tag 的 pre-pass：worker 直接 inspect 自己的 tag，新 tag 在
+#     list-tags 之后几秒内就开始复制（SLA 路径尽量薄）；
+#   - LANE_TAG_FILTER / LANE_TAG_EXCLUDE 圈定本 lane 的 tag 范围（来自
+#     fast-sync.json；filter 为空时回落 image-sync.json 该 src 的 filter，
+#     口径与主链路一致）；
 #   - 不走 actions/cache：这两条没有 docker.io dest（缓存对非 docker.io
 #     dest 无意义），还省掉 ~1500 run/天的缓存写入对其他 src digest 缓存
 #     的 LRU 冲击。
-# tag_filter 仍以 image-sync.json 为唯一事实源（同 sync-images.sh 的规则：
-# 取该 src 第一个条目的 filter），保证与小时级主链路过滤口径一致。
 
 get_creds() {
   local c=""
@@ -128,8 +128,13 @@ if ! jq -e --arg s "$SRC" --arg d "$DEST" 'any(.src == $s and .dest == $d)' "$CO
   exit 1
 fi
 
-# tag_filter 同 sync-images.sh 的规则：该 src 第一个条目的 filter
-TAG_FILTER=$(jq -r --arg src "$SRC" 'first(.[] | select(.src == $src) | .tag_filter // empty)' "$CONFIG")
+# tag 范围：LANE_TAG_FILTER 圈定（空则回落 image-sync.json 该 src 第一个
+# 条目的 filter，与主链路口径一致），LANE_TAG_EXCLUDE 再剔除（rest lane 用）
+if [ -n "${LANE_TAG_FILTER:-}" ]; then
+  TAG_FILTER="$LANE_TAG_FILTER"
+else
+  TAG_FILTER=$(jq -r --arg src "$SRC" 'first(.[] | select(.src == $src) | .tag_filter // empty)' "$CONFIG")
+fi
 
 SRC_CREDS=$(get_creds "$SRC")
 DEST_CREDS=$(get_creds "$DEST")
@@ -153,6 +158,9 @@ else
   TAGS=$(printf '%s' "$TAGS_RAW" | jq -r '.Tags[]')
 fi
 TAGS=$(printf '%s\n' "$TAGS" | sed '/^$/d' | sort -u)
+if [ -n "${LANE_TAG_EXCLUDE:-}" ]; then
+  TAGS=$(printf '%s\n' "$TAGS" | grep -Ev "$LANE_TAG_EXCLUDE" || true)
+fi
 
 if [ -z "$TAGS" ]; then
   echo "No tags found for $SRC (filter=${TAG_FILTER:-none})"
@@ -160,24 +168,10 @@ if [ -z "$TAGS" ]; then
 fi
 
 TAG_COUNT=$(printf '%s\n' "$TAGS" | wc -l)
-echo "Fast sync $SRC → $DEST：$TAG_COUNT 个 tag（filter=${TAG_FILTER:-无}）"
-
-# 优先波：SLA 关键 tag 先复制、独享本 job 带宽；全部完成后其余 tag 才开始
-if [ -n "${TAG_PRIORITY_RE:-}" ]; then
-  PRIORITY_TAGS=$(printf '%s\n' "$TAGS" | grep -E "$TAG_PRIORITY_RE" || true)
-  OTHER_TAGS=$(printf '%s\n' "$TAGS" | grep -Ev "$TAG_PRIORITY_RE" || true)
-  PRIORITY_COUNT=$(printf '%s\n' "$PRIORITY_TAGS" | sed '/^$/d' | wc -l)
-  echo "Priority wave: $PRIORITY_COUNT tag(s) match '$TAG_PRIORITY_RE' (copied first)"
-else
-  PRIORITY_TAGS=""
-  OTHER_TAGS="$TAGS"
-fi
+echo "Fast sync $SRC → $DEST (lane ${LANE_NAME:-default})：$TAG_COUNT 个 tag（filter=${TAG_FILTER:-无} exclude=${LANE_TAG_EXCLUDE:-无}）"
 
 P="${TAG_PARALLELISM:-8}"
-if [ -n "$PRIORITY_TAGS" ]; then
-  printf '%s\n' "$PRIORITY_TAGS" | xargs -P "$P" -n 1 bash -c 'worker "$1"' _ || true
-fi
-printf '%s\n' "$OTHER_TAGS" | xargs -P "$P" -n 1 bash -c 'worker "$1"' _ || true
+printf '%s\n' "$TAGS" | xargs -P "$P" -n 1 bash -c 'worker "$1"' _ || true
 
 SYNCED=$(awk -F'\t' '$1=="synced"' "$EVENTS" | wc -l)
 SKIPPED=$(awk -F'\t' '$1=="skipped"' "$EVENTS" | wc -l)

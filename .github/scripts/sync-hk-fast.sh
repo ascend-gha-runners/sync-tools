@@ -8,6 +8,12 @@ set -euo pipefail
 #   - inspect 失败分类：rc 3 = tag 确认不存在；rc 4 = 重试后仍失败；
 #   - 单 tag 失败记事件不中断整轮，汇总时决定退出码（下一分钟整轮重跑自愈）。
 #
+# 已知未移植的主脚本分支（刻意，正确性由「下一分钟整轮重跑 + digest 比对」
+# 兜底自愈）：copy exit 2 之后的 dest live verify（#155/#80 教训：防假成功
+# 写缓存——本脚本不写缓存，假成功的 tag 会在下一轮 digest 比对中现形并
+# 重试）；rc=5 鉴权 / rc=6 限速的立即失败分类（本范围无 docker.io，无配额
+# 语义）。因此「语义对齐」不含这两处，改口径时留意。
+#
 # 与 sync-images.sh 的差异（刻意，主链路零改动）：
 #   - 只有一个 dest：job 已按 lane 拆分，没有 dest 串行循环；
 #   - 没有 324 tag 的 pre-pass：worker 直接 inspect 自己的 tag，新 tag 在
@@ -128,12 +134,16 @@ if ! jq -e --arg s "$SRC" --arg d "$DEST" 'any(.src == $s and .dest == $d)' "$CO
   exit 1
 fi
 
-# tag 范围：LANE_TAG_FILTER 圈定（空则回落 image-sync.json 该 src 第一个
-# 条目的 filter，与主链路口径一致），LANE_TAG_EXCLUDE 再剔除（rest lane 用）
+# tag 范围：LANE_TAG_FILTER 圈定（空则回落 image-sync.json 中该 (src,dest)
+# 条目自己的 filter——pair 已精确锁定，比主脚本「该 src 第一个条目」的口径
+# 更贴合本 lane；当前两条 cann 条目均无 filter，两种口径无实际差异），
+# LANE_TAG_EXCLUDE 再剔除（rest lane 用；-i 与 jq test($f; "i") 的大小写
+# 口径对齐，避免大小写变体 tag 同时进两个 lane 双份同步）
 if [ -n "${LANE_TAG_FILTER:-}" ]; then
   TAG_FILTER="$LANE_TAG_FILTER"
 else
-  TAG_FILTER=$(jq -r --arg src "$SRC" 'first(.[] | select(.src == $src) | .tag_filter // empty)' "$CONFIG")
+  TAG_FILTER=$(jq -r --arg src "$SRC" --arg dest "$DEST" \
+    'first(.[] | select(.src == $src and .dest == $dest) | .tag_filter // empty)' "$CONFIG")
 fi
 
 SRC_CREDS=$(get_creds "$SRC")
@@ -159,7 +169,7 @@ else
 fi
 TAGS=$(printf '%s\n' "$TAGS" | sed '/^$/d' | sort -u)
 if [ -n "${LANE_TAG_EXCLUDE:-}" ]; then
-  TAGS=$(printf '%s\n' "$TAGS" | grep -Ev "$LANE_TAG_EXCLUDE" || true)
+  TAGS=$(printf '%s\n' "$TAGS" | grep -Eiv "$LANE_TAG_EXCLUDE" || true)
 fi
 
 if [ -z "$TAGS" ]; then

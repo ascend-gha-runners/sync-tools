@@ -125,14 +125,6 @@ jobs:
     # 快环口径比小时级的 180 收紧：正常一轮远小于此（空转 ~1min，daily
     # batch ~50min）；超时杀掉的进度下一分钟续跑（digest 比对不重推）
     timeout-minutes: 60
-    env:
-      # 只带这两条 pair 涉及的 registry 凭据（cann 源 / vllm 源 / HK 目标）
-      SWR_NORTH12_USER: ${{ vars.SWR_NORTH12_USER }}
-      SWR_NORTH12_SECRET: ${{ secrets.SWR_NORTH12_SECRET }}
-      SWR_HK_USER: ${{ vars.REGISTRY_HK_USER }}
-      SWR_HK_SECRET: ${{ secrets.SWR_HK_SECRET }}
-      QUAY_ASCEND_USER: ${{ vars.QUAY_ASCEND_USER }}
-      QUAY_ASCEND_PWD: ${{ secrets.QUAY_ASCEND_PWD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -142,6 +134,14 @@ jobs:
 
       - name: Fast sync lane ${{ matrix.lane }}
         env:
+          # 凭据放 step 级（最小暴露：microdnf/checkout 等步骤不可见），
+          # 只带这两条 pair 涉及的 registry（cann 源 / vllm 源 / HK 目标）
+          SWR_NORTH12_USER: ${{ vars.SWR_NORTH12_USER }}
+          SWR_NORTH12_SECRET: ${{ secrets.SWR_NORTH12_SECRET }}
+          SWR_HK_USER: ${{ vars.REGISTRY_HK_USER }}
+          SWR_HK_SECRET: ${{ secrets.SWR_HK_SECRET }}
+          QUAY_ASCEND_USER: ${{ vars.QUAY_ASCEND_USER }}
+          QUAY_ASCEND_PWD: ${{ secrets.QUAY_ASCEND_PWD }}
           CURRENT_SRC: ${{ matrix.src }}
           CURRENT_DEST: ${{ matrix.dest }}
           LANE_NAME: ${{ matrix.lane }}

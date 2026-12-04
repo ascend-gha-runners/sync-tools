@@ -60,6 +60,7 @@ manifest_id() {
       id=$(printf '%s' "$raw" | jq -r 'if .manifests then [.manifests[].digest] | sort | join(",") else .config.digest // empty end' 2>/dev/null || true)
       rm -f "$err"
       if [ -n "$id" ]; then
+        LAST_RAW="$raw"   # 调用方可复用原始 manifest（如双架构拆分），省一次 inspect
         printf '%s' "$id"
         return 0
       fi
@@ -94,6 +95,7 @@ worker() {
   fi
 
   s_id=$(manifest_id "$SRC:$tag" "${si[@]}") || s_rc=$?
+  s_raw="${LAST_RAW:-}"   # manifest_id 成功时留下的原始 manifest，双架构拆分复用
   if [ "$s_rc" -eq 3 ]; then
     printf 'skipped\t%s\n' "$tag" >> "$EVENTS"
     return 0
@@ -120,29 +122,45 @@ worker() {
   # （单流独享也只有 ~6.0，流数线性扩展聚合），单流复制 9.18GB 双架构镜像
   # 要 ~24min。源是 manifest list 时改为：子 manifest 各起一个 skopeo 并行
   # 复制到 dest 固定 temp tag（blob 载体），全部完成后 --all 组装真实 tag
-  # （已存在 blob 跳过、只重推 manifest/index，秒级；本地实测 0.2MB 源流量）。
+  # （已存在 blob 跳过、只重推 manifest/index，秒级；真实 SWR 验证 #194：
+  # warm path 子复制/组装均 7s、源端 RX=0）。
   # 真实 tag 的写入是原子的：旧版本/不存在 → 完整正确的多架构 index，不会
   # 出现半成品状态。temp tag（_fastsync_arch_N，固定名、每轮覆盖、不累积）
   # 只作为 blob 载体存在；并发 worker 竞争同名 temp tag 无害——组装按内容
   # 重推 manifest，正确性不依赖 temp tag 的最终指向。
-  # 任一子复制失败 → 回退单流 --all（正确性优先，慢就慢）。
-  RAW=$(skopeo --command-timeout 60s inspect --raw "${si[@]}" "docker://$SRC:$tag" 2>/dev/null || true)
+  # 任一子复制失败 → 打印失败子复制日志尾部 → 回退单流 --all（正确性优先）。
+  # 子 manifest 数超过 DUALARCH_MAX_SUBS（默认 5，带宽实测线性扩展的边界）
+  # 时放弃并行、直接单流：buildx 产物可能带 attestation 子 manifest，数量
+  # 不可控，超界场景未实测不冒进。
+  RAW="$s_raw"
+  if [ -z "$RAW" ]; then
+    RAW=$(skopeo --command-timeout 60s --retry-times 3 inspect --raw "${si[@]}" "docker://$SRC:$tag" 2>/dev/null || true)
+  fi
   SUBDIGESTS=$(printf '%s' "$RAW" | jq -r 'if .manifests then [.manifests[].digest] | join(" ") else empty end' 2>/dev/null || true)
   SUBN=$(printf '%s\n' "$SUBDIGESTS" | wc -w)
+  MAXSUBS="${DUALARCH_MAX_SUBS:-5}"
 
-  if [ "$SUBN" -ge 2 ]; then
+  if [ "$SUBN" -ge 2 ] && [ "$SUBN" -le "$MAXSUBS" ]; then
     echo "  dual-arch parallel: $SUBN sub-manifests"
-    i=0; pids=""
+    i=0; subjobs=""
     for d in $SUBDIGESTS; do
       i=$((i + 1))
+      sublog="/tmp/fs-sub-$$-$i.log"
       skopeo copy --retry-times 3 --retry-delay 5s \
         "${cp_src[@]}" "${cp_dst[@]}" \
-        "docker://$SRC@$d" "docker://$DEST:_fastsync_arch_$i" >/dev/null 2>&1 &
-      pids="$pids $!"
+        "docker://$SRC@$d" "docker://$DEST:_fastsync_arch_$i" >"$sublog" 2>&1 &
+      subjobs="$subjobs $!:$sublog"
     done
-    fail=0
-    for p in $pids; do wait "$p" || fail=1; done
+    fail=0; failed_logs=""
+    for pl in $subjobs; do
+      p=${pl%%:*}; lg=${pl#*:}
+      if ! wait "$p"; then
+        fail=1
+        failed_logs="$failed_logs $lg"
+      fi
+    done
     if [ "$fail" -eq 0 ]; then
+      rm -f /tmp/fs-sub-$$-*.log
       if skopeo copy --all \
         --retry-times 3 \
         --retry-delay 5s \
@@ -157,6 +175,11 @@ worker() {
       fi
     else
       echo "  dual-arch partial failure, fallback to single-stream --all"
+      for lg in $failed_logs; do
+        echo "  --- failed sub-copy $(basename "$lg") tail ---"
+        tail -5 "$lg" 2>/dev/null || true
+      done
+      rm -f /tmp/fs-sub-$$-*.log
       if skopeo copy --all \
         --retry-times 3 \
         --retry-delay 5s \

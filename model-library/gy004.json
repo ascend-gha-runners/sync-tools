@@ -11,6 +11,12 @@
       "platform": "modelscope"
     },
     {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-8B-Base",
+      "legacy_layout": true
+    },
+    {
       "model_name": "Qwen3.5-9B-Eagle3-ShareGPTocal-di",
       "organization": "leslie1776",
       "platform": "modelscope"

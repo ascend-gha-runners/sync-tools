@@ -27,6 +27,9 @@ jobs:
       DST_USER: ${{ vars.REGISTRY_HK_USER }}
       DST_PWD: ${{ secrets.SWR_HK_SECRET }}
     steps:
+      - name: Install jq
+        run: microdnf install -y jq
+
       - name: Verify
         run: |
           set +e

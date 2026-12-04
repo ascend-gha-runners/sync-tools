@@ -31,9 +31,26 @@ jobs:
           FAST=.github/workflows/config/fast-sync.json
           CFG=.github/workflows/config/image-sync.json
 
-          # 非空、全字符串、无重复
-          if ! jq -e 'type == "array" and length > 0 and all(type == "string") and (length == (unique | length))' "$FAST" > /dev/null; then
-            echo "ERROR: $FAST 必须是非空、无重复的字符串数组："
+          if [ ! -s "$FAST" ]; then
+            echo "ERROR: $FAST 不存在或为空"
+            exit 1
+          fi
+
+          # 结构：非空数组；每项 {src: 非空字符串, priority_tags?: 非空字符串}；
+          # src 无重复；priority_tags 是合法正则
+          if ! jq -e '
+            type == "array" and length > 0
+            and all(type == "object" and (.src | type == "string" and length > 0))
+            and all(
+                 (has("priority_tags") and (.priority_tags | type == "string" and length > 0))
+                 or (has("priority_tags") | not)
+               )
+            and ((map(.src) | length) == (map(.src) | unique | length))
+            and ([.[] | select(has("priority_tags"))
+                  | .priority_tags as $re
+                  | try ("x" | test($re) | true) catch false] | all)
+          ' "$FAST" > /dev/null; then
+            echo "ERROR: $FAST 结构不合法（每项应为 {src: string, priority_tags?: 合法正则}，src 不得重复）："
             jq -c . "$FAST" || true
             exit 1
           fi
@@ -42,7 +59,7 @@ jobs:
           # sync-hk-fast.yml 的 matrix 会静默缩小、镜像退回小时级，这里在
           # PR 时就把它变红
           MISSING=$(jq -rn --slurpfile fast "$FAST" --slurpfile cfg "$CFG" \
-            '[$fast[0][] | select(. as $s | (($cfg[0] | map(.src)) | index($s) | not))] | join("\n")')
+            '[ $fast[0][] | select(.src as $s | (($cfg[0] | map(.src)) | index($s) | not)) | .src ] | join("\n")')
           if [ -n "$MISSING" ]; then
             echo "ERROR: fast-sync.json 里的 src 在 image-sync.json 中不存在（被删除或改名？）："
             echo "$MISSING"

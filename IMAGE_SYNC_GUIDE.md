@@ -36,7 +36,7 @@ docker pull quay.io/ascend/sglang:[tag]
 ### 注意事项
 
 - 华为云 SWR 和 Quay.io 的镜像仅包含 **CANN 相关标签**，其他标签不会同步。
-- 同步频率为每小时一次，新标签可能需要等待同步完成。其中 `atlas_inference/cann`（全量 tag）与 `ascend-ci/vllm-ascend`（lint tag）另有分钟级快同步（[sync-hk-fast.yml](.github/workflows/sync-hk-fast.yml)），变更约 1 分钟内可检测到（大镜像跨区 copy 时间另计）。
+- 同步频率为每小时一次，新标签可能需要等待同步完成。其中 `atlas_inference/cann`（全量 tag）与 `ascend-ci/vllm-ascend`（lint tag）另有分钟级快同步（[sync-hk-fast.yml](.github/workflows/sync-hk-fast.yml)，按 dest 拆 job 并行）：cann 的 910b-ubuntu 系列为优先波（先复制、独占带宽），其余变更约 1 分钟内检测到（大镜像跨区 copy 时间另计）。
 
 ## 2. quay.io/ascend 下基础镜像的同步
 

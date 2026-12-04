@@ -1,4 +1,9 @@
 [
-  "swr.cn-north-12.myhuaweicloud.com/atlas_inference/cann",
-  "quay.io/ascend-ci/vllm-ascend"
+  {
+    "src": "swr.cn-north-12.myhuaweicloud.com/atlas_inference/cann",
+    "priority_tags": "910b-ubuntu"
+  },
+  {
+    "src": "quay.io/ascend-ci/vllm-ascend"
+  }
 ]

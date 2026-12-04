@@ -249,5 +249,19 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "volcengine/verl",
+    "runner_label": "linux-aarch64-a3-800i-verl-fed-8",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "wangdongleix",
+        "model_name": "Kimi-K3-expert16-top8-100B-CountBenchQA",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": []
   }
 ]

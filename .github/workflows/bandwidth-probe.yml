@@ -1,0 +1,123 @@
+name: Bandwidth Probe (one-off measurement)
+
+# 一次性测量（临时分支 measure/bw-probe，不合并）：回答「910b-ubuntu 专线
+# 独享带宽后单流能跑多快」——昨天 5 并发各自 ~6.3MB/s、聚合 ~31MB/s，无法
+# 区分「每连接限速」还是「聚合均分」。只读拉取 SWR cn-north-12 的既有 blob
+# （digest 与已同步镜像一致，无写操作），凭据与同步 job 同源。
+#
+# probe job（单 runner）：
+#   phase1 solo   —— 单流速度（今天 910b 专线的预测值）
+#   phase2 x2     —— 双架构并行复制的预测值
+#   phase3 x5     —— 复现昨天 5 并发的条件（对照组）
+# background job（另一 runner）：持续 solo 拉取。probe 跑 x5 时若
+#   background 速度同步掉到 ~6.3 → 限速在 SWR/路径侧（跨 runner 共享）；
+#   若 background 仍 ~31 → runner 侧独立，专线有效。
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  probe:
+    name: Solo / x2 / x5 pull probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SWR_USER: ${{ vars.SWR_NORTH12_USER }}
+      SWR_PWD: ${{ secrets.SWR_NORTH12_SECRET }}
+    steps:
+      - name: Probe
+        run: |
+          set -uo pipefail
+          REPO="swr.cn-north-12.myhuaweicloud.com"
+          IMAGE="atlas_inference/cann"
+          BLOBS=(
+            sha256:d9724db961e28c0849651ef36477f276209cddc75422733f71d9da6ccbc16234
+            sha256:c2dad5e8b3d12b56998f1d845ef85e74898abbe68ddef531ed2b85b6c1c2769c
+            sha256:bdee87b1db1f06969f86b7e7c56981ce412fdcc55da3cf7bb94698340514fd8a
+            sha256:1598419fd3c5f9862fff02b6e859480d572cfa6d3d7a1974aac99acf2ada67ef
+            sha256:145f8bc1d2c67471c4aa02399e8daea9ba953395e4b3418cb077c65cd2826a81
+            sha256:229fe90d0e83a126d29a59ca7a02ece04fb45a248fbad3bec3601f2babbe26b4
+            sha256:0764ce352d378bbcbeae098bf2c72f93af8ed0da6e9a4145fd65fe58b430ff13
+            sha256:dbbb1a4d01422aeac55bbda578948a5f008cb27a892addaf2a6842b5e58632a0
+          )
+
+          # 鉴权：优先 basic（docker login 同款），401 则走 Bearer token
+          code=$(curl -sS -u "$SWR_USER:$SWR_PWD" -o /dev/null -w '%{http_code}' "https://$REPO/v2/" || true)
+          if [ "$code" = "200" ]; then
+            echo "auth: basic OK"
+          else
+            echo "auth: basic got $code, trying bearer token"
+            hdr=$(curl -sSI "https://$REPO/v2/" | tr -d '\r' | grep -i '^www-authenticate:' || true)
+            realm=$(printf '%s' "$hdr" | grep -oE 'realm="[^"]+"' | head -1 | sed 's/realm="//;s/"//')
+            service=$(printf '%s' "$hdr" | grep -oE 'service="[^"]+"' | head -1 | sed 's/service="//;s/"//')
+            tok=$(curl -sS -u "$SWR_USER:$SWR_PWD" "${realm}?service=${service}&scope=repository:${IMAGE}:pull" | jq -r '.token // .access_token // empty' || true)
+            [ -n "$tok" ] && echo "::error::SWR bearer token 获取失败" && exit 1
+            export BEARER="$tok"
+          fi
+
+          probe() {  # $1 = blob digest, $2 = label
+            local url="https://$REPO/v2/$IMAGE/blobs/$1" rc=0 out=""
+            if [ -n "${BEARER:-}" ]; then
+              out=$(curl -sS -H "Authorization: Bearer $BEARER" -o /dev/null --max-time 150 \
+                    -w '%{http_code} %{size_download} %{speed_download}' "$url" 2>/dev/null) || rc=$?
+            else
+              out=$(curl -sS -u "$SWR_USER:$SWR_PWD" -o /dev/null --max-time 150 \
+                    -w '%{http_code} %{size_download} %{speed_download}' "$url" 2>/dev/null) || rc=$?
+            fi
+            # curl 超时（rc=28）也会输出 -w 统计，速度依然有效
+            local http gibs mbps
+            http=$(printf '%s' "$out" | awk '{print $1}')
+            gibs=$(printf '%s' "$out" | awk '{printf "%.2f", $2/1024/1024/1024}')
+            mbps=$(printf '%s' "$out" | awk '{printf "%.1f", $3/1024/1024}')
+            echo "  [$2] $(date -u +%H:%M:%S)Z http=$http got=${gibs}GB speed=${mbps}MB/s (curl_rc=$rc)"
+          }
+
+          sleep 120   # 等 background job 起跑，制造重叠窗口
+          echo "=== phase 1: solo（单流，今天 910b 专线的预测值） ==="
+          probe "${BLOBS[0]}" solo
+          echo "=== phase 2: x2 并发（双架构并行复制的预测值） ==="
+          probe "${BLOBS[1]}" duo-a & probe "${BLOBS[2]}" duo-b & wait
+          echo "=== phase 3: x5 并发（复现昨天的条件） ==="
+          for i in 3 4 5 6 7; do probe "${BLOBS[$i]}" quint-$i & done; wait
+          echo "=== probe done ==="
+
+  background:
+    name: Solo loop on another runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SWR_USER: ${{ vars.SWR_NORTH12_USER }}
+      SWR_PWD: ${{ secrets.SWR_NORTH12_SECRET }}
+    steps:
+      - name: Loop
+        run: |
+          set -uo pipefail
+          REPO="swr.cn-north-12.myhuaweicloud.com"
+          IMAGE="atlas_inference/cann"
+          BLOB="sha256:11a3d5fac065403a2c2158c51b5ae20ee76a375396982a3f14f5a221934c5818"
+
+          code=$(curl -sS -u "$SWR_USER:$SWR_PWD" -o /dev/null -w '%{http_code}' "https://$REPO/v2/" || true)
+          if [ "$code" != "200" ]; then
+            hdr=$(curl -sSI "https://$REPO/v2/" | tr -d '\r' | grep -i '^www-authenticate:' || true)
+            realm=$(printf '%s' "$hdr" | grep -oE 'realm="[^"]+"' | head -1 | sed 's/realm="//;s/"//')
+            service=$(printf '%s' "$hdr" | grep -oE 'service="[^"]+"' | head -1 | sed 's/service="//;s/"//')
+            tok=$(curl -sS -u "$SWR_USER:$SWR_PWD" "${realm}?service=${service}&scope=repository:${IMAGE}:pull" | jq -r '.token // .access_token // empty' || true)
+            export BEARER="$tok"
+          fi
+
+          for i in 1 2 3 4 5 6 7 8; do
+            rc=0
+            if [ -n "${BEARER:-}" ]; then
+              out=$(curl -sS -H "Authorization: Bearer $BEARER" -o /dev/null --max-time 90 \
+                    -w '%{http_code} %{size_download} %{speed_download}' \
+                    "https://$REPO/v2/$IMAGE/blobs/$BLOB" 2>/dev/null) || rc=$?
+            else
+              out=$(curl -sS -u "$SWR_USER:$SWR_PWD" -o /dev/null --max-time 90 \
+                    -w '%{http_code} %{size_download} %{speed_download}' \
+                    "https://$REPO/v2/$IMAGE/blobs/$BLOB" 2>/dev/null) || rc=$?
+            fi
+            gibs=$(printf '%s' "$out" | awk '{printf "%.2f", $2/1024/1024/1024}')
+            mbps=$(printf '%s' "$out" | awk '{printf "%.1f", $3/1024/1024}')
+            echo "  [bg-$i] $(date -u +%H:%M:%S)Z http=$(printf '%s' "$out" | awk '{print $1}') got=${gibs}GB speed=${mbps}MB/s (curl_rc=$rc)"
+          done
+          echo "=== background done ==="

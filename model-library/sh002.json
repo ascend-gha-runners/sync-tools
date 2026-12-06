@@ -1,0 +1,93 @@
+{
+  "models": [
+    {
+      "platform": "huggingface",
+      "organization": "MiniMaxAI",
+      "model_name": "MiniMax-H3-Image",
+      "local_revision": "8ced60068623def5b74b4d10558117cb61d6482d",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795515257
+    },
+    {
+      "platform": "huggingface",
+      "organization": "Qwen",
+      "model_name": "Qwen3-0.6B",
+      "local_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1794814360
+    },
+    {
+      "platform": "huggingface",
+      "organization": "istupakov",
+      "model_name": "silero-vad-onnx",
+      "local_revision": "8b14476858ef240c50b3884bb38cc67290c1cc70",
+      "local_revision_kind": "commit",
+      "local_updated_at": 1795511687
+    },
+    {
+      "platform": "modelscope",
+      "organization": "Inferact",
+      "model_name": "MiniMax-M3-EAGLE3-GQA",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795584515
+    },
+    {
+      "platform": "modelscope",
+      "organization": "MiniMax",
+      "model_name": "MiniMax-M3-MXFP8",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795584149
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V4-Flash",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1792571550
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V4-Flash-0731",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1792570294
+    },
+    {
+      "platform": "modelscope",
+      "organization": "deepseek-ai",
+      "model_name": "DeepSeek-V4.1-Flash-1017",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1796027331
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "model_name": "GLM-5.3-Flash-W8A8-MXFP8-9L-MTP1",
+      "local_revision": "master",
+      "local_revision_kind": "branch",
+      "local_updated_at": 1795657673
+    }
+  ],
+  "datasets": [
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix0_in131072_bs500_MiniMax_w8a8_0626"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix90_in131072_bs1000_Minimax"
+    },
+    {
+      "platform": "modelscope",
+      "organization": "vllm-ascend",
+      "dataset_name": "GSM8K_prefix99_in131072_bs500_MiniMax_w8a8_0626"
+    }
+  ]
+}

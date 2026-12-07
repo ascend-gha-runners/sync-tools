@@ -260,5 +260,18 @@
         "dataset_name": "GSM8K_prefix90_in131072_bs500_DeepSeek-V4-Flash-0731"
       }
     ]
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800i-8-cn12-001",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Ex0bit",
+        "model_name": "Qwen3.6-27B-PRISM-EAGLE3"
+      }
+    ],
+    "datasets": []
   }
 ]

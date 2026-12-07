@@ -273,5 +273,16 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "volcengine/verl",
+    "runner_label": "linux-aarch64-a3-800i-verl-fed-8",
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "wangdongleix",
+        "dataset_name": "CountBenchQA"
+      }
+    ]
   }
 ]

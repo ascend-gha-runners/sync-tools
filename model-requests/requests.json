@@ -260,5 +260,16 @@
         "dataset_name": "GSM8K_prefix90_in131072_bs500_DeepSeek-V4-Flash-0731"
       }
     ]
+  },
+  {
+    "repo": "volcengine/verl",
+    "runner_label": "linux-aarch64-a3-800i-verl-fed-8",
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "wangdongleix",
+        "dataset_name": "CountBenchQA"
+      }
+    ]
   }
 ]

@@ -262,6 +262,19 @@
     ]
   },
   {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800i-8-cn12-001",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Ex0bit",
+        "model_name": "Qwen3.6-27B-PRISM-EAGLE3"
+      }
+    ],
+    "datasets": []
+  },
+  {
     "repo": "volcengine/verl",
     "runner_label": "linux-aarch64-a3-800i-verl-fed-8",
     "datasets": [

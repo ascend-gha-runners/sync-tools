@@ -33,6 +33,11 @@
     {
       "platform": "huggingface",
       "organization": "vllm",
+      "model_name": "Qwen3-8B-fp-w8g128x128-for-ut"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "vllm",
       "model_name": "e5-base"
     },
     {

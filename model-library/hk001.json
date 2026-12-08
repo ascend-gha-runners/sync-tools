@@ -31,6 +31,11 @@
       "model_name": "self_cognition_Alice"
     },
     {
+      "model_name": "Qwen3-8B-MXFP8-AR",
+      "organization": "vllm",
+      "platform": "huggingface"
+    },
+    {
       "platform": "huggingface",
       "organization": "vllm",
       "model_name": "Qwen3-8B-fp-w8g128x128-for-ut"
@@ -41,14 +46,59 @@
       "model_name": "e5-base"
     },
     {
+      "model_name": "e5-large",
+      "organization": "vllm",
+      "platform": "huggingface"
+    },
+    {
+      "model_name": "gpt-oss-20b-lora-adapter-text2sql",
+      "organization": "vllm",
+      "platform": "huggingface"
+    },
+    {
+      "model_name": "ilama-text2sql-spider",
+      "organization": "vllm",
+      "platform": "huggingface"
+    },
+    {
       "platform": "huggingface",
       "organization": "vllm",
       "model_name": "mixtral-lora"
     },
     {
+      "model_name": "multilingual-e5-large",
+      "organization": "vllm",
+      "platform": "huggingface"
+    },
+    {
       "platform": "huggingface",
       "organization": "vllm",
       "model_name": "multilingual-e5-large-instruct"
+    },
+    {
+      "model_name": "olmoe-instruct-text2sql-spider",
+      "organization": "vllm",
+      "platform": "huggingface"
+    },
+    {
+      "model_name": "qwen35-4b-all-linear-pokemon-lora",
+      "organization": "vllm",
+      "platform": "huggingface"
+    },
+    {
+      "model_name": "qwen35-4b-text-only-sql-lora",
+      "organization": "vllm",
+      "platform": "huggingface"
+    },
+    {
+      "model_name": "qwen36-35ba3b-2d-weights-poken-lora",
+      "organization": "vllm",
+      "platform": "huggingface"
+    },
+    {
+      "model_name": "qwen36-35ba3b-moe-all-linear-poken-lora",
+      "organization": "vllm",
+      "platform": "huggingface"
     },
     {
       "platform": "huggingface",

@@ -33,6 +33,11 @@
     {
       "platform": "huggingface",
       "organization": "vllm",
+      "model_name": "e5-base"
+    },
+    {
+      "platform": "huggingface",
+      "organization": "vllm",
       "model_name": "mixtral-lora"
     },
     {

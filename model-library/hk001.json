@@ -51,6 +51,11 @@
       "model_name": "multilingual-e5-large-instruct"
     },
     {
+      "platform": "huggingface",
+      "organization": "vllm",
+      "model_name": "whisper-small-mandarin-lora"
+    },
+    {
       "model_name": "DeepSeek-OCR",
       "organization": "DeepSeek-ai",
       "platform": "modelscope"

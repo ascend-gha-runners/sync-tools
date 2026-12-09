@@ -284,5 +284,18 @@
         "dataset_name": "CountBenchQA"
       }
     ]
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800i-2",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "deepseek-ai",
+        "model_name": "DeepSeek-V4.1-Flash",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": []
   }
 ]

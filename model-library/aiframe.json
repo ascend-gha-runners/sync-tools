@@ -29,6 +29,11 @@
       "legacy_layout": true
     },
     {
+      "model_name": "DeepSeek-V4.1-Flash",
+      "organization": "deepseek-ai",
+      "platform": "modelscope"
+    },
+    {
       "platform": "modelscope",
       "organization": "vllm-ascend",
       "model_name": "MiniMax-M2.7-w8a8-QuaRot",

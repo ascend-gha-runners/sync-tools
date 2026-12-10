@@ -39,11 +39,13 @@ name: HK Fast Sync (1min chain)
 #   快环自己的同 lane 重入仍被 lane 组互斥（1 running + 1 pending）。
 #
 # 节奏与现实预期：tick 每分钟一次；实际节奏 = max(60s, 单次 run 时长)，
-#   queue: single 下 pending 被分钟级 dispatch 持续刷新，不积压。910b-ubuntu
-#   落 HK ≈ 检测(<1min) + 启动(~1.5min) + 复制（复制时间取决于独享带宽后的
-#   单流速度：旧 24.4min 是 5 路均分测得的——聚合型带宽 ~5min / 每连接限速
-#   型 ~24min）。以合并后首个 daily build 的 lane 日志（Syncing→✅ Synced
-#   间隔）实测为准；若仍超 20min，下一步做双架构并行复制（可再减半）。
+#   queue: single 下 pending 被分钟级 dispatch 持续刷新，不积压。拉取侧
+#   实测（run 47296364196）为每连接 ~6.3MB/s 限速（单流独享也只有 ~6.0，
+#   流数线性扩展：2 流 13、5 流 31.6），故 sync-hk-fast.sh 对多架构镜像做
+#   双架构并行复制（amd64/arm64 各一个流，~4.9GB/架构 → ~13min）+ --all
+#   组装（已存在 blob 跳过，秒级）。910b-ubuntu 落 HK ≈ 检测(<1min) +
+#   启动(~1.5min) + 复制(~13min) ≈ **15min**，满足 20min SLA。dest 会存在
+#   固定名 temp tag（_fastsync_arch_N，blob 载体，每轮覆盖不累积）。
 #
 # 运维：
 #   - 启动链：Actions → Run workflow（或 gh workflow run sync-hk-fast.yml）。

@@ -41,7 +41,10 @@ check() { # $1 kind, $2 json file
         rows="${rows}| ${kind} | ${org}/${name} | ❌ xet 指针壳（blobs 含 sha256-- 指针，需 DISABLE_XET 重下）|\n"
       fi
     fi
-    [ -n "$found" ] && sz=$(du -sb "$found" 2>/dev/null | cut -f1)
+    # -L：huggingface_hub >=1.x 把实体 blobs 放在 hub/blobs/xx/，模型目录里的
+    # blobs 只是指向它的相对软链；不 dereference 会只数到几十 KB 的链接本身，
+    # 把完好的模型误判成未落盘（wlcb002 2026-12-11 实测）。
+    [ -n "$found" ] && sz=$(du -sbL "$found" 2>/dev/null | cut -f1)
     # 数据集不能套用模型的 1MB 大小闸：aime2025 只有 12KB jsonl、
     # GSM8K_prefix90_in32768_bs128_qwen_prefix 只有 107KB，都是合法数据。
     # 魔搭是扁平文件布局，改为排除 README/.gitattributes/.mdl/.msc/.mv 等

@@ -15,7 +15,7 @@
 | mind3 | `vllm-ascend-az5` | `cc8060b8:/` | mind3-ecs 113.46.31.157:/mnt/sfs_turbo |
 | gy001 | `ascend-gha-runners-gy001-nvbench` | `b9bf4a57:/ascend-ci-share-nv-action-vllm-benchmarks` | （无同步机，集群内CPU下载池） |
 | wlcb001 | `pvc:vllm-ascend-hk-001` | `fef36441:/ascend-ci-share-nv-action-vllm-benchmarks` | （无同步机，集群内CPU下载池） |
-| wlcb002 | `hostPath:/mnt/weight` | `172.27.1.1:/Weight`（307T NFS，4 台 950DT worker 全共享） | （无同步机，集群内 0 卡下载池） |
+| wlcb002 | `hostPath:/mnt/weight` | NFS export `/Weight`（280T；4 台 950DT worker 全共享，前端 IP 按节点不同 .1/.7/.8） | （无同步机，集群内 0 卡下载池） |
 | sh001 | `hostPath:/mnt/weight` | suzblue.server:/weight（210T NFS，全集群共享） | （无同步机，集群内CPU下载池） |
 | sh002 | `pvc:vllm-ascend-share-pvc-test` | 静态 PV（vllm-ascend/config-sh-002） | （无同步机，集群内CPU下载池） |
 
@@ -27,7 +27,7 @@ gy001/wlcb001/wlcb002/gy003/sh001/sh002 没有同步 ECS，路由到这些集群
 |--|--|--|--|
 | gy001 | `linux-amd64-cpu-2-gy001` | PVC `ascend-gha-runners-gy001-nvbench`（ADR-0028） | `b9bf4a57:/ascend-ci-share-nv-action-vllm-benchmarks` |
 | wlcb001 | `linux-aarch64-a2-0-wlcb001` | PVC `vllm-ascend-hk-001` | `fef36441:/ascend-ci-share-nv-action-vllm-benchmarks` |
-| wlcb002 | `linux-aarch64-a5-0-wlcb002` | hostPath `/mnt/weight` | `172.27.1.1:/Weight`（307T NFS，4 台 950DT worker 全共享，一次下载全集群可读；runner 不申请 NPU） |
+| wlcb002 | `linux-aarch64-a5-0-wlcb002` | hostPath `/mnt/weight` | NFS export `/Weight`（280T；4 台 950DT worker 全共享，前端 IP 按节点不同 .1/.7/.8，一次下载全集群可读；runner 不申请 NPU） |
 | gy003 | `linux-amd64-cpu-2-gy003` | hostPath `/mnt/sfs-local/ascend-ci-share-nv-action-vllm-benchmarks` | `b46afb97:/ascend-ci-share-nv-action-vllm-benchmarks`（与 vllm-omni Buildkite `ascend-310p` queue 同盘，2026-11-27 实测跨节点写读互通） |
 | sh001 | `linux-aarch64-a5-0-sh001` | hostPath `/mnt/weight` | suzblue.server:/weight（210T NFS 共享，2026-11-27 实测 a5-01/02/03 内容一致；一次下载全集群可读） |
 | sh002 | `linux-amd64-a5-0-sh002` | PVC `vllm-ascend-share-pvc-test` | 见 config-sh-002 静态 PV |

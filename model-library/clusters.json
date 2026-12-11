@@ -205,6 +205,21 @@
       "write": "集群内 job Pod /root/.cache"
     }
   },
+  "wlcb002": {
+    "mode": "arc",
+    "runner": "linux-aarch64-a5-0-wlcb002",
+    "caches": {
+      "huggingface": "/root/.cache/huggingface",
+      "modelscope": "/root/.cache/modelscope/hub"
+    },
+    "endpoint": "https://hf-mirror.com",
+    "note": "无同步裸机。wlcb-002（Ascend 950DT，arm64，4 台 × 8 卡）集群内 0 卡下载池（org 级 a5-0，不声明 NPU、不占卡）：job pod /root/.cache <- hostPath /mnt/weight，实测为 NFS 172.27.1.1:/Weight（307T，4 台 worker 同盘），一次下载全集群可读；直连 hf-mirror/modelscope 均通，huggingface.co 不通（故 endpoint 固定 hf-mirror）",
+    "node_cache": {
+      "alias": "hostPath:/mnt/weight",
+      "export": "172.27.1.1:/Weight (NFS, 全集群共享)",
+      "write": "集群内 job Pod /root/.cache（无同步机，下载即在集群里）"
+    }
+  },
   "sh001": {
     "mode": "arc",
     "runner": "linux-aarch64-a5-0-sh001",

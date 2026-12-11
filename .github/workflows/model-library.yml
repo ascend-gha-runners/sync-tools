@@ -203,7 +203,7 @@ jobs:
             echo "明细见上方各批表格;有失败时重跑本 job 即幂等续传(已下 blob 秒过)。"
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # O 卡集群（无同步裸机的 gy001/wlcb001/sh001/sh002）：下载跑在集群内
+  # O 卡集群（无同步裸机的 gy001/wlcb001/wlcb002/sh001/sh002）：下载跑在集群内
   # ascend-gha-runners org 级 ARC runner 的 sync-tools 容器里，job pod 已把
   # 本集群共享盘挂成 /root/.cache，写入即落业务容器可读的位置。
   download-arc:

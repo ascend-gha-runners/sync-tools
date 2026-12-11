@@ -27,7 +27,8 @@ a = ap.parse_args(); ACD = a.acd
 CN = {"aiframework": "aiframe", "mind-third-ci": "mind3", "openmerlin-guiyang-004": "gy004",
       "openmerlin-guiyang-005": "gy005", "openmerlin-guiyang-001": "gy001", "gy-001": "gy001",
       "gy-004": "gy004", "gy-005": "gy005", "ascend-hk-001": "hk001", "cn12-001": "cn12-001",
-      "wlcb-001": "wlcb001", "sz-lab": "szlab", "gluster": None,
+      "wlcb-001": "wlcb001", "wlcb-002": "wlcb002",
+      "ascend-infra-wlcb-cluster-002": "wlcb002", "sz-lab": "szlab", "gluster": None,
       "sh-001": "sh001", "sh-002": "sh002"}
 def norm(c): return CN.get(c, c)
 PLACEMENT = {  # karmada 组 -> 成员（去掉 karc 控制面），来源 prod-cp-*/propagation-policies.yaml
@@ -50,6 +51,13 @@ DIRSET = collections.defaultdict(set)           # repo -> {chart 目录名}
 LBLDIR = collections.defaultdict(set)           # (repo, scaleSetLabel / Buildkite queue) -> {chart 目录名}
 QKEYS = set()                                   # (repo, key)：agent-stack-k8s（Buildkite）chart，
                                                 #   落点只走证据链（dest+queue / liqo 卸载），不做 karmada 推断
+RV = collections.defaultdict(set)               # (repo, label) -> 集群：argocd/runner-values 参数化 runner
+ORG_POOL = {
+    # org 级 0 卡下载池（在集群内手工/既有部署，未进 per-repo chart）。这些标签
+    # 注册在 ascend-gha-runners org 上，所有仓库都可用；sync-tools 是模型下载的
+    # 消费方，显式挂到它的二维表里（lib-resolve 对已知 repo 不做跨仓库回落）。
+    "linux-aarch64-a5-0-wlcb002": ["wlcb002"],
+}
 for f in sorted(glob.glob(f"{ACD}/projects/*/*/linux-*/values.yaml") + glob.glob(f"{ACD}/other/*/*/linux-*/values.yaml")):
     rel = os.path.relpath(f, ACD).split("/")
     repo, lbl = "/".join(rel[1:3]), rel[3]
@@ -85,6 +93,28 @@ for f in sorted(glob.glob(f"{ACD}/projects/*/*/linux-*/values.yaml") + glob.glob
         LBLDIR[(repo, queue)].add(lbl)
         QKEYS.add((repo, queue))
         QKEYS.add((repo, lbl))
+
+# ---- 1b: 参数化 runner（arc-prod-runners appset + repo-chart） ----
+# argocd/runner-values/<clusterLabel>--<org>--<repo>.yaml 只写仓库个性化字段；
+#   labelPrefix + tiers       -> scaleSetLabels <labelPrefix>-<tier>
+#   sharedLabelPrefix + tiers -> 共享业务标签 <sharedLabelPrefix>-<tier>（可跨集群）
+#   clusterLabel              -> 集群定位标签
+# 与 chart 扫描结果取并集：同一标签可能同时落在多个集群（如 nv-action 的
+# sharedLabelPrefix=linux-aarch64-a5 在 sh001 与 wlcb002 都接单，下载两侧都要有）。
+for f in sorted(glob.glob(f"{ACD}/argocd/runner-values/*.yaml")):
+    try: d = yaml.safe_load(open(f)) or {}
+    except Exception: continue
+    org, repo_name = str(d.get("org") or ""), str(d.get("repo") or "")
+    cl = norm(str(d.get("clusterLabel") or d.get("cluster") or ""))
+    if not org or not repo_name or not cl: continue
+    repo = f"{org}/{repo_name}"
+    labels = {str(d["clusterLabel"])} if d.get("clusterLabel") else set()
+    prefix, shared = d.get("labelPrefix") or "", d.get("sharedLabelPrefix") or ""
+    for tier in (d.get("tiers") or {}):
+        if prefix: labels.add(f"{prefix}-{tier}")
+        if shared: labels.add(f"{shared}-{tier}")
+    for lab in labels:
+        RV[(repo, lab)].add(cl)
 
 # ---- 2: fed groups by label pattern ----
 def fed_clusters(lbl):
@@ -126,6 +156,7 @@ DEST = {"ascend-cn12-001-cluster": "cn12-001", "ascend-hk-001-cluster": "hk001",
         "openmerlin-guiyang-005-cluster": "gy005", "ascend-aiframework": "aiframe",
         "ascend-mind-third-ci": "mind3", "ascend-infra-guiyang-cluster-001": "gy001",
         "ascend-infra-wlcb-cluster-001": "wlcb001",
+        "ascend-infra-wlcb-cluster-002": "wlcb002",
         "openmerlin-sh-001-cluster": "sh001", "openmerlin-sh-002-cluster": "sh002"}
 for app in glob.glob(f"{ACD}/argocd/clusters/*/*.yaml"):
     for d in (yaml.safe_load_all(open(app)) or []):
@@ -166,7 +197,8 @@ disk = {c: v["node_cache"] for c, v in json.load(open(os.path.join(
 # ---- assemble ----
 def landing(r, lbl):
     """二维定位：(repo,label) -> {目录名 / releaseName 别名 / scaleSetLabels 反查}
-    锚定的 chart 集合；返回 (liqo 硬落点, 是否 hostname 钉节点, 相关 host 集群)"""
+    锚定的 chart 集合；返回 (liqo 硬落点, 是否 hostname 钉节点, 相关 host 集群,
+    runner-values 声明的集群)"""
     dirs = set()
     if lbl in DIRSET.get(r, set()): dirs.add(lbl)
     if ALIAS.get((r, lbl)): dirs.add(ALIAS[(r, lbl)])
@@ -178,17 +210,19 @@ def landing(r, lbl):
             else: sel.append(c)
     hosts = set(HOSTS.get((r, lbl), ()))
     for d in dirs: hosts |= HOSTS.get((r, d), set())
-    return list(dict.fromkeys(sel)), pinned, hosts
+    rv = sorted(RV.get((r, lbl), ()))
+    return list(dict.fromkeys(sel)), pinned, hosts, rv
 
-repos = {r for r, _ in HOSTS} | {r for r, _ in SEL} | {r for r, _ in LBLDIR}
+repos = {r for r, _ in HOSTS} | {r for r, _ in SEL} | {r for r, _ in LBLDIR} | {r for r, _ in RV}
 map_by_repo, gmap = {}, collections.defaultdict(set)
 for repo in sorted(repos):
     labels = {}
     keys = ({l for (r, l) in HOSTS if r == repo}
             | {l for (r, l) in SEL if r == repo}
-            | {l for (r, l) in LBLDIR if r == repo})
+            | {l for (r, l) in LBLDIR if r == repo}
+            | {l for (r, l) in RV if r == repo})
     for lbl in sorted(keys):
-        sel, pinned, hosts = landing(repo, lbl)
+        sel, pinned, hosts, rv = landing(repo, lbl)
         if (repo, lbl) in QKEYS:
             # Buildkite 池（agent-stack-k8s）：queue/目录名 → 落点 = argocd dest
             # ∪ liqo namespace 卸载 providers。Buildkite 不经过 ARC/karmada，
@@ -207,6 +241,10 @@ for repo in sorted(repos):
             cl = sel
         elif pinned:
             cl = sorted(hosts)          # hostname 钉节点 -> 落 host 集群
+        elif rv:
+            # 仓库级 runner-values 显式声明：以声明的集群为准，不再按标签里的
+            # 机型名做 karmada 联邦推断（否则 -a5-wlcb002-* 会被误并进整个 a5 联邦）
+            cl = sorted(set(hosts) | set(rv))
         else:
             base = sorted(hosts)
             grp = "a3-800i" if "800i" in lbl else "a3-800t" if "800t" in lbl \
@@ -222,12 +260,23 @@ for repo in sorted(repos):
                 cl = fed_clusters(lbl)
             else:
                 cl = base   # a5 分池（sh001/sh002 各挂各的），有 host 时不隐式跨联邦
+        if rv:
+            # runner-values 是仓库级显式声明：与 chart 证据取并集（共享标签可能
+            # 同时注册在 sh001 与 wlcb002，两个集群都要有缓存）
+            cl = sorted(set(cl) | set(rv))
         if not cl: continue
         labels[lbl] = sorted(set(cl))
         for c in cl: gmap[lbl].add(c)
     if labels: map_by_repo[repo] = labels
 
-out = {"_generated_by": "gen-runner-map.py (chart nodeSelector + karmada placement + argocd dest + agent-stack-k8s buildkite queues + liqo offload)",
+# org 级 0 卡下载池（不在 per-repo chart 里）：挂到模型下载消费方 sync-tools 的
+# 二维表，避免 lib-resolve 因 repo 命中但 label 缺失而 repo-miss。
+for lab, cls in ORG_POOL.items():
+    map_by_repo.setdefault("ascend-gha-runners/sync-tools", {})[lab] = sorted(cls)
+    for c in cls: gmap[lab].add(c)
+map_by_repo = {k: dict(sorted(map_by_repo[k].items())) for k in sorted(map_by_repo)}
+
+out = {"_generated_by": "gen-runner-map.py (chart nodeSelector + karmada placement + argocd dest + runner-values + agent-stack-k8s buildkite queues + liqo offload + org pools)",
        "map": {k: sorted(v) for k, v in sorted(gmap.items())},
        "map_by_repo": map_by_repo,
        "cluster_disks": {c: disk[c] for c in sorted(disk)}}

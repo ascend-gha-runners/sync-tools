@@ -1,6 +1,6 @@
 # 业务对照表：runner 标签 → 集群 → 共享盘
 
-由 `.github/scripts/gen-runner-map.py` 从 ascend-ci-deployment 生成，证据链：**chart 注册的 scaleSetLabels 标签**（二维 key：repo×label，chart 目录名/releaseName 作别名打通）> **chart nodeSelector 硬落点** > **karmada propagation 组成员** > **argocd dest**；**Buildkite 池（agent-stack-k8s chart）例外**：以 `config.queue` 为路由键，落点 = argocd dest ∪ liqo NamespaceOffloading providers，不做 karmada 推断。盘位在 `model-library/clusters.json` 的 node_cache。业务只需要看这张表 + 各集群台账 `<cluster>.json`。
+由 `.github/scripts/gen-runner-map.py` 从 ascend-ci-deployment 生成，证据链：**chart 注册的 scaleSetLabels 标签**（二维 key：repo×label，chart 目录名/releaseName 作别名打通）> **`argocd/runner-values` 参数化 runner（labelPrefix/sharedLabelPrefix × tiers）** > **chart nodeSelector 硬落点** > **karmada propagation 组成员** > **argocd dest**；**Buildkite 池（agent-stack-k8s chart）例外**：以 `config.queue` 为路由键，落点 = argocd dest ∪ liqo NamespaceOffloading providers，不做 karmada 推断。org 级 0 卡下载池（如 wlcb002 a5-0）在脚本 `ORG_POOL` 里登记。盘位在 `model-library/clusters.json` 的 node_cache。业务只需要看这张表 + 各集群台账 `<cluster>.json`。
 
 ## 集群盘位
 
@@ -15,17 +15,19 @@
 | mind3 | `vllm-ascend-az5` | `cc8060b8:/` | mind3-ecs 113.46.31.157:/mnt/sfs_turbo |
 | gy001 | `ascend-gha-runners-gy001-nvbench` | `b9bf4a57:/ascend-ci-share-nv-action-vllm-benchmarks` | （无同步机，集群内CPU下载池） |
 | wlcb001 | `pvc:vllm-ascend-hk-001` | `fef36441:/ascend-ci-share-nv-action-vllm-benchmarks` | （无同步机，集群内CPU下载池） |
+| wlcb002 | `hostPath:/mnt/weight` | `172.27.1.1:/Weight`（307T NFS，4 台 950DT worker 全共享） | （无同步机，集群内 0 卡下载池） |
 | sh001 | `hostPath:/mnt/weight` | suzblue.server:/weight（210T NFS，全集群共享） | （无同步机，集群内CPU下载池） |
 | sh002 | `pvc:vllm-ascend-share-pvc-test` | 静态 PV（vllm-ascend/config-sh-002） | （无同步机，集群内CPU下载池） |
 
 ## 无同步机集群：集群内 0 卡下载池（aX-0，不占卡）
 
-gy001/wlcb001/gy003/sh001/sh002 没有同步 ECS，路由到这些集群的请求由 **ascend-gha-runners org 级 CPU-only ARC runner** 在集群内执行（`clusters.json` 中 `mode:"arc"`，workflow `download-arc` job 跑 sync-tools 容器；下载池不声明 NPU 资源、不走 npu-scheduler/volcano 卡队列，只占落点节点 cpu/mem——原卡池通道会整份扣卡，实测 wlcb001 下载因此排队 ~13min，2026-11-18 切换，见 ascend-ci-deployment ADR-0022）：
+gy001/wlcb001/wlcb002/gy003/sh001/sh002 没有同步 ECS，路由到这些集群的请求由 **ascend-gha-runners org 级 CPU-only ARC runner** 在集群内执行（`clusters.json` 中 `mode:"arc"`，workflow `download-arc` job 跑 sync-tools 容器；下载池不声明 NPU 资源、不走 npu-scheduler/volcano 卡队列，只占落点节点 cpu/mem——原卡池通道会整份扣卡，实测 wlcb001 下载因此排队 ~13min，2026-11-18 切换，见 ascend-ci-deployment ADR-0022）：
 
 | 集群 | 下载 runner 标签（runs-on） | job pod `/root/.cache` ← | 真实落点 |
 |--|--|--|--|
 | gy001 | `linux-amd64-cpu-2-gy001` | PVC `ascend-gha-runners-gy001-nvbench`（ADR-0028） | `b9bf4a57:/ascend-ci-share-nv-action-vllm-benchmarks` |
 | wlcb001 | `linux-aarch64-a2-0-wlcb001` | PVC `vllm-ascend-hk-001` | `fef36441:/ascend-ci-share-nv-action-vllm-benchmarks` |
+| wlcb002 | `linux-aarch64-a5-0-wlcb002` | hostPath `/mnt/weight` | `172.27.1.1:/Weight`（307T NFS，4 台 950DT worker 全共享，一次下载全集群可读；runner 不申请 NPU） |
 | gy003 | `linux-amd64-cpu-2-gy003` | hostPath `/mnt/sfs-local/ascend-ci-share-nv-action-vllm-benchmarks` | `b46afb97:/ascend-ci-share-nv-action-vllm-benchmarks`（与 vllm-omni Buildkite `ascend-310p` queue 同盘，2026-11-27 实测跨节点写读互通） |
 | sh001 | `linux-aarch64-a5-0-sh001` | hostPath `/mnt/weight` | suzblue.server:/weight（210T NFS 共享，2026-11-27 实测 a5-01/02/03 内容一致；一次下载全集群可读） |
 | sh002 | `linux-amd64-a5-0-sh002` | PVC `vllm-ascend-share-pvc-test` | 见 config-sh-002 静态 PV |
@@ -51,7 +53,7 @@ gy001/wlcb001/gy003/sh001/sh002 没有同步 ECS，路由到这些集群的请�
 - **ascend-gha-runners/pytorch**: `cpu`→{aiframe}
 - **ascend-gha-runners/sgl-kernel-npu**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001,gy004}, `npu`→{gy004}
 - **ascend-gha-runners/sglang_public**: `a3-0-sgl`→{cn12-001}, `a3-16-sgl`→{cn12-001}, `a3-2-sgl`→{cn12-001}, `a3-4-sgl`→{cn12-001}, `a3-8-sgl`→{cn12-001}
-- **ascend-gha-runners/sync-tools**: `sglang-a2`→{gy001,hk001,wlcb001}, `sglang-a3`→{gy004}, `verl-a3`→{mind3}, `vllm-a2`→{gy001,hk001,wlcb001}, `vllm-a3`→{gy005}
+- **ascend-gha-runners/sync-tools**: `sglang-a2`→{gy001,hk001,wlcb001}, `sglang-a3`→{gy004}, `verl-a3`→{mind3}, `vllm-a2`→{gy001,hk001,wlcb001}, `vllm-a3`→{gy005}, `a5-0-wlcb002`→{wlcb002}
 - **ascend-gha-runners/test**: `a2-test-fed`→{gy001,hk001,wlcb001}
 - **ascend-gha-runners/vllm-ascend**: `a2`→{gy001,hk001,wlcb001}, `a3`→{gy005}, `a3-test`→{gy005}, `a5`→{sh002}
 - **fla-org/flash-linear-attention**: `a2`→{gy001,hk001,wlcb001}, `a5-fed`→{sh001,sh002}
@@ -59,7 +61,7 @@ gy001/wlcb001/gy003/sh001/sh002 没有同步 ECS，路由到这些集群的请�
 - **hiyouga/LLaMA-Factory**: `a2`→{gy001,hk001,wlcb001}
 - **modelscope/ms-swift**: `a2`→{gy001,hk001,wlcb001}
 - **mooncake-ai-test/mooncake**: `a2-mooncake-fed`→{gy001,hk001,wlcb001}, `a3`→{gy004}, `a3-800i-mooncake-fed`→{aiframe,cn12-001,mind3}, `a5-mooncake-fed`→{sh001,sh002}
-- **nv-action/vllm-benchmarks**: `310p`→{gy003}, `910b`→{gy001,hk001,wlcb001}, `a2`→{gy001,hk001,wlcb001}, `a2b1`→{gy001}, `a2b3`→{gy001,hk001,wlcb001}, `a2b3-v-half`→{gy001,hk001,wlcb001}, `a2b3-v-quarter`→{gy001,hk001,wlcb001}, `a2b4`→{gy001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy005}, `a5`→{sh001}, `nightly-a5`→{sh001}, `cpu`→{gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-32-hk`→{hk001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}, `nightly-310p`→{gy003}, `nightly-a2b3`→{gy001,hk001,wlcb001}, `nightly-a3`→{gy005}
+- **nv-action/vllm-benchmarks**: `310p`→{gy003}, `910b`→{gy001,hk001,wlcb001}, `a2`→{gy001,hk001,wlcb001}, `a2b1`→{gy001}, `a2b3`→{gy001,hk001,wlcb001}, `a2b3-v-half`→{gy001,hk001,wlcb001}, `a2b3-v-quarter`→{gy001,hk001,wlcb001}, `a2b4`→{gy001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy005}, `a5`→{sh001,wlcb002}, `a5-wlcb002`→{wlcb002}, `nightly-a5`→{sh001}, `cpu`→{gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-32-hk`→{hk001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}, `nightly-310p`→{gy003}, `nightly-a2b3`→{gy001,hk001,wlcb001}, `nightly-a3`→{gy005}
 - **pt-ecosystem/flash-linear-attention**: `a2`→{gy001,hk001,wlcb001}
 - **sgl-project/sgl-kernel-npu**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy004}, `a5`→{sh002}
 - **sgl-project/sglang**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001,gy004}, `a3-800t`→{gy004}, `a3-800t-test`→{gy004}, `a3-test`→{cn12-001}, `a5`→{sh002}, `cpu`→{gy004}
@@ -71,7 +73,7 @@ gy001/wlcb001/gy003/sh001/sh002 没有同步 ECS，路由到这些集群的请�
 - **vllm-ascend/main2main-automator**: `a2b3`→{gy001,hk001,wlcb001}
 - **vllm-ascend/vllm-ascend-kimi-k3**: `a2b3`→{gy001,hk001,wlcb001}, `a3`→{gy005}, `cpu-2-hk`→{hk001}, `cpu-8-hk`→{hk001}
 - **vllm-ascend/vllm-ascend-recipes**: `a2b4`→{gy001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a5`→{sh001}
-- **vllm-project/vllm-ascend**: `310p`→{gy003}, `910b`→{gy001,hk001,szlab,wlcb001}, `a2`→{gy001,hk001,wlcb001}, `a2b1`→{gy001}, `a2b1b3`→{gy001,hk001,wlcb001}, `a2b1b3-test`→{gy001,hk001,wlcb001}, `a2b3`→{gy001,hk001,wlcb001}, `a2b4`→{gy001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800i-test`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy005}, `a3-800t-fed`→{gy004,gy005}, `a3-800t-test`→{gy005}, `a5`→{sh001}, `a3-test-16-gy005`→{gy005}, `cpu`→{cn12-001,gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-32-hk`→{hk001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}, `nightly-a3`→{gy005}
+- **vllm-project/vllm-ascend**: `310p`→{gy003}, `910b`→{gy001,hk001,szlab,wlcb001}, `a2`→{gy001,hk001,wlcb001}, `a2b1`→{gy001}, `a2b1b3`→{gy001,hk001,wlcb001}, `a2b1b3-test`→{gy001,hk001,wlcb001}, `a2b3`→{gy001,hk001,wlcb001}, `a2b4`→{gy001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800i-test`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy005}, `a3-800t-fed`→{gy004,gy005}, `a3-800t-test`→{gy005}, `a5`→{sh001}, `a5-wlcb002`→{wlcb002}, `a3-test-16-gy005`→{gy005}, `cpu`→{cn12-001,gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-32-hk`→{hk001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}, `nightly-a3`→{gy005}
 - **vllm-project/vllm-omni**: **Buildkite（agent-stack-k8s，2026-11 起）**——请求 `runner_label` 直接填 queue：`ascend-a2b3`→{hk001}, `ascend-a3`→{cn12-001}, `ascend-a3-offload`/`ascend-a3-offload-test`→{cn12-001,aiframe,mind3}（liqo NamespaceOffloading `vllm-project-vllm-omni` LocalAndRemote）, `ascend-310p`→{gy003}, `ascend-a5`→{sh001}；GHA 时代的目录标签（`linux-aarch64-*`）键仍在 map 中且与 queue 同落点（a2b3 已按实测修正为仅 hk001）
 - **volcengine/uni-agent**: `a2`→{gy001,hk001,wlcb001}
 - **volcengine/verl**: `a2`→{gy001,hk001,wlcb001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800i-16-memclean`→{aiframe,cn12-001,mind3}, `a3-800i-test`→{aiframe,cn12-001,mind3}

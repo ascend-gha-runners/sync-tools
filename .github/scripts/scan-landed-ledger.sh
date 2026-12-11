@@ -35,7 +35,9 @@ hf_scan() {  # $1=models|datasets
     org=${key%%--*}; name=${key#*--}
     { [ -z "$org" ] || [ "$org" = "$key" ] || [ -z "$name" ]; } && continue
     find "$dir" -name "*.incomplete" -print -quit 2>/dev/null | grep -q . && continue
-    find "$dir" -type f -size +1M -print -quit 2>/dev/null | grep -q . || continue
+    # -L：hub >=1.x 的实体 blob 在 hub/blobs/xx/，模型目录里是软链；不追软链
+    # 会把这类模型当成空壳跳过，台账漏记（wlcb002 2026-12-11 实测）。
+    find -L "$dir" -type f -size +1M -print -quit 2>/dev/null | grep -q . || continue
     # Version snapshot for the upstream-latest comparison:
     #   refs/main holds the commit the model was resolved at (authoritative);
     #   fall back to the newest snapshots/<rev> directory when the ref is absent.

@@ -201,7 +201,7 @@ curl -sf -X POST -H "Authorization: Bearer $MODEL_SYNC_PAT" \
 
 `model-library/<cluster>.json` 记录每个集群已下载过的 models/datasets（自动回写，`unique_by` 去重）；`clusters.json` 是集群注册表（runner、共享盘缓存路径、endpoint、探针 share_ids）；未接 runner 的集群路由时自动跳过并 WARN。
 
-**无同步裸机的集群走集群内下载池（不占卡）**：`clusters.json` 中 `mode: "arc"`，请求进 workflow 的 `download-arc` job（sync-tools 容器），写 job pod 的 `/root/.cache` 即业务容器可读位置。当前标签：gy001 `linux-amd64-cpu-2-gy001`（CPU 池）、wlcb001 `linux-aarch64-a2-0-wlcb001`、gy003 `linux-amd64-cpu-2-gy003`（CPU 池，落 b46afb97 nvbench 盘，与 vllm-omni Buildkite ascend-310p queue 同盘）、sh001 `linux-aarch64-a5-0-sh001`、sh002 `linux-amd64-a5-0-sh002`（0 卡池 aX-0，下载池 scale set 见 ascend-ci-deployment ADR-0022；细节见 RUNNERS.md“无同步机集群”一节）。sh001 的 `/mnt/weight` 实测为 suzblue.server:/weight 共享 NFS（全 lab 节点同内容），一次下载全集群可读。⚠️ gy001 落盘正从 `d561f410:/ascend-ci-share`（hostPath）切换到联邦 a2 缓存盘 `b9bf4a57:/ascend-ci-share-nv-action-vllm-benchmarks`（ascend-ci-deployment ADR-0028，台账变更见 PR #131）：查历史条目注意两盘区分。
+**无同步裸机的集群走集群内下载池（不占卡）**：`clusters.json` 中 `mode: "arc"`，请求进 workflow 的 `download-arc` job（sync-tools 容器），写 job pod 的 `/root/.cache` 即业务容器可读位置。当前标签：gy001 `linux-amd64-cpu-2-gy001`（CPU 池）、wlcb001 `linux-aarch64-a2-0-wlcb001`、wlcb002 `linux-aarch64-a5-0-wlcb002`（950DT 4 台，`/mnt/weight` = NFS export `/Weight`，280T 全集群共享；多前端 IP 如 .1/.7/.8）、gy003 `linux-amd64-cpu-2-gy003`（CPU 池，落 b46afb97 nvbench 盘，与 vllm-omni Buildkite ascend-310p queue 同盘）、sh001 `linux-aarch64-a5-0-sh001`、sh002 `linux-amd64-a5-0-sh002`（0 卡池 aX-0，下载池 scale set 见 ascend-ci-deployment ADR-0022；细节见 RUNNERS.md“无同步机集群”一节）。sh001 的 `/mnt/weight` 实测为 suzblue.server:/weight 共享 NFS（全 lab 节点同内容），一次下载全集群可读。⚠️ gy001 落盘正从 `d561f410:/ascend-ci-share`（hostPath）切换到联邦 a2 缓存盘 `b9bf4a57:/ascend-ci-share-nv-action-vllm-benchmarks`（ascend-ci-deployment ADR-0028，台账变更见 PR #131）：查历史条目注意两盘区分。
 
 ### 机器 ↔ 共享盘对照
 
@@ -214,7 +214,7 @@ curl -sf -X POST -H "Authorization: Bearer $MODEL_SYNC_PAT" \
 | model-sync-gy004 | 贵阳 ecs 101.245.82.28（第二实例） | /mnt/sfs_turbo2（1b51fb58:/ascend-ci-share-pkking-sglang） |
 | model-sync-gy005 | 贵阳 ecs 101.245.82.28（第一实例） | /mnt/sfs_turbo（b46afb97:/ascend-ci-share-nv-action-vllm-benchmarks） |
 
-无同步机的集群（gy001/wlcb001/sh001/sh002）落盘不在上表，见 `model-library/RUNNERS.md` “无同步机集群”一节。
+无同步机的集群（gy001/wlcb001/wlcb002/sh001/sh002）落盘不在上表，见 `model-library/RUNNERS.md` “无同步机集群”一节。
 
 modelscope 固定 1.37.0（最后一个 `hub/models/<org>/<name>` 原生布局版本，MODELSCOPE_CACHE 已指到 `<盘>/modelscope/hub`）；1.38+ 才有 `models/<org>--<name>/snapshots` 布局，容器镜像路径用 `legacy_layout` 兜底。
 
@@ -315,7 +315,7 @@ workflow 根据域名自动匹配认证信息，目前支持的源/目标 regist
 | `model-sync-gy004` | 贵阳 ecs (101.245.82.28) 第二实例 | `/mnt/sfs_turbo2`（1b51fb58，pkking-sglang 盘） |
 | `model-sync-gy005` | 贵阳 ecs (101.245.82.28) 第一实例 | `/mnt/sfs_turbo`（b46afb97，benchmark 盘） |
 
-无同步裸机的集群（gy001 / wlcb001 / gy003 / sh001 / sh002）由集群内 CPU / 0 卡下载池承接（见「模型库台账」一节）。
+无同步裸机的集群（gy001 / wlcb001 / wlcb002 / gy003 / sh001 / sh002）由集群内 CPU / 0 卡下载池承接（见「模型库台账」一节）。
 
 [vllm](.github/workflows/config/projects/vllm.json) ·
 [sglang](.github/workflows/config/projects/sglang.json) ·

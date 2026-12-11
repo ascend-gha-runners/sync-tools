@@ -1,5 +1,5 @@
 {
- "_generated_by": "gen-runner-map.py (chart nodeSelector + karmada placement + argocd dest + agent-stack-k8s buildkite queues + liqo offload)",
+ "_generated_by": "gen-runner-map.py (chart nodeSelector + karmada placement + argocd dest + runner-values + agent-stack-k8s buildkite queues + liqo offload + org pools)",
  "map": {
   "ascend-310p": [
    "gy003"
@@ -1216,7 +1216,11 @@
    "sh001"
   ],
   "linux-aarch64-a5-0": [
-   "sh001"
+   "sh001",
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-0-wlcb002": [
+   "wlcb002"
   ],
   "linux-aarch64-a5-1": [
    "sh001",
@@ -1224,18 +1228,21 @@
   ],
   "linux-aarch64-a5-2": [
    "sh001",
-   "sh002"
+   "sh002",
+   "wlcb002"
   ],
   "linux-aarch64-a5-2-sh-001": [
    "sh001"
   ],
   "linux-aarch64-a5-4": [
    "sh001",
-   "sh002"
+   "sh002",
+   "wlcb002"
   ],
   "linux-aarch64-a5-8": [
    "sh001",
-   "sh002"
+   "sh002",
+   "wlcb002"
   ],
   "linux-aarch64-a5-fed-1": [
    "sh001",
@@ -1252,6 +1259,21 @@
   "linux-aarch64-a5-fed-8": [
    "sh001",
    "sh002"
+  ],
+  "linux-aarch64-a5-wlcb002-0": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-wlcb002-1": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-wlcb002-2": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-wlcb002-4": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-wlcb002-8": [
+   "wlcb002"
   ],
   "linux-aarch64-cpu-1": [
    "gy005"
@@ -1483,6 +1505,9 @@
   ],
   "linux-arm64-npu-8": [
    "gy004"
+  ],
+  "wlcb002": [
+   "wlcb002"
   ]
  },
  "map_by_repo": {
@@ -2345,6 +2370,9 @@
    ]
   },
   "ascend-gha-runners/sync-tools": {
+   "linux-aarch64-a5-0-wlcb002": [
+    "wlcb002"
+   ],
    "linux-amd64-sglang-a2": [
     "gy001",
     "hk001",
@@ -2363,6 +2391,9 @@
    ],
    "linux-amd64-vllm-a3": [
     "gy005"
+   ],
+   "wlcb002": [
+    "wlcb002"
    ]
   },
   "ascend-gha-runners/test": {
@@ -2980,16 +3011,32 @@
     "gy005"
    ],
    "linux-aarch64-a5-0": [
-    "sh001"
+    "sh001",
+    "wlcb002"
    ],
    "linux-aarch64-a5-2": [
-    "sh001"
+    "sh001",
+    "wlcb002"
    ],
    "linux-aarch64-a5-4": [
-    "sh001"
+    "sh001",
+    "wlcb002"
    ],
    "linux-aarch64-a5-8": [
-    "sh001"
+    "sh001",
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-wlcb002-0": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-wlcb002-2": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-wlcb002-4": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-wlcb002-8": [
+    "wlcb002"
    ],
    "linux-aarch64-cpu-4": [
     "cn12-001"
@@ -3082,6 +3129,9 @@
    ],
    "linux-arm64-cpu-8": [
     "gy005"
+   ],
+   "wlcb002": [
+    "wlcb002"
    ]
   },
   "pt-ecosystem/flash-linear-attention": {
@@ -4372,6 +4422,21 @@
    "linux-aarch64-a5-8": [
     "sh001"
    ],
+   "linux-aarch64-a5-wlcb002-0": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-wlcb002-1": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-wlcb002-2": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-wlcb002-4": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-wlcb002-8": [
+    "wlcb002"
+   ],
    "linux-aarch64-cpu-4": [
     "cn12-001"
    ],
@@ -4422,6 +4487,9 @@
    ],
    "linux-arm64-cpu-8": [
     "gy005"
+   ],
+   "wlcb002": [
+    "wlcb002"
    ]
   },
   "vllm-project/vllm-omni": {
@@ -4744,6 +4812,11 @@
    "alias": "pvc:vllm-ascend-hk-001",
    "export": "fef36441:/ascend-ci-share-nv-action-vllm-benchmarks",
    "write": "集群内 job Pod /root/.cache"
+  },
+  "wlcb002": {
+   "alias": "hostPath:/mnt/weight",
+   "export": "nfs:/Weight",
+   "write": "集群内 job Pod /root/.cache（无同步机，下载即在集群里）"
   }
  }
 }

@@ -1,4 +1,10 @@
 {
-  "models": [],
+  "models": [
+    {
+      "platform": "huggingface",
+      "organization": "hf-internal-testing",
+      "model_name": "tiny-random-gpt2"
+    }
+  ],
   "datasets": []
 }

@@ -12,6 +12,12 @@
       "legacy_layout": true
     },
     {
+      "platform": "modelscope",
+      "organization": "ares8364",
+      "model_name": "Kimi-K3.1-Pro-DSpark-preview",
+      "legacy_layout": true
+    },
+    {
       "model_name": "DeepSeek-V4.1-Flash",
       "organization": "deepseek-ai",
       "platform": "modelscope"

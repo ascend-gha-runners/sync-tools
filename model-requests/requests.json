@@ -310,5 +310,32 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800t-8",
+    "clusters": [
+      "gy005"
+    ],
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "ares8364",
+        "model_name": "Kimi-K3.1-Pro-DSpark-preview",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "ares8364",
+        "dataset_name": "GSM8K-Kimi-K3.1-Pro-in16384-prefix0"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "ares8364",
+        "dataset_name": "GSM8K-Kimi-K3.1-Pro-in131072-prefix90"
+      }
+    ]
   }
 ]

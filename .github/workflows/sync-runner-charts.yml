@@ -54,6 +54,15 @@ jobs:
             echo "versions=$(jq -r '.versions | join(" ")' .github/workflows/config/runner-charts.json)" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Check credential shape
+        env:
+          SWR_CHART_USER: ${{ secrets.SWR_CHART_USER }}
+          SWR_CHART_PWD: ${{ secrets.SWR_CHART_PWD }}
+        run: |
+          echo "user_len=${#SWR_CHART_USER} pwd_len=${#SWR_CHART_PWD}"
+          printf '%s' "$SWR_CHART_USER" | sha256sum
+          printf '%s' "$SWR_CHART_PWD" | sha256sum
+
       - name: Sync chart to SWR
         env:
           SWR_CHART_USER: ${{ secrets.SWR_CHART_USER }}

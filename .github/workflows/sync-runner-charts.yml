@@ -76,6 +76,6 @@ jobs:
               --authfile /tmp/swr-auth/config.json \
               "docker://${SRC}/${CHART}:${v}" \
               "docker://${DST}/${CHART}:${v}"
-            skopeo inspect --no-creds "docker://${DST}/${CHART}:${v}" >/dev/null
+            skopeo inspect --authfile /tmp/swr-auth/config.json "docker://${DST}/${CHART}:${v}" >/dev/null
             echo "OK ${CHART}:${v}"
           done

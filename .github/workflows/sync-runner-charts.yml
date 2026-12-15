@@ -56,8 +56,8 @@ jobs:
 
       - name: Sync chart to SWR
         env:
-          HWCLOUD_USER: ${{ vars.HWCLOUD_USER }}
-          HWCLOUD_PWD: ${{ secrets.HWCLOUD_PWD }}
+          SWR_CHART_USER: ${{ secrets.SWR_CHART_USER }}
+          SWR_CHART_PWD: ${{ secrets.SWR_CHART_PWD }}
           VERSIONS: ${{ steps.resolve.outputs.versions }}
         run: |
           set -euo pipefail
@@ -68,7 +68,7 @@ jobs:
             echo "=== ${CHART}:${v}"
             skopeo copy --all --retry-times 3 --retry-delay 5s \
               --src-no-creds \
-              --dest-creds "${HWCLOUD_USER}:${HWCLOUD_PWD}" \
+              --dest-creds "${SWR_CHART_USER}:${SWR_CHART_PWD}" \
               "docker://${SRC}/${CHART}:${v}" \
               "docker://${DST}/${CHART}:${v}"
             skopeo inspect --no-creds "docker://${DST}/${CHART}:${v}" >/dev/null

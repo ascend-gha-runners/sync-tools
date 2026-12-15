@@ -1,5 +1,5 @@
 [
-  { "src": "ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set", "dest": "swr.cn-southwest-2.myhuaweicloud.com/base_image/actions-runner-controller-charts/gha-runner-scale-set", "tag_filter": "^0\\.(13\\.0|14\\.2|15\\.0)$" },
+  { "src": "ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set", "dest": "swr.cn-southwest-2.myhuaweicloud.com/base_image/actions-runner-controller-charts/gha-runner-scale-set" },
   { "src": "quay.io/ascend/cann",        "dest": "swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/cann/cann" },
   { "src": "quay.io/ascend/cann",        "dest": "docker.io/ascendai/cann" },
   { "src": "swr.cn-north-12.myhuaweicloud.com/atlas_inference/cann", "dest": "quay.io/atlas_inference/cann" },

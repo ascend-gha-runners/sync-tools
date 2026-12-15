@@ -1,0 +1,8 @@
+{
+  "chart": "gha-runner-scale-set",
+  "versions": [
+    "0.13.0",
+    "0.14.2",
+    "0.15.0"
+  ]
+}

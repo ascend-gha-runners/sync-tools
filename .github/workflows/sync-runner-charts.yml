@@ -1,0 +1,72 @@
+name: Sync runner scale-set chart to SWR
+
+# Mirrors the gha-runner-scale-set Helm chart used by
+# opensourceways/ascend-ci-deployment Chart.yaml files into SWR.
+#
+# Why: the central ArgoCD repo-server times out fetching this chart from
+# ghcr.io, which blocks Application sync. SWR is reachable from the repo
+# server and the base_image namespace is publicly readable.
+#
+# Add a new upstream chart version to
+# .github/workflows/config/runner-charts.json; no workflow edit needed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: "Space-separated chart versions (empty = config/runner-charts.json)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "17 3 * * *" # daily 03:17 UTC
+
+concurrency:
+  group: sync-runner-charts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync ${{ inputs.versions || 'configured versions' }}
+    runs-on: ubuntu-latest
+    container:
+      image: quay.io/skopeo/stable:latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install jq
+        run: microdnf install -y jq
+
+      - name: Resolve versions
+        id: resolve
+        env:
+          INPUT_VERSIONS: ${{ inputs.versions }}
+        run: |
+          set -eu
+          if [ -n "$INPUT_VERSIONS" ]; then
+            echo "versions=$INPUT_VERSIONS" >> "$GITHUB_OUTPUT"
+          else
+            echo "versions=$(jq -r '.versions | join(" ")' .github/workflows/config/runner-charts.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync chart to SWR
+        env:
+          HWCLOUD_USER: ${{ vars.HWCLOUD_USER }}
+          HWCLOUD_PWD: ${{ secrets.HWCLOUD_PWD }}
+          VERSIONS: ${{ steps.resolve.outputs.versions }}
+        run: |
+          set -euo pipefail
+          CHART=gha-runner-scale-set
+          SRC=ghcr.io/actions/actions-runner-controller-charts
+          DST=swr.cn-southwest-2.myhuaweicloud.com/base_image/actions-runner-controller-charts
+          for v in $VERSIONS; do
+            echo "=== ${CHART}:${v}"
+            skopeo copy --all --retry-times 3 --retry-delay 5s \
+              --src-no-creds \
+              --dest-creds "${HWCLOUD_USER}:${HWCLOUD_PWD}" \
+              "docker://${SRC}/${CHART}:${v}" \
+              "docker://${DST}/${CHART}:${v}"
+            skopeo inspect --no-creds "docker://${DST}/${CHART}:${v}" >/dev/null
+            echo "OK ${CHART}:${v}"
+          done

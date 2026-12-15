@@ -19,6 +19,10 @@ on:
         default: ""
   schedule:
     - cron: "17 3 * * *" # daily 03:17 UTC
+  push:
+    paths:
+      - ".github/workflows/sync-runner-charts.yml"
+      - ".github/workflows/config/runner-charts.json"
 
 concurrency:
   group: sync-runner-charts
@@ -26,7 +30,7 @@ concurrency:
 
 jobs:
   sync:
-    name: Sync ${{ inputs.versions || 'configured versions' }}
+    name: Sync runner chart versions
     runs-on: ubuntu-latest
     container:
       image: quay.io/skopeo/stable:latest

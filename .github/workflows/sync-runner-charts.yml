@@ -54,19 +54,15 @@ jobs:
             echo "versions=$(jq -r '.versions | join(" ")' .github/workflows/config/runner-charts.json)" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Check credential shape
+      - name: Write SWR auth file
         env:
-          SWR_CHART_USER: ${{ secrets.SWR_CHART_USER }}
-          SWR_CHART_PWD: ${{ secrets.SWR_CHART_PWD }}
+          SWR_CHART_AUTH_B64: ${{ secrets.SWR_CHART_AUTH_B64 }}
         run: |
-          echo "user_len=${#SWR_CHART_USER} pwd_len=${#SWR_CHART_PWD}"
-          printf '%s' "$SWR_CHART_USER" | sha256sum
-          printf '%s' "$SWR_CHART_PWD" | sha256sum
+          mkdir -p /tmp/swr-auth
+          jq -n --arg a "$SWR_CHART_AUTH_B64"             '{auths:{"swr.cn-southwest-2.myhuaweicloud.com":{auth:$a}}}'             > /tmp/swr-auth/config.json
 
       - name: Sync chart to SWR
         env:
-          SWR_CHART_USER: ${{ secrets.SWR_CHART_USER }}
-          SWR_CHART_PWD: ${{ secrets.SWR_CHART_PWD }}
           VERSIONS: ${{ steps.resolve.outputs.versions }}
         run: |
           set -euo pipefail
@@ -77,7 +73,7 @@ jobs:
             echo "=== ${CHART}:${v}"
             skopeo copy --all --retry-times 3 --retry-delay 5s \
               --src-no-creds \
-              --dest-creds "${SWR_CHART_USER}:${SWR_CHART_PWD}" \
+              --authfile /tmp/swr-auth/config.json \
               "docker://${SRC}/${CHART}:${v}" \
               "docker://${DST}/${CHART}:${v}"
             skopeo inspect --no-creds "docker://${DST}/${CHART}:${v}" >/dev/null

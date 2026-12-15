@@ -16,5 +16,10 @@
     "dest": "swr.ap-southeast-1.myhuaweicloud.com/base_image/ascend-ci/vllm-ascend/vllm-ascend",
     "lane": "vllm-ascend-lint",
     "tag_filter": "^lint$"
+  },
+  {
+    "src": "quay.io/atlas-ci/vllm-ascend-ci",
+    "dest": "swr.ap-southeast-1.myhuaweicloud.com/base_image/ascend-ci/vllm-ascend/vllm-ascend-ci",
+    "lane": "vllm-ascend-ci"
   }
 ]

@@ -376,5 +376,19 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800i-2",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "UIUC-SSAIL",
+        "model_name": "Qwen3-8B-XPress-b16",
+        "revision": "278146509737924005a8e15d64787a32b27bb7ad"
+      }
+    ],
+    "datasets": []
   }
 ]

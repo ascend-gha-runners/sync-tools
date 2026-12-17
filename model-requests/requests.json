@@ -397,5 +397,18 @@
       { "platform": "modelscope", "organization": "Eco-Tech", "model_name": "Qwen3.6-35B-A3B-w8a8c8-mxfp8", "legacy_layout": true }
     ],
     "datasets": [ ]
+  },
+  {
+    "repo": "nv-action/vllm-benchmarks",
+    "runner_label": "linux-aarch64-a5-8",
+    "auth_secret": "none",
+    "models": [],
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix90_in131072_bs100_qwen"
+      }
+    ]
   }
 ]

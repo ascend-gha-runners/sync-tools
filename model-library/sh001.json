@@ -1,4 +1,10 @@
 {
-  "models": [],
+  "models": [
+    {
+      "model_name": "DeepSeek-V4-Flash-DSpark-BF16",
+      "organization": "vllm-ascend",
+      "platform": "modelscope"
+    }
+  ],
   "datasets": []
 }

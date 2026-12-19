@@ -48,6 +48,16 @@
       "platform": "modelscope"
     },
     {
+      "model_name": "DeepSeek-V4.1-flash-bf16",
+      "organization": "vllm-ascend",
+      "platform": "modelscope"
+    },
+    {
+      "model_name": "DeepSeek-V4.1-flash-bf16-top32",
+      "organization": "vllm-ascend",
+      "platform": "modelscope"
+    },
+    {
       "model_name": "d3-edge",
       "organization": "vllm-sr",
       "platform": "modelscope"

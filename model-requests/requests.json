@@ -410,5 +410,41 @@
         "dataset_name": "GSM8K_prefix90_in131072_bs100_qwen"
       }
     ]
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a5-0",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "model_name": "DeepSeek-V4-Flash-DSpark-BF16",
+        "legacy_layout": true
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "model_name": "DeepSeek-V4.1-flash-bf16-top32",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "math"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "gsm8k"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix0_in16384_bs1200_deepseek"
+      }
+    ]
   }
 ]

@@ -54,6 +54,9 @@
   { "src": "docker.io/lmsysorg/sglang",  "dest": "swr.cn-southwest-2.myhuaweicloud.com/base_image/dockerhub/lmsysorg/sglang", "tag_filter": "cann" },
   { "src": "docker.io/lmsysorg/sglang",  "dest": "quay.io/ascend/sglang", "tag_filter": "cann" },
 
+  { "src": "docker.io/lmsysorg/sglang-npu-nightly",  "dest": "swr.cn-southwest-2.myhuaweicloud.com/base_image/dockerhub/lmsysorg/sglang-npu-nightly", "tag_filter": "cann" },
+  { "src": "docker.io/lmsysorg/sglang-npu-nightly",  "dest": "quay.io/ascend/sglang-npu-nightly", "tag_filter": "cann" },
+
   { "src": "quay.io/ascend/ms-swift",  "dest": "docker.io/ascendai/ms-swift" },
 
   { "src": "quay.io/ascend/slime-ascend",  "dest": "docker.io/ascendai/slime-ascend" },

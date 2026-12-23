@@ -34,6 +34,11 @@
       "platform": "modelscope"
     },
     {
+      "model_name": "GLM-5.3-DFlash2",
+      "organization": "incoai",
+      "platform": "modelscope"
+    },
+    {
       "model_name": "DeepSeek-V4-Flash-DSpark-BF16",
       "organization": "vllm-ascend",
       "platform": "modelscope"

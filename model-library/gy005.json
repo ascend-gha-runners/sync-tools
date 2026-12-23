@@ -23,6 +23,11 @@
       "platform": "modelscope"
     },
     {
+      "model_name": "GLM-5.3-DFlash2",
+      "organization": "incoai",
+      "platform": "modelscope"
+    },
+    {
       "model_name": "Qwen3.5-9B-Eagle3-ShareGPTocal-di",
       "organization": "leslie1776",
       "platform": "modelscope"

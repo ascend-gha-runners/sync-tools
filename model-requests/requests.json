@@ -501,5 +501,28 @@
         "dataset_name": "GSM8K_prefix100_in1047400_DeepSeek-V4-Flash-0731"
       }
     ]
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a2-8",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen3-30B-A3B"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "ZhipuAI",
+        "model_name": "GLM-4.7-Flash"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen3.5-9B"
+      }
+    ],
+    "datasets": []
   }
 ]

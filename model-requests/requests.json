@@ -449,5 +449,31 @@
         "dataset_name": "GSM8K-in131072-bs100-qwen3"
       }
     ]
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800t-8",
+    "auth_secret": "none",
+    "models": [],
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix99_in131072_bs10_Qwen3.5-397B-A17-W4A8C8"
+      }
+    ]
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800i-8-cn12-001",
+    "auth_secret": "none",
+    "models": [],
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix99_in131072_bs10_Qwen3.5-397B-A17-W4A8C8"
+      }
+    ]
   }
 ]

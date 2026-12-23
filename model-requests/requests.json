@@ -392,7 +392,7 @@
   },
   {
     "repo": "vllm-project/vllm-ascend",
-    "runner_label": "linux-aarch64-a5-fed-8",
+    "runner_label": "linux-aarch64-a5-8-6k98n-runner-82r67",
     "models": [
       { "platform": "modelscope", "organization": "Eco-Tech", "model_name": "Qwen3.6-35B-A3B-w8a8c8-mxfp8", "legacy_layout": true }
     ],
@@ -449,5 +449,18 @@
         "dataset_name": "GSM8K-in131072-bs100-qwen3"
       }
     ]
-  }
+  },
+  {
+      "repo": "vllm-project/vllm-ascend",
+      "runner_label": "linux-aarch64-a3-800t-8",
+      "auth_secret": "none",
+      "models": [
+        {
+          "platform": "modelscope",
+          "organization": "Eco-Tech",
+          "model_name": "MiniMax-M3.1-Flash-w4a8c8"
+        }
+      ],
+      "datasets": []
+    }
 ]

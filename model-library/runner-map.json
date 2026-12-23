@@ -23,6 +23,18 @@
   "ascend-a5": [
    "sh001"
   ],
+  "linux-a5-1": [
+   "wlcb002"
+  ],
+  "linux-a5-2": [
+   "wlcb002"
+  ],
+  "linux-a5-4": [
+   "wlcb002"
+  ],
+  "linux-a5-8": [
+   "wlcb002"
+  ],
   "linux-aarch64-310p": [
    "gy003"
   ],
@@ -1245,21 +1257,61 @@
    "sh002",
    "wlcb002"
   ],
+  "linux-aarch64-a5-950dt-fed-1": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-950dt-fed-2": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-950dt-fed-4": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-950dt-fed-8": [
+   "wlcb002"
+  ],
   "linux-aarch64-a5-fed-1": [
    "sh001",
-   "sh002"
+   "sh002",
+   "wlcb002"
   ],
   "linux-aarch64-a5-fed-2": [
    "sh001",
-   "sh002"
+   "sh002",
+   "wlcb002"
   ],
   "linux-aarch64-a5-fed-4": [
    "sh001",
-   "sh002"
+   "sh002",
+   "wlcb002"
   ],
   "linux-aarch64-a5-fed-8": [
    "sh001",
-   "sh002"
+   "sh002",
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-vllm-ascend-950dt-fed-1": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-vllm-ascend-950dt-fed-2": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-vllm-ascend-950dt-fed-4": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-vllm-ascend-950dt-fed-8": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-vllm-ascend-fed-1": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-vllm-ascend-fed-2": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-vllm-ascend-fed-4": [
+   "wlcb002"
+  ],
+  "linux-aarch64-a5-vllm-ascend-fed-8": [
+   "wlcb002"
   ],
   "linux-aarch64-a5-wlcb002-0": [
    "wlcb002"
@@ -3965,6 +4017,18 @@
    ]
   },
   "vllm-project/vllm-ascend": {
+   "linux-a5-1": [
+    "wlcb002"
+   ],
+   "linux-a5-2": [
+    "wlcb002"
+   ],
+   "linux-a5-4": [
+    "wlcb002"
+   ],
+   "linux-a5-8": [
+    "wlcb002"
+   ],
    "linux-aarch64-310p-1": [
     "gy003"
    ],
@@ -4421,6 +4485,54 @@
     "wlcb002"
    ],
    "linux-aarch64-a5-8": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-950dt-fed-1": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-950dt-fed-2": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-950dt-fed-4": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-950dt-fed-8": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-fed-1": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-fed-2": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-fed-4": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-fed-8": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-vllm-ascend-950dt-fed-1": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-vllm-ascend-950dt-fed-2": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-vllm-ascend-950dt-fed-4": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-vllm-ascend-950dt-fed-8": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-vllm-ascend-fed-1": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-vllm-ascend-fed-2": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-vllm-ascend-fed-4": [
+    "wlcb002"
+   ],
+   "linux-aarch64-a5-vllm-ascend-fed-8": [
     "wlcb002"
    ],
    "linux-aarch64-a5-wlcb002-0": [

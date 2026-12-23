@@ -142,6 +142,6 @@
   { "src": "swr.cn-south-1.myhuaweicloud.com/ascendhub/ma_tenpu_mindspeed-core",   "dest": "quay.io/ascend/ma_tenpu_mindspeed-core" },
   { "src": "swr.cn-south-1.myhuaweicloud.com/ascendhub/ma_tenpu_mindspeed-core",   "dest": "docker.io/ascendai/ma_tenpu_mindspeed-core" },
 
-  { "src": "docker.io/pytorch/manylinux2_28_aarch64-builder", "dest": "swr.cn-southwest-2.myhuaweicloud.com/base_image/dockerhub/pytorch/manylinux2_28_aarch64-builder", "tag_filter": "^cpu" },
-  { "src": "docker.io/pytorch/manylinux2_28-builder",         "dest": "swr.cn-southwest-2.myhuaweicloud.com/base_image/dockerhub/pytorch/manylinux2_28-builder",         "tag_filter": "^cpu" }
+  { "src": "docker.io/pytorch/manylinux2_28_aarch64-builder", "dest": "swr.cn-southwest-2.myhuaweicloud.com/base_image/dockerhub/pytorch/manylinux2_28_aarch64-builder", "tag_filter": "^cpu-aarch64(-v?[0-9]+\\.[0-9]|$)" },
+  { "src": "docker.io/pytorch/manylinux2_28-builder",         "dest": "swr.cn-southwest-2.myhuaweicloud.com/base_image/dockerhub/pytorch/manylinux2_28-builder",         "tag_filter": "^cpu(-v?[0-9]+\\.[0-9]|$)" }
 ]

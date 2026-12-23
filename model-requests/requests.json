@@ -452,7 +452,7 @@
   },
   {
     "repo": "vllm-project/vllm-ascend",
-    "runner_label": "linux-aarch64-a5-0",
+    "runner_label": "linux-aarch64-a5-fed-8",
     "auth_secret": "none",
     "models": [],
     "datasets": [

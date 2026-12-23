@@ -449,5 +449,28 @@
         "dataset_name": "GSM8K-in131072-bs100-qwen3"
       }
     ]
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a2-8",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-30B-A3B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "zai-org",
+        "model_name": "GLM-4.7-Flash"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3.5-9B"
+      }
+    ],
+    "datasets": []
   }
 ]

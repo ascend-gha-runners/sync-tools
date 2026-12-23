@@ -449,5 +449,18 @@
         "dataset_name": "GSM8K-in131072-bs100-qwen3"
       }
     ]
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a5-0",
+    "auth_secret": "none",
+    "models": [],
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix100_in1047400_DeepSeek-V4-Flash-0731"
+      }
+    ]
   }
 ]

@@ -462,8 +462,8 @@
         }
       ],
       "datasets": []
-    }
-
+    },
+  {
     "repo": "vllm-project/vllm-ascend",
     "runner_label": "linux-aarch64-a3-800t-8",
     "auth_secret": "none",

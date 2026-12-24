@@ -545,5 +545,37 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a2-4",
+    "clusters": ["gy001", "hk001"],
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "font-info",
+        "model_name": "qwen3-4b-sft-SGLang-RL"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a3-800i-ascend-docs-fed-4",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "font-info",
+        "model_name": "qwen3-4b-sft-SGLang-RL"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-3B"
+      }
+    ],
+    "datasets": []
   }
 ]

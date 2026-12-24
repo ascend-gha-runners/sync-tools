@@ -524,5 +524,18 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-omni",
+    "runner_label": "ascend-a2b3",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "BreezeBlue",
+        "model_name": "Breeze-TTS-2"
+      }
+    ],
+    "datasets": []
   }
 ]

@@ -23,6 +23,11 @@
       "legacy_layout": true
     },
     {
+      "model_name": "Qwen4-35B-A3B",
+      "organization": "Qwen",
+      "platform": "modelscope"
+    },
+    {
       "platform": "modelscope",
       "organization": "Tencent-Hunyuan",
       "model_name": "Hy3-preview",

@@ -12,6 +12,11 @@
       "legacy_layout": true
     },
     {
+      "model_name": "Qwen4-35B-A3B",
+      "organization": "Qwen",
+      "platform": "modelscope"
+    },
+    {
       "platform": "modelscope",
       "organization": "ares8364",
       "model_name": "Kimi-K3.1-Pro-DSpark-preview",

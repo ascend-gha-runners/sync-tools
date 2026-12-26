@@ -12,6 +12,11 @@
       "legacy_layout": true
     },
     {
+      "model_name": "DeepSeek-V4.1-Flash-1214-w4a8",
+      "organization": "Eco-Tech",
+      "platform": "modelscope"
+    },
+    {
       "model_name": "Qwen4-35B-A3B",
       "organization": "Qwen",
       "platform": "modelscope"

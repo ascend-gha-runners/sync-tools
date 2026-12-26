@@ -26,6 +26,13 @@ jobs:
             jq empty "$f"
           done
 
+      - name: Syntax-check shell scripts
+        run: |
+          for f in .github/scripts/*.sh; do
+            echo "bash -n $f"
+            bash -n "$f"
+          done
+
       - name: Validate fast-sync.json against image-sync.json
         run: |
           FAST=.github/workflows/config/fast-sync.json

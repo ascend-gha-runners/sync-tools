@@ -1,0 +1,41 @@
+name: sync-tools metrics
+
+# 导出并推送 sync-tools 指标到中心 Pushgateway（backlog#3626 业务-03）：
+#   ci_sync_tools_pending_jobs
+#   ci_sync_tools_last_success_timestamp_seconds{workflow}
+# 指标语义、受跟踪 workflow 清单与失败语义见 .github/scripts/push-sync-tools-metrics.sh
+# 与 README「sync-tools 指标」一节。
+#
+# 每 10 分钟一轮（GitHub schedule 为 best-effort，可 workflow_dispatch 手动补跑）；
+# 只读本仓库 Actions runs/jobs，actions: read 足够。
+# 需要仓库/组织 secrets：PUSHGATEWAY_URL（必需，未配置时脚本只输出指标并 warning、
+# 不推送且 exit 0）、PUSHGATEWAY_USER / PUSHGATEWAY_PASSWORD（可选 BasicAuth）。
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: sync-tools-metrics
+  cancel-in-progress: false
+
+jobs:
+  push:
+    name: Export and push sync-tools metrics
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push sync-tools metrics to Pushgateway
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PUSHGATEWAY_URL: ${{ secrets.PUSHGATEWAY_URL }}
+          PUSHGATEWAY_USER: ${{ secrets.PUSHGATEWAY_USER }}
+          PUSHGATEWAY_PASSWORD: ${{ secrets.PUSHGATEWAY_PASSWORD }}
+        run: bash .github/scripts/push-sync-tools-metrics.sh

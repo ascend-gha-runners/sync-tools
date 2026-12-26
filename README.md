@@ -386,6 +386,20 @@ Dockerfile 改动后需要重跑构建 workflow 才能让新内容生效。
 - 在 GitHub Actions 页面查看各工作流的执行日志，确认同步是否成功。
 - 失败时会发送通知（如配置了通知）。
 
+### sync-tools 指标（监控/状态页）
+
+`sync-tools metrics` 工作流（`.github/workflows/metrics.yml`，每 10 分钟一轮 + `workflow_dispatch`）调用 `.github/scripts/push-sync-tools-metrics.sh`，把指标推到中心 Pushgateway 的 `job=ci_sync_tools`（`POST/PUT ${PUSHGATEWAY_URL}/metrics/job/ci_sync_tools`，可选 `PUSHGATEWAY_USER/PASSWORD` BasicAuth）。
+
+| 指标 | 类型 | 含义 |
+| --- | --- | --- |
+| `ci_sync_tools_pending_jobs` | gauge（无 label） | 本仓库所有未完成 workflow run 中尚未开始执行的 job 数（status 为 `queued`/`waiting`/`requested`/`pending`；`in_progress` 不计）；run 级排队（run 仍处于未开始状态且一个 job 都未生成）计 1 |
+| `ci_sync_tools_last_success_timestamp_seconds{workflow="<file>.yml"}` | gauge | 受跟踪同步 workflow 最近一次成功 run 的完成时间（`updated_at`，Unix 秒），固定 workflow 枚举：`sync-images.yml`、`sync-hk-fast.yml`、`sync-models-datasets.yml`、`model-library.yml`、`sync-readmes.yml`；从未成功过则不输出该 series（不伪造 0） |
+
+- **失败语义**：GitHub API 取数失败（非 200/超时/非 JSON）或 Pushgateway 推送失败（重试 3 次）直接 exit 1，不推陈旧/假 0；业务值本身（pending 数、last_success 时间）不导致失败。
+- **需要配置的 secrets**：`PUSHGATEWAY_URL`（必需）、`PUSHGATEWAY_USER` / `PUSHGATEWAY_PASSWORD`（可选）。**未配置 `PUSHGATEWAY_URL` 时脚本只在日志打印指标文本并输出 `::warning`、exit 0**（不推送），配置后自动生效。
+- **消费提示**：指标只保留最新一轮值，拨测/导出是否新鲜看 Pushgateway 的 `push_time_seconds{job="ci_sync_tools"}`（超过 30 分钟未更新即导出停滞）；`last_success` 取 `max(...)` 为最近一次任意同步成功时间，按 `workflow` 分组可看单个链路停滞。
+- **本地演练**：`GH_TOKEN=<token> GITHUB_REPOSITORY=ascend-gha-runners/sync-tools GITHUB_API_URL=<mock api> PUSHGATEWAY_URL=<url> bash .github/scripts/push-sync-tools-metrics.sh`（不设 `PUSHGATEWAY_URL` 则只打印指标文本）。
+
 ## 故障排查
 
 - **同步失败**: 检查网络连通性、凭证有效性以及源仓库的可访问性。
@@ -398,6 +412,7 @@ Dockerfile 改动后需要重跑构建 workflow 才能让新内容生效。
 - [镜像地址指引（按项目分类）](IMAGE_SYNC_GUIDE.md) – 详细列出各项目镜像的存放地址，方便快速查找。
 
 ## 更新记录
+- 2026-12-26: 新增 **`sync-tools metrics` 工作流与指标导出脚本**（backlog#3626 业务-03）：每 10 分钟读取本仓库 Actions API，输出 `ci_sync_tools_pending_jobs`（未开始执行的排队 job 数）与 `ci_sync_tools_last_success_timestamp_seconds{workflow}`（`sync-images.yml`/`sync-hk-fast.yml`/`sync-models-datasets.yml`/`model-library.yml`/`sync-readmes.yml` 最近成功完成时间）并推送到中心 Pushgateway `job=ci_sync_tools`；API/推送失败 exit 1 不推假 0，`PUSHGATEWAY_URL` secret 未配置时只输出指标并 warning（exit 0）；`test.yml` 增加全部脚本 `bash -n` 语法校验。详见 README「sync-tools 指标」。
 - 2026-12-21: **sglang 同步源切换为 NPU nightly 仓库**：`docker.io/lmsysorg/sglang` → `docker.io/lmsysorg/sglang-npu-nightly`，目的地址与规则不变（`swr.cn-southwest-2.myhuaweicloud.com/base_image/dockerhub/lmsysorg/sglang` + `quay.io/ascend/sglang`，`tag_filter=cann`）。
 - 2026-12-04: **`sync-hk-fast.yml` 改为 lane 级 job，910b-ubuntu 走专线**（业务 SLA：cann 的 910b-ubuntu 落 HK ≤ 20min）。旧结构单 job 串行遍历 dest，实测（run 47120065533）910b-ubuntu 从出现到落 HK 60.3min = 35.5min 等 quay 串行 + 24.4min 自身复制（9.18GB 双架构 @ ~6.3MB/s 单流，瓶颈在拉取侧 cn→US）。改动（**只做同步顺序的编排，同步逻辑沿用原语义；只涉及那两条 1min 同步，主链路零改动**）：①`config/fast-sync.json` 定义 lane——cann 拆成 `cann-910b-ubuntu` 专线（tag_filter=910b-ubuntu，新 tag 检测到即复制）+ `cann-rest`（tag_exclude 排除 910b-ubuntu），加 `vllm-ascend-lint`，共 3 个 lane job 并行；(src,dest) 必须与 image-sync.json 精确一致、lane 名全局唯一，test.yml/prepare 双层校验防漂移；②快环用专用轻量脚本 `sync-hk-fast.sh`（digest 比对、manifest 口径、copy 命令、错误分类均与 sync-images.sh 语义对齐；无 pre-pass/缓存/docker.io 配额，新 tag 在 list-tags 后几秒即开始复制；改口径时两份一起改）；③并发组 lane 级 `sync-hk-fast-lane-<lane>`（不与小时级 per-src 组互斥，否则快环会排在 ~68min 的小时级 job 后面；偶发同 tag 并发 copy 由 digest 守卫 + blob 幂等收敛）。cann→quay 与其余镜像交还小时级主链路。910b-ubuntu 落 HK ≈ 检测(<1min)+启动(~1.5min)+复制；复制时间取决于独享带宽（聚合型 ~5min / 每流限速型 ~24min），以首个 daily build 实测为准，若仍超 20min 再做双架构并行复制（可再减半）。
 - 2026-12-02: 新增 **`sync-hk-fast.yml` 分钟级快同步**：#148 引入的两条 HK 镜像（atlas_inference/cann 全量 tag、vllm-ascend lint）需要 ~1min 级节奏。除触发频率外与 sync-images.yml 完全一致：同一 image-sync.json 配置源（`config/fast-sync.json` 只挑 src，test.yml 校验两者一致防漂移）、同一 sync-images.sh 与 digest 缓存、同名 `sync-images-<src>` 并发组（跨 workflow 同 src 互斥；job 行为相同故 pending 顶替无损）。节奏沿用 sync-ticker 的自链式 dispatch 模式（tick 睡到下一分钟边界 → 自 dispatch），对齐分钟边界自纠偏，`* * * * *` schedule 作 watchdog 触发器 + 免费冗余。实际节奏 = max(60s, 单次 run 时长)，链上约 1500 run/天。启动：从 main dispatch 一次；停链：Disable workflow。

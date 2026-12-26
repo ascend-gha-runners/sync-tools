@@ -11,6 +11,12 @@
       "platform": "modelscope"
     },
     {
+      "platform": "modelscope",
+      "organization": "Eco-Tech",
+      "model_name": "Kimi-K3.1-Pro-w4a8",
+      "legacy_layout": true
+    },
+    {
       "model_name": "Qwen3.5-9B-Eagle3-ShareGPTocal-di",
       "organization": "leslie1776",
       "platform": "modelscope"

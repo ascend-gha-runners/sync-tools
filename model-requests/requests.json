@@ -622,5 +622,82 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a2-8",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-VL-32B-Instruct"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "AI-ModelScope",
+        "model_name": "Qwen2.5-7B-Instruct-RLVR"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-7B"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Wan-AI",
+        "model_name": "Wan2.1-T2V-1.3B-Diffusers"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen3.5-9B",
+        "revision": "master"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen3-30B-A3B",
+        "revision": "master"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a3-800i-ascend-docs-fed-8",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-VL-32B-Instruct"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "AI-ModelScope",
+        "model_name": "Qwen2.5-7B-Instruct-RLVR"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-7B"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a2-4",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "font-info",
+        "model_name": "qwen3-4b-sft-SGLang-RL",
+        "revision": "main"
+      }
+    ],
+    "datasets": []
   }
 ]

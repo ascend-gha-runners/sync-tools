@@ -21,7 +21,7 @@
    "mind3"
   ],
   "ascend-a5": [
-   "sh001"
+   "wlcb002"
   ],
   "linux-a5-1": [
    "wlcb002"
@@ -1225,7 +1225,7 @@
    "cn12-001"
   ],
   "linux-aarch64-a5": [
-   "sh001"
+   "wlcb002"
   ],
   "linux-aarch64-a5-0": [
    "sh001",
@@ -4036,6 +4036,14 @@
     "sh001"
    ]
   },
+  "vllm-project/vime": {
+   "ascend-a3": [
+    "cn12-001"
+   ],
+   "ascend-a5": [
+    "wlcb002"
+   ]
+  },
   "vllm-project/vllm-ascend": {
    "linux-a5-1": [
     "wlcb002"
@@ -4646,7 +4654,7 @@
     "mind3"
    ],
    "ascend-a5": [
-    "sh001"
+    "wlcb002"
    ],
    "linux-aarch64-310p": [
     "gy003"
@@ -4668,7 +4676,7 @@
     "mind3"
    ],
    "linux-aarch64-a5": [
-    "sh001"
+    "wlcb002"
    ]
   },
   "volcengine/uni-agent": {

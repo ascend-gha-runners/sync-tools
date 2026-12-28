@@ -638,7 +638,7 @@
     ],
     "datasets": []
   },
-    {
+  {
     "repo": "vllm-project/vllm-ascend",
     "runner_label": "linux-aarch64-a2b3-fed-1",
     "auth_secret": "none",
@@ -650,7 +650,7 @@
       },
       {
         "platform": "modelscope",
-        "organization": "rednote-hilab",
+        "organization": "dots-studio",
         "model_name": "dots.ocr"
       },
       {

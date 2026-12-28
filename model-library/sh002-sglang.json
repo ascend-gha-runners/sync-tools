@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "platform": "modelscope",
+      "organization": "Qwen",
+      "model_name": "Qwen3-0.6B",
+      "legacy_layout": true
+    }
+  ],
+  "datasets": []
+}

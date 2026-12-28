@@ -637,5 +637,19 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-a5-8",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "deepseek-ai",
+        "model_name": "DeepSeek-V4.1-Flash-1214",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": []
   }
 ]

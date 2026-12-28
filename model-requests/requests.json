@@ -644,32 +644,32 @@
     "auth_secret": "none",
     "models": [
       {
-        "platform": "huggingface",
+        "platform": "modelscope",
         "organization": "jinaai",
         "model_name": "jina-embeddings-v3-hf"
       },
       {
-        "platform": "huggingface",
+        "platform": "modelscope",
         "organization": "rednote-hilab",
         "model_name": "dots.ocr"
       },
       {
-        "platform": "huggingface",
+        "platform": "modelscope",
         "organization": "LiquidAI",
         "model_name": "LFM3-VL-2B"
       },
       {
-        "platform": "huggingface",
+        "platform": "modelscope",
         "organization": "google",
         "model_name": "siglip2-base-patch16-naflex"
       },
       {
-        "platform": "huggingface",
+        "platform": "modelscope",
         "organization": "ATH-MaaS",
         "model_name": "Ovis2.5-2B"
       },
       {
-        "platform": "huggingface",
+        "platform": "modelscope",
         "organization": "OpenGVLab",
         "model_name": "InternVL3-1B-hf"
       }
@@ -682,7 +682,7 @@
     "auth_secret": "none",
     "models": [
       {
-        "platform": "huggingface",
+        "platform": "modelscope",
         "organization": "inclusionAI",
         "model_name": "Ling-3.0-flash-VL"
       }

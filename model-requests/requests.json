@@ -637,5 +637,25 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vime",
+    "runner_label": "ascend-a5",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen3-30B-A3B",
+        "legacy_layout": true
+      },
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen3-4B",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": []
   }
 ]

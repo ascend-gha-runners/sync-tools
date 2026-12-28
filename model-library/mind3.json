@@ -6,6 +6,11 @@
       "model_name": "Qwen2.5-0.5B-Instruct"
     },
     {
+      "model_name": "DeepSeek-V4.1-Flash-1214-w4a8",
+      "organization": "Eco-Tech",
+      "platform": "modelscope"
+    },
+    {
       "platform": "modelscope",
       "organization": "Eco-Tech",
       "model_name": "InternVL3_5-241B-A28B-w8a8",
@@ -23,6 +28,11 @@
       "platform": "modelscope"
     },
     {
+      "model_name": "Qwen4-35B-A3B",
+      "organization": "Qwen",
+      "platform": "modelscope"
+    },
+    {
       "platform": "modelscope",
       "organization": "Tencent-Hunyuan",
       "model_name": "Hy3-preview",
@@ -31,6 +41,11 @@
     {
       "model_name": "DeepSeek-V4.1-Flash",
       "organization": "deepseek-ai",
+      "platform": "modelscope"
+    },
+    {
+      "model_name": "GLM-5.3-DFlash2",
+      "organization": "incoai",
       "platform": "modelscope"
     },
     {

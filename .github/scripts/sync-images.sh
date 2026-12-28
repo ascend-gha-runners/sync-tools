@@ -148,7 +148,7 @@ if [ -n "$TAG_FILTER" ]; then
          && [ -n "$dh_token" ]; then
         DH_AUTH_ARGS=(-H "Authorization: Bearer ${dh_token}")
         DH_AUTH_MODE=bearer
-        DH_PAGE_CAP="${DOCKERHUB_PAGE_CAP:-50}"
+        DH_PAGE_CAP="${DOCKERHUB_PAGE_CAP:-200}"
       else
         echo "::warning title=Docker Hub auth failed::failed to obtain Docker Hub token; anonymous pagination capped at ${DH_PAGE_CAP} pages"
       fi

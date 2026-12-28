@@ -637,5 +637,37 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a3-800i-ascend-docs-fed-2",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "PixArt-alpha",
+        "model_name": "PixArt-XL-2-512x512"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "black-forest-labs",
+        "model_name": "FLUX.2-klein-4B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "amused",
+        "model_name": "amused-256"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "madebyollin",
+        "model_name": "sdxl-vae-fp16-fix"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "facebook",
+        "model_name": "dinov2-with-registers-base"
+      }
+    ]
   }
 ]

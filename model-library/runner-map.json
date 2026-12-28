@@ -1411,14 +1411,22 @@
   "linux-aarch64-nightly-a5-8": [
    "sh001"
   ],
-  "linux-amd64-a5-1": [
+  "linux-amd64-a5-0-sh002": [
    "sh002"
+  ],
+  "linux-amd64-a5-0-sh002-sglang": [
+   "sh002-sglang"
+  ],
+  "linux-amd64-a5-1": [
+   "sh002",
+   "sh002-sglang"
   ],
   "linux-amd64-a5-1-ascend-ci": [
    "sh002"
   ],
   "linux-amd64-a5-1-sh-002": [
-   "sh002"
+   "sh002",
+   "sh002-sglang"
   ],
   "linux-amd64-a5-1-tilelang": [
    "sh002"
@@ -1427,7 +1435,8 @@
    "sh002"
   ],
   "linux-amd64-a5-2": [
-   "sh002"
+   "sh002",
+   "sh002-sglang"
   ],
   "linux-amd64-a5-2-": [
    "sh001",
@@ -1437,10 +1446,12 @@
    "sh002"
   ],
   "linux-amd64-a5-2-sh-002": [
-   "sh002"
+   "sh002",
+   "sh002-sglang"
   ],
   "linux-amd64-a5-4": [
-   "sh002"
+   "sh002",
+   "sh002-sglang"
   ],
   "linux-amd64-a5-4-": [
    "sh001",
@@ -1450,10 +1461,12 @@
    "sh002"
   ],
   "linux-amd64-a5-4-sh-002": [
-   "sh002"
+   "sh002",
+   "sh002-sglang"
   ],
   "linux-amd64-a5-8": [
-   "sh002"
+   "sh002",
+   "sh002-sglang"
   ],
   "linux-amd64-a5-8-": [
    "sh001",
@@ -1463,7 +1476,8 @@
    "sh002"
   ],
   "linux-amd64-a5-8-sh-002": [
-   "sh002"
+   "sh002",
+   "sh002-sglang"
   ],
   "linux-amd64-a5-mooncake-fed-2": [
    "sh001",
@@ -1979,28 +1993,28 @@
     "gy005"
    ],
    "linux-amd64-a5-1": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-1-sh-002": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-2": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-2-sh-002": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-4": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-4-sh-002": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-8": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-8-sh-002": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-cpu-2": [
     "gy004"
@@ -2425,6 +2439,12 @@
   "ascend-gha-runners/sync-tools": {
    "linux-aarch64-a5-0-wlcb002": [
     "wlcb002"
+   ],
+   "linux-amd64-a5-0-sh002": [
+    "sh002"
+   ],
+   "linux-amd64-a5-0-sh002-sglang": [
+    "sh002-sglang"
    ],
    "linux-amd64-sglang-a2": [
     "gy001",
@@ -3555,28 +3575,28 @@
     "cn12-001"
    ],
    "linux-amd64-a5-1": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-1-sh-002": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-2": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-2-sh-002": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-4": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-4-sh-002": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-8": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-a5-8-sh-002": [
-    "sh002"
+    "sh002-sglang"
    ],
    "linux-amd64-cpu-2": [
     "gy004"
@@ -4918,8 +4938,13 @@
   },
   "sh002": {
    "alias": "pvc:vllm-ascend-share-pvc-test",
-   "export": "见 config-sh-002 PV 注解",
+   "export": "179.130.11.2:/mnt/docker/home/share/ascend-ci-share-vllm-ascend-test",
    "write": "集群内 job Pod /root/.cache"
+  },
+  "sh002-sglang": {
+   "alias": "pvc:ascend-sglang-share-pvc-sync",
+   "export": "179.130.11.2:/mnt/docker/home/share/ascend-ci-share-sglang",
+   "write": "集群内 job Pod /root/.cache（无同步机，下载即在集群里）"
   },
   "wlcb001": {
    "alias": "pvc:vllm-ascend-hk-001",

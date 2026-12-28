@@ -1,6 +1,6 @@
 # 业务对照表：runner 标签 → 集群 → 共享盘
 
-由 `.github/scripts/gen-runner-map.py` 从 ascend-ci-deployment 生成，证据链：**chart 注册的 scaleSetLabels 标签**（二维 key：repo×label，chart 目录名/releaseName 作别名打通）> **`argocd/runner-values` 参数化 runner（labelPrefix/sharedLabelPrefix × tiers）** > **chart nodeSelector 硬落点** > **karmada propagation 组成员** > **argocd dest**；**Buildkite 池（agent-stack-k8s chart）例外**：以 `config.queue` 为路由键，落点 = argocd dest ∪ liqo NamespaceOffloading providers，不做 karmada 推断。org 级 0 卡下载池（如 wlcb002 a5-0）在脚本 `ORG_POOL` 里登记。盘位在 `model-library/clusters.json` 的 node_cache。业务只需要看这张表 + 各集群台账 `<cluster>.json`。
+由 `.github/scripts/gen-runner-map.py` 从 ascend-ci-deployment 生成，证据链：**chart 注册的 scaleSetLabels 标签**（二维 key：repo×label，chart 目录名/releaseName 作别名打通）> **`argocd/runner-values` 参数化 runner（labelPrefix/sharedLabelPrefix × tiers）** > **chart nodeSelector 硬落点** > **karmada propagation 组成员** > **argocd dest**；**Buildkite 池（agent-stack-k8s chart）例外**：以 `config.queue` 为路由键，落点 = argocd dest ∪ liqo NamespaceOffloading providers，不做 karmada 推断。org 级 0 卡下载池（如 wlcb002 a5-0、sh002-sglang）在脚本 `ORG_POOL`/集群注册表里登记。盘位在 `model-library/clusters.json` 的 node_cache。业务只需要看这张表 + 各集群台账 `<cluster>.json`。
 
 ## 集群盘位
 
@@ -17,11 +17,12 @@
 | wlcb001 | `pvc:vllm-ascend-hk-001` | `fef36441:/ascend-ci-share-nv-action-vllm-benchmarks` | （无同步机，集群内CPU下载池） |
 | wlcb002 | `hostPath:/mnt/weight` | NFS export `/Weight`（280T；4 台 950DT worker 全共享，前端 IP 按节点不同 .1/.7/.8） | （无同步机，集群内 0 卡下载池） |
 | sh001 | `hostPath:/mnt/weight` | suzblue.server:/weight（210T NFS，全集群共享） | （无同步机，集群内CPU下载池） |
-| sh002 | `pvc:vllm-ascend-share-pvc-test` | 静态 PV（vllm-ascend/config-sh-002） | （无同步机，集群内CPU下载池） |
+| sh002 | `pvc:vllm-ascend-share-pvc-test` | `179.130.11.2:/mnt/docker/home/share/ascend-ci-share-vllm-ascend-test`（vllm-ascend/config-sh-002 静态 PV） | （无同步机，集群内CPU下载池） |
+| sh002-sglang | `pvc:ascend-sglang-share-pvc-sync` | `179.130.11.2:/mnt/docker/home/share/ascend-ci-share-sglang`（与 Ascend/sglang、sgl-project/sglang A5 runner 同盘） | （无同步机，集群内 0 卡下载池 `linux-amd64-a5-0-sh002-sglang`） |
 
 ## 无同步机集群：集群内 0 卡下载池（aX-0，不占卡）
 
-gy001/wlcb001/wlcb002/gy003/sh001/sh002 没有同步 ECS，路由到这些集群的请求由 **ascend-gha-runners org 级 CPU-only ARC runner** 在集群内执行（`clusters.json` 中 `mode:"arc"`，workflow `download-arc` job 跑 sync-tools 容器；下载池不声明 NPU 资源、不走 npu-scheduler/volcano 卡队列，只占落点节点 cpu/mem——原卡池通道会整份扣卡，实测 wlcb001 下载因此排队 ~13min，2026-11-18 切换，见 ascend-ci-deployment ADR-0022）：
+gy001/wlcb001/wlcb002/gy003/sh001/sh002/sh002-sglang 没有同步 ECS，路由到这些集群的请求由 **ascend-gha-runners org 级 CPU-only ARC runner** 在集群内执行（`clusters.json` 中 `mode:"arc"`，workflow `download-arc` job 跑 sync-tools 容器；下载池不声明 NPU 资源、不走 npu-scheduler/volcano 卡队列，只占落点节点 cpu/mem——原卡池通道会整份扣卡，实测 wlcb001 下载因此排队 ~13min，2026-11-18 切换，见 ascend-ci-deployment ADR-0022）：
 
 | 集群 | 下载 runner 标签（runs-on） | job pod `/root/.cache` ← | 真实落点 |
 |--|--|--|--|
@@ -30,11 +31,13 @@ gy001/wlcb001/wlcb002/gy003/sh001/sh002 没有同步 ECS，路由到这些集群
 | wlcb002 | `linux-aarch64-a5-0-wlcb002` | hostPath `/mnt/weight` | NFS export `/Weight`（280T；4 台 950DT worker 全共享，前端 IP 按节点不同 .1/.7/.8，一次下载全集群可读；runner 不申请 NPU） |
 | gy003 | `linux-amd64-cpu-2-gy003` | hostPath `/mnt/sfs-local/ascend-ci-share-nv-action-vllm-benchmarks` | `b46afb97:/ascend-ci-share-nv-action-vllm-benchmarks`（与 vllm-omni Buildkite `ascend-310p` queue 同盘，2026-11-27 实测跨节点写读互通） |
 | sh001 | `linux-aarch64-a5-0-sh001` | hostPath `/mnt/weight` | suzblue.server:/weight（210T NFS 共享，2026-11-27 实测 a5-01/02/03 内容一致；一次下载全集群可读） |
-| sh002 | `linux-amd64-a5-0-sh002` | PVC `vllm-ascend-share-pvc-test` | 见 config-sh-002 静态 PV |
+| sh002 | `linux-amd64-a5-0-sh002` | PVC `vllm-ascend-share-pvc-test` | `179.130.11.2:/mnt/docker/home/share/ascend-ci-share-vllm-ascend-test`（vllm-ascend/config-sh-002 静态 PV） |
+| sh002-sglang | `linux-amd64-a5-0-sh002-sglang` | PVC `ascend-sglang-share-pvc-sync` | `179.130.11.2:/mnt/docker/home/share/ascend-ci-share-sglang`（Ascend/sglang / sgl-project/sglang A5 runner 读端同盘；sh-002 按仓库分目录导出，vllm 测试盘不含 sglang 缓存） |
 
 - 下载写在 job pod 的 `/root/.cache/huggingface`（=`<盘>/huggingface/hub/…`），与业务 job 容器视角一致，**不需要**再经同步机中转。
 - 这些集群均为非 HK 区：endpoint 固定 `hf-mirror.com`，且全局禁 xet（同裸机规则）。
 - 需 token 的模型不走流水线：开 issue 联系维护者（见 README"需要 token 的模型"）。
+- ⚠️ sh-002 单集群多盘：NFS server `179.130.11.2` 按仓库/namespace 分目录导出，A5 业务 runner 的 `/root/.cache` 各自挂独立 export；`sh002`（`vllm-ascend-share-pvc-test`）只对应 vllm-ascend 测试盘，sglang 系 A5 必须走 `sh002-sglang`（`ascend-ci-share-sglang`），否则下载成功但业务不可见（2026-12-26 PR#238 事故）。
 
 ## 仓库 × 机型族 → 落点集群
 
@@ -43,7 +46,7 @@ gy001/wlcb001/wlcb002/gy003/sh001/sh002 没有同步 ECS，路由到这些集群
 - **Ascend/docs**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001}
 - **Ascend/pytorch**: `a3-800i`→{aiframe,cn12-001,mind3}, `a5`→{sh002}, `cpu`→{gy005}
 - **Ascend/ray-ascend**: `a3`→{gy005}
-- **Ascend/sglang**: `a2b3`→{gy001,hk001,wlcb001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy004}, `a5`→{sh002}, `cpu`→{gy004}
+- **Ascend/sglang**: `a2b3`→{gy001,hk001,wlcb001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy004}, `a5`→{sh002-sglang}, `cpu`→{gy004}
 - **GanDing/Rlinf**: `a2`→{gy001,hk001,wlcb001}, `cpu`→{hk001}
 - **TecJesh/triton-ascend**: `a3`→{cn12-001}
 - **UsernameFull/transformers-ci**: `a2`→{gy001,hk001,wlcb001}
@@ -64,7 +67,7 @@ gy001/wlcb001/wlcb002/gy003/sh001/sh002 没有同步 ECS，路由到这些集群
 - **nv-action/vllm-benchmarks**: `310p`→{gy003}, `910b`→{gy001,hk001,wlcb001}, `a2`→{gy001,hk001,wlcb001}, `a2b1`→{gy001}, `a2b3`→{gy001,hk001,wlcb001}, `a2b3-v-half`→{gy001,hk001,wlcb001}, `a2b3-v-quarter`→{gy001,hk001,wlcb001}, `a2b4`→{gy001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy005}, `a5`→{sh001,wlcb002}, `a5-wlcb002`→{wlcb002}, `nightly-a5`→{sh001}, `cpu`→{gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-32-hk`→{hk001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}, `nightly-310p`→{gy003}, `nightly-a2b3`→{gy001,hk001,wlcb001}, `nightly-a3`→{gy005}
 - **pt-ecosystem/flash-linear-attention**: `a2`→{gy001,hk001,wlcb001}
 - **sgl-project/sgl-kernel-npu**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy004}, `a5`→{sh002}
-- **sgl-project/sglang**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001,gy004}, `a3-800t`→{gy004}, `a3-800t-test`→{gy004}, `a3-test`→{cn12-001}, `a5`→{sh002}, `cpu`→{gy004}
+- **sgl-project/sglang**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001,gy004}, `a3-800t`→{gy004}, `a3-800t-test`→{gy004}, `a3-test`→{cn12-001}, `a5`→{sh002-sglang}, `cpu`→{gy004}
 - **sgl-project/sglang-omni**: `a2`→{gy001,hk001,wlcb001}
 - **tile-ai/tilelang**: `a5`→{sh002}
 - **tile-ai/tilelang-mlir-ascend**: `a3-800i`→{aiframe,cn12-001,mind3}, `a5`→{sh002}

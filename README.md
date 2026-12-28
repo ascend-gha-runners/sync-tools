@@ -191,8 +191,8 @@ curl -sf -X POST -H "Authorization: Bearer $MODEL_SYNC_PAT" \
     }}'
 ```
 
-- 字段语义同 `requests.json` 条目；`runner_label` 直接填你们 `runs-on`（pod 名带 hash 后缀也认），路由按上文优先级（800t/800i 等查 runner-map 按 repo 消歧，a5 → sh001+sh002 走 groups 兜底）。也可跳过推断显式给 `"clusters": [...]`。
-- **Buildkite 仓库（非 GHA）同样可用**：没有 `runs-on` 就填你们的 Buildkite **queue 名**作 `runner_label`（runner-map 的 agent-stack-k8s 键，见 RUNNERS.md）。已接：`vllm-project/vllm-omni`——`ascend-a2b3`→{hk001}、`ascend-a3`→{cn12-001}、`ascend-a3-offload`/`ascend-a3-offload-test`→{cn12-001,aiframe,mind3}、`ascend-310p`→{gy003}、`ascend-a5`→{sh001}；下载仍由 sync-tools 侧的 ARC 池/同步机执行，落进你们 job pod 挂载的同一块共享盘，CI 端零改动。`request_id` 作为并发组 key（同一请求串行、不互踩）；所有字符串字段同样过白名单校验。
+- 字段语义同 `requests.json` 条目；`runner_label` 直接填你们 `runs-on`（pod 名带 hash 后缀也认），路由按上文优先级（800t/800i 等查 runner-map 按 repo 消歧，未登记标签按 groups 兜底；`ascend-a5` 当前落 wlcb002）。也可跳过推断显式给 `"clusters": [...]`。
+- **Buildkite 仓库（非 GHA）同样可用**：没有 `runs-on` 就填你们的 Buildkite **queue 名**作 `runner_label`（runner-map 的 agent-stack-k8s 键，见 RUNNERS.md）。已接：`vllm-project/vllm-omni`——`ascend-a2b3`→{hk001}、`ascend-a3`→{cn12-001}、`ascend-a3-offload`/`ascend-a3-offload-test`→{cn12-001,aiframe,mind3}、`ascend-310p`→{gy003}、`ascend-a5`→{wlcb002}；`vllm-project/vime` 共用 Buildkite queue：`ascend-a3`→{cn12-001}、`ascend-a5`→{wlcb002}；下载仍由 sync-tools 侧的 ARC 池/同步机执行，落进你们 job pod 挂载的同一块共享盘，CI 端零改动。`request_id` 作为并发组 key（同一请求串行、不互踩）；所有字符串字段同样过白名单校验。
 - **完成判定**：轮询 `GET /repos/ascend-gha-runners/sync-tools/actions/runs?event=repository_dispatch`，找到包含 job 名 `<cluster> <- api#<request_id>` 的 run，其 conclusion 即结果。
 - 已落过的模型幂等秒级 done（CI 几乎不等待）；同一同步机/runner 串行排队；blob 完整性、镜像、禁 xet、台账回写全在流水线侧。
 - 需 token 的模型仍不受理（同 PR 入口规则）。

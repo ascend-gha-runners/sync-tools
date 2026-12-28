@@ -243,11 +243,26 @@
       "modelscope": "/root/.cache/modelscope/hub"
     },
     "endpoint": "https://hf-mirror.com",
-    "note": "无同步裸机。集群内 0 卡下载池（aX-0）（不占卡，ascend-ci-deployment ADR-0022/PR#2763）：job pod /root/.cache <- PVC vllm-ascend-share-pvc-test（静态 PV，vllm-ascend/config-sh-002）",
+    "note": "无同步裸机。集群内 0 卡下载池（aX-0）（不占卡，ascend-ci-deployment ADR-0022/PR#2763）：job pod /root/.cache <- PVC vllm-ascend-share-pvc-test（静态 PV，vllm-ascend/config-sh-002）。⚠️ sh-002 NFS 按仓库/namespace 分目录导出：本集群仅覆盖 vllm-ascend 测试盘；Ascend/sglang、sgl-project/sglang 的 A5 runner 实际挂 ascend-ci-share-sglang，见 sh002-sglang",
     "node_cache": {
       "alias": "pvc:vllm-ascend-share-pvc-test",
-      "export": "见 config-sh-002 PV 注解",
+      "export": "179.130.11.2:/mnt/docker/home/share/ascend-ci-share-vllm-ascend-test",
       "write": "集群内 job Pod /root/.cache"
+    }
+  },
+  "sh002-sglang": {
+    "mode": "arc",
+    "runner": "linux-amd64-a5-0-sh002-sglang",
+    "caches": {
+      "huggingface": "/root/.cache/huggingface",
+      "modelscope": "/root/.cache/modelscope/hub"
+    },
+    "endpoint": "https://hf-mirror.com",
+    "note": "无同步裸机。sh-002 的 Ascend/sglang 专用 A5 共享盘：Ascend/sglang（ns ascend）与 sgl-project/sglang（ns sgl-project）A5 runner 的 /root/.cache 均为 NFS 179.130.11.2:/mnt/docker/home/share/ascend-ci-share-sglang；本集群 0 卡下载池 linux-amd64-a5-0-sh002-sglang 挂 PVC ascend-sglang-share-pvc-sync（PV ascend-sglang-share-pv-sync，见 ascend-ci-deployment other/ascend-gha-runners/config-for-sh002），与 sh002 的 vllm-ascend-share-pvc-test 不是同一目录。落位断言按 export 精确校验。",
+    "node_cache": {
+      "alias": "pvc:ascend-sglang-share-pvc-sync",
+      "export": "179.130.11.2:/mnt/docker/home/share/ascend-ci-share-sglang",
+      "write": "集群内 job Pod /root/.cache（无同步机，下载即在集群里）"
     }
   }
 }

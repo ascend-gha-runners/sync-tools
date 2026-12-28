@@ -7,7 +7,8 @@
 #   "nfs:<export-dir>"          NFS（只校验挂载 source 的 export 路径；同一 NFS
 #                               服务可能有多个前端 IP，如 wlcb002 的 .1/.7/.8）
 #   "<nfs-host>:<export-dir>"   NFS 固定前端（精确校验 df source）
-# 其他形式（sh001 hostPath 描述 / sh002 静态 PV / TODO 占位）→ 跳过。
+# 其他形式（sh001 hostPath 描述 / TODO 占位）→ 跳过；sh002 两盘（sh002 / sh002-sglang）
+# 已补 <nfs-host>:<export> 契约，按 NFS 固定前端精确校验。
 set -uo pipefail
 exp="${NODE_CACHE_EXPORT:-}"
 if [ -z "$exp" ] || [[ "$exp" != *:* ]]; then

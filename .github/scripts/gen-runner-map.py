@@ -57,6 +57,8 @@ ORG_POOL = {
     # 注册在 ascend-gha-runners org 上，所有仓库都可用；sync-tools 是模型下载的
     # 消费方，显式挂到它的二维表里（lib-resolve 对已知 repo 不做跨仓库回落）。
     "linux-aarch64-a5-0-wlcb002": ["wlcb002"],
+    "linux-amd64-a5-0-sh002": ["sh002"],
+    "linux-amd64-a5-0-sh002-sglang": ["sh002-sglang"],
 }
 for f in sorted(glob.glob(f"{ACD}/projects/*/*/linux-*/values.yaml") + glob.glob(f"{ACD}/other/*/*/linux-*/values.yaml")):
     rel = os.path.relpath(f, ACD).split("/")
@@ -110,9 +112,14 @@ for f in sorted(glob.glob(f"{ACD}/argocd/runner-values/*.yaml")):
     repo = f"{org}/{repo_name}"
     labels = {str(d["clusterLabel"])} if d.get("clusterLabel") else set()
     prefix, shared = d.get("labelPrefix") or "", d.get("sharedLabelPrefix") or ""
-    for tier in (d.get("tiers") or {}):
+    for tier, tval in (d.get("tiers") or {}).items():
         if prefix: labels.add(f"{prefix}-{tier}")
         if shared: labels.add(f"{shared}-{tier}")
+        # sh-002 等迁移到 runner-values 的集群在 tier 里显式写 scaleSetLabels
+        # （如 linux-amd64-a5-4 / sh-002），实际注册标签以该字段为准。
+        for lab in ((tval or {}).get("scaleSetLabels") or []):
+            if isinstance(lab, str) and lab.startswith("linux-"):
+                labels.add(lab)
     for lab in labels:
         RV[(repo, lab)].add(cl)
 
@@ -184,6 +191,14 @@ for app in glob.glob(f"{ACD}/argocd/clusters/*/*.yaml"):
                         ALIAS.setdefault((repo, lbl), dir_lbl)
 
 # ---- 4: cluster disk table ----
+# sh-002 单集群多共享盘：NFS 179.130.11.2 按仓库/namespace 分目录导出。
+# Ascend/sglang 与 sgl-project/sglang 的 A5 runner 实际 /root/.cache 为
+# ascend-ci-share-sglang，与 org 0 卡下载池默认 vllm-ascend-share-pvc-test 不同盘；
+# 路由到专用盘键 sh002-sglang（下载池 linux-amd64-a5-0-sh002-sglang 挂同一 export）。
+SH002_DISK_OVERRIDES = {
+    "ascend/sglang": "sh002-sglang",
+    "sgl-project/sglang": "sh002-sglang",
+}
 CLUSTER_FIX = {"ascend-cn12-001-cluster": "cn12-001", "openmerlin-guiyang-003-cluster": "gy003",
                "openmerlin-guiyang-004-cluster": "gy004", "openmerlin-guiyang-005-cluster": "gy005",
                "ascend-mind-third-ci": "mind3", "aiframework": "aiframe",
@@ -264,6 +279,9 @@ for repo in sorted(repos):
             # runner-values 是仓库级显式声明：与 chart 证据取并集（共享标签可能
             # 同时注册在 sh001 与 wlcb002，两个集群都要有缓存）
             cl = sorted(set(cl) | set(rv))
+        if repo.lower() in SH002_DISK_OVERRIDES:
+            alt = SH002_DISK_OVERRIDES[repo.lower()]
+            cl = [alt if c == "sh002" else c for c in cl]
         if not cl: continue
         labels[lbl] = sorted(set(cl))
         for c in cl: gmap[lbl].add(c)

@@ -637,5 +637,56 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a2b3-fed-1",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "jinaai",
+        "model_name": "jina-embeddings-v3-hf"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "dots-studio",
+        "model_name": "dots.ocr"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "LiquidAI",
+        "model_name": "LFM3-VL-2B"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "google",
+        "model_name": "siglip2-base-patch16-naflex"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "ATH-MaaS",
+        "model_name": "Ovis2.5-2B"
+      },
+      {
+        "platform": "modelscope",
+        "organization": "OpenGVLab",
+        "model_name": "InternVL3-1B-hf"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a2b3-fed-1",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "inclusionAI",
+        "model_name": "Ling-3.0-flash-VL"
+      }
+    ],
+    "datasets": []
   }
 ]

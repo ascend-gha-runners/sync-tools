@@ -735,5 +735,41 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a2-2",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-1.7B"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a3-800i-ascend-docs-fed-2",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "black-forest-labs",
+        "model_name": "FLUX.2-klein-4B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "PixArt-alpha",
+        "model_name": "PixArt-XL-2-512x512"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-1.7B"
+      }
+    ],
+    "datasets": []
   }
 ]

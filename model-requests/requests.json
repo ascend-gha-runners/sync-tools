@@ -714,5 +714,33 @@
           }
         ],
         "datasets": []
+  },
+  {
+    "repo": "Ascend/sglang",
+    "runner_label": "linux-aarch64-a3-8",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen3.8-Flash-Next",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "Ascend/sglang",
+    "runner_label": "linux-amd64-a5-4",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen3.8-Flash-Next",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": []
   }
 ]

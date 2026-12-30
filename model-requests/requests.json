@@ -784,18 +784,5 @@
       }
     ],
     "datasets": []
-  },
-  {
-    "repo": "vllm-project/vllm-ascend",
-    "runner_label": "linux-a5-8",
-    "auth_secret": "none",
-    "models": [
-      {
-        "platform": "modelscope",
-        "organization": "ZhipuAI",
-        "model_name": "GLM-5.4"
-      }
-    ],
-    "datasets": []
   }
 ]

@@ -112,12 +112,25 @@ for f in sorted(glob.glob(f"{ACD}/argocd/runner-values/*.yaml")):
     repo = f"{org}/{repo_name}"
     labels = {str(d["clusterLabel"])} if d.get("clusterLabel") else set()
     prefix, shared = d.get("labelPrefix") or "", d.get("sharedLabelPrefix") or ""
+    # repo-chart 还会给每个 tier 追加 extraLabelPrefixes-<tier>，并全局追加
+    # extraLabels / tierExtraLabels（如 0 卡的 linux-a5-0、迁移期 linux-a5-wlcb-*）。
+    # 漏解析这些字段会让已部署的 scaleSetLabels 在二维表里变成 repo-miss。
+    extra_prefixes = [str(p) for p in (d.get("extraLabelPrefixes") or []) if p]
     for tier, tval in (d.get("tiers") or {}).items():
         if prefix: labels.add(f"{prefix}-{tier}")
         if shared: labels.add(f"{shared}-{tier}")
+        for extra_prefix in extra_prefixes:
+            labels.add(f"{extra_prefix}-{tier}")
         # sh-002 等迁移到 runner-values 的集群在 tier 里显式写 scaleSetLabels
         # （如 linux-amd64-a5-4 / sh-002），实际注册标签以该字段为准。
         for lab in ((tval or {}).get("scaleSetLabels") or []):
+            if isinstance(lab, str) and lab.startswith("linux-"):
+                labels.add(lab)
+    for lab in (d.get("extraLabels") or []):
+        if isinstance(lab, str) and lab.startswith("linux-"):
+            labels.add(lab)
+    for extra in (d.get("tierExtraLabels") or {}).values():
+        for lab in (extra or []):
             if isinstance(lab, str) and lab.startswith("linux-"):
                 labels.add(lab)
     for lab in labels:

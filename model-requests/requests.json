@@ -784,5 +784,98 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a3-800i-ascend-docs-fed-2",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "kandinsky-community",
+        "model_name": "kandinsky-2-2-prior"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "kandinsky-community",
+        "model_name": "kandinsky-2-2-decoder"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "masterful",
+        "model_name": "gligen-1-4-generation-text-box"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "timm",
+        "model_name": "vgg19.tv_in1k"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "stable-diffusion-v1-5",
+        "model_name": "stable-diffusion-v1-5"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "stable-diffusion-v1-5",
+        "model_name": "stable-diffusion-inpainting"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "stabilityai",
+        "model_name": "stable-diffusion-xl-base-1.0"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "THUDM",
+        "model_name": "CogVideoX-2b"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "THUDM",
+        "model_name": "CogVideoX-5b-I2V"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Efficient-Large-Model",
+        "model_name": "Sana_1600M_1024px_BF16_diffusers"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "timbrooks",
+        "model_name": "instruct-pix2pix"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "amused",
+        "model_name": "amused-256"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "facebook",
+        "model_name": "dinov2-with-registers-base"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "madebyollin",
+        "model_name": "sdxl-vae-fp16-fix"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "stabilityai",
+        "model_name": "sd-vae-ft-mse"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-0.5B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "diffusers",
+        "model_name": "ddpm_dummy"
+      }
+    ],
+    "datasets": []
   }
 ]

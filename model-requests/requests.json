@@ -814,5 +814,27 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "sgl-project/sglang-omni",
+    "runner_label": "linux-aarch64-a2-sglang-omni-fed-2",
+    "auth_secret": "none",
+    "clusters": ["gy001", "hk001", "wlcb001"],
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "Qwen",
+        "model_name": "Qwen3-TTS-12Hz-1.7B-Base",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": [
+      {
+        "platform": "huggingface",
+        "organization": "zhaochenyang20",
+        "dataset_name": "seed-tts-eval-arrow",
+        "revision": "27f4c1adee83b5b29b7c4b375f6b976324bda308"
+      }
+    ]
   }
 ]

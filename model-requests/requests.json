@@ -797,5 +797,22 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "Ascend/sglang",
+    "runner_label": "linux-amd64-cpu-4",
+    "clusters": [
+      "gy004"
+    ],
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "RadixArk",
+        "model_name": "Kimi-K3.1-Dflash2-Preview-v2",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": []
   }
 ]

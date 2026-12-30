@@ -784,5 +784,18 @@
       }
     ],
     "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-omni",
+    "runner_label": "ascend-a3",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "openbmb",
+        "model_name": "MiniCPM-o-5_5"
+      }
+    ],
+    "datasets": []
   }
 ]

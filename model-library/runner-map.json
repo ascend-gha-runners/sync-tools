@@ -420,87 +420,70 @@
    "hk001"
   ],
   "linux-aarch64-a2b3-0": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-1": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-1-hk-001": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-2": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-2-hk-001": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-4": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-4-hk-001": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-8": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-8-hk-001": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-fed-1": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-fed-2": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-fed-4": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-fed-8": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-karc-fed-1": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-karc-fed-2": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-karc-fed-4": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-karc-fed-8": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
@@ -511,12 +494,10 @@
    "hk001"
   ],
   "linux-aarch64-a2b3-v-half": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-a2b3-v-quarter": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
@@ -1386,22 +1367,18 @@
    "gy003"
   ],
   "linux-aarch64-nightly-a2b3-1": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-nightly-a2b3-2": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-nightly-a2b3-4": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
   "linux-aarch64-nightly-a2b3-8": [
-   "gy001",
    "hk001",
    "wlcb001"
   ],
@@ -1624,22 +1601,18 @@
     "wlcb001"
    ],
    "linux-aarch64-a2b3-1": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-2": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-4": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-8": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
@@ -1846,22 +1819,18 @@
   },
   "Ascend/sglang": {
    "linux-aarch64-a2b3-1": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-2": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-4": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-8": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
@@ -2138,42 +2107,34 @@
     "wlcb001"
    ],
    "linux-aarch64-a2b3-1": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-1-hk-001": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-2": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-2-hk-001": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-4": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-4-hk-001": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-8": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-8-hk-001": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
@@ -2958,37 +2919,30 @@
     "gy001"
    ],
    "linux-aarch64-a2b3-0": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-1": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-2": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-4": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-8": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-v-half": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-v-quarter": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
@@ -3145,22 +3099,18 @@
     "gy003"
    ],
    "linux-aarch64-nightly-a2b3-1": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-nightly-a2b3-2": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-nightly-a2b3-4": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-nightly-a2b3-8": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
@@ -3941,14 +3891,12 @@
   },
   "vllm-ascend/main2main-automator": {
    "linux-aarch64-a2b3-8": [
-    "gy001",
     "hk001",
     "wlcb001"
    ]
   },
   "vllm-ascend/vllm-ascend-kimi-k3": {
    "linux-aarch64-a2b3-1": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
@@ -4256,67 +4204,54 @@
     "wlcb001"
    ],
    "linux-aarch64-a2b3-0": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-1": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-2": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-4": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-8": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-fed-1": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-fed-2": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-fed-4": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-fed-8": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-karc-fed-1": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-karc-fed-2": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-karc-fed-4": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],
    "linux-aarch64-a2b3-karc-fed-8": [
-    "gy001",
     "hk001",
     "wlcb001"
    ],

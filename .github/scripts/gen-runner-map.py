@@ -45,6 +45,23 @@ for f in glob.glob(f"{ACD}/manifests/arc-fedsched/prod-cp-*/propagation-policies
     PLACEMENT[grp] = sorted({norm(m) for m in members if norm(m)})
 
 
+# ---- 1a: 910B3 档位可用集群（来自 federation-*.yaml；缺省继承顶层 members）----
+FED910B3 = set()
+for f in sorted(glob.glob(f"{ACD}/manifests/arc-fedsched/prod-host/federation-*.yaml")):
+    try: d = yaml.safe_load(open(f, encoding="utf-8")) or {}
+    except Exception: continue
+    top = d.get("members") or []
+    for ss in (d.get("scaleSets") or []):
+        chips = (ss.get("nodeSelector") or {}).get("node.kubernetes.io/npu.chip.name")
+        clist = [chips] if isinstance(chips, str) else (chips or [])
+        if clist != ["910B3"]: continue
+        raw = ss.get("members") if "members" in ss else top
+        for m in raw:
+            name = m.get("name") if isinstance(m, dict) else m
+            c = norm(str(name or ""))
+            if c and c != "karc": FED910B3.add(c)
+
+
 # ---- 1: chart selectors + registered runner labels ----
 SEL = {}     # (repo, chart 目录名) -> 硬落点 clusters（nodeSelector）
 DIRSET = collections.defaultdict(set)           # repo -> {chart 目录名}
@@ -292,6 +309,9 @@ for repo in sorted(repos):
             # runner-values 是仓库级显式声明：与 chart 证据取并集（共享标签可能
             # 同时注册在 sh001 与 wlcb002，两个集群都要有缓存）
             cl = sorted(set(cl) | set(rv))
+        if lbl.startswith("linux-") and "-a2b3" in lbl.lower() and not sel and not pinned and FED910B3:
+            # gy-001 无 910B3，a2b3 档位不得落到无 910B3 的 a2 成员
+            cl = [c for c in cl if c not in PLACEMENT.get("a2", []) or c in FED910B3]
         if repo.lower() in SH002_DISK_OVERRIDES:
             alt = SH002_DISK_OVERRIDES[repo.lower()]
             cl = [alt if c == "sh002" else c for c in cl]

@@ -23,6 +23,9 @@
   "ascend-a5": [
    "wlcb002"
   ],
+  "linux-a5-0": [
+   "wlcb002"
+  ],
   "linux-a5-1": [
    "wlcb002"
   ],
@@ -33,6 +36,21 @@
    "wlcb002"
   ],
   "linux-a5-8": [
+   "wlcb002"
+  ],
+  "linux-a5-wlcb-0": [
+   "wlcb002"
+  ],
+  "linux-a5-wlcb-1": [
+   "wlcb002"
+  ],
+  "linux-a5-wlcb-2": [
+   "wlcb002"
+  ],
+  "linux-a5-wlcb-4": [
+   "wlcb002"
+  ],
+  "linux-a5-wlcb-8": [
    "wlcb002"
   ],
   "linux-aarch64-310p": [
@@ -4045,6 +4063,9 @@
    ]
   },
   "vllm-project/vllm-ascend": {
+   "linux-a5-0": [
+    "wlcb002"
+   ],
    "linux-a5-1": [
     "wlcb002"
    ],
@@ -4055,6 +4076,21 @@
     "wlcb002"
    ],
    "linux-a5-8": [
+    "wlcb002"
+   ],
+   "linux-a5-wlcb-0": [
+    "wlcb002"
+   ],
+   "linux-a5-wlcb-1": [
+    "wlcb002"
+   ],
+   "linux-a5-wlcb-2": [
+    "wlcb002"
+   ],
+   "linux-a5-wlcb-4": [
+    "wlcb002"
+   ],
+   "linux-a5-wlcb-8": [
     "wlcb002"
    ],
    "linux-aarch64-310p-1": [

@@ -786,6 +786,36 @@
     "datasets": []
   },
   {
+    "repo": "vllm-project/vllm-omni",
+    "runner_label": "ascend-a3",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "openbmb",
+        "model_name": "MiniCPM-o-5_5"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "Ascend/sglang",
+    "runner_label": "linux-amd64-cpu-4",
+    "clusters": [
+      "gy004"
+    ],
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "RadixArk",
+        "model_name": "Kimi-K3.1-Dflash2-Preview-v2",
+        "legacy_layout": true
+      }
+    ],
+    "datasets": []
+  },
+  {
     "repo": "sgl-project/sglang-omni",
     "runner_label": "linux-aarch64-a2-sglang-omni-fed-2",
     "auth_secret": "none",

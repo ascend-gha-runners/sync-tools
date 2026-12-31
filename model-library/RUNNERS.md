@@ -46,11 +46,11 @@ gy001/wlcb001/wlcb002/gy003/sh001/sh002/sh002-sglang 没有同步 ECS，路由�
 - **Ascend/docs**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001}
 - **Ascend/pytorch**: `a3-800i`→{aiframe,cn12-001,mind3}, `a5`→{sh002}, `cpu`→{gy005}
 - **Ascend/ray-ascend**: `a3`→{gy005}
-- **Ascend/sglang**: `a2b3`→{gy001,hk001,wlcb001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy004}, `a5`→{sh002-sglang}, `cpu`→{gy004}
+- **Ascend/sglang**: `a2b3`→{hk001,wlcb001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy004}, `a5`→{sh002-sglang}, `cpu`→{gy004}
 - **GanDing/Rlinf**: `a2`→{gy001,hk001,wlcb001}, `cpu`→{hk001}
 - **TecJesh/triton-ascend**: `a3`→{cn12-001}
 - **UsernameFull/transformers-ci**: `a2`→{gy001,hk001,wlcb001}
-- **XPU-Forces/mojo_opset**: `a2b3`→{gy001,hk001,wlcb001}, `a3-800i`→{aiframe,cn12-001,mind3}
+- **XPU-Forces/mojo_opset**: `a2b3`→{hk001,wlcb001}, `a3-800i`→{aiframe,cn12-001,mind3}
 - **alibaba/ROLL**: `a3-800i`→{aiframe,cn12-001,mind3}
 - **areal-project/AReaL**: `a3-800i`→{aiframe,cn12-001,mind3}
 - **ascend-gha-runners/pytorch**: `cpu`→{aiframe}
@@ -64,7 +64,7 @@ gy001/wlcb001/wlcb002/gy003/sh001/sh002/sh002-sglang 没有同步 ECS，路由�
 - **hiyouga/LLaMA-Factory**: `a2`→{gy001,hk001,wlcb001}
 - **modelscope/ms-swift**: `a2`→{gy001,hk001,wlcb001}
 - **mooncake-ai-test/mooncake**: `a2-mooncake-fed`→{gy001,hk001,wlcb001}, `a3`→{gy004}, `a3-800i-mooncake-fed`→{aiframe,cn12-001,mind3}, `a5-mooncake-fed`→{sh001,sh002}
-- **nv-action/vllm-benchmarks**: `310p`→{gy003}, `910b`→{gy001,hk001,wlcb001}, `a2`→{gy001,hk001,wlcb001}, `a2b1`→{gy001}, `a2b3`→{gy001,hk001,wlcb001}, `a2b3-v-half`→{gy001,hk001,wlcb001}, `a2b3-v-quarter`→{gy001,hk001,wlcb001}, `a2b4`→{gy001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy005}, `a5`→{sh001,wlcb002}, `a5-wlcb002`→{wlcb002}, `nightly-a5`→{sh001}, `cpu`→{gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-32-hk`→{hk001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}, `nightly-310p`→{gy003}, `nightly-a2b3`→{gy001,hk001,wlcb001}, `nightly-a3`→{gy005}
+- **nv-action/vllm-benchmarks**: `310p`→{gy003}, `910b`→{gy001,hk001,wlcb001}, `a2`→{gy001,hk001,wlcb001}, `a2b1`→{gy001}, `a2b3`→{hk001,wlcb001}, `a2b3-v-half`→{hk001,wlcb001}, `a2b3-v-quarter`→{hk001,wlcb001}, `a2b4`→{gy001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy005}, `a5`→{sh001,wlcb002}, `a5-wlcb002`→{wlcb002}, `nightly-a5`→{sh001}, `cpu`→{gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-32-hk`→{hk001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}, `nightly-310p`→{gy003}, `nightly-a2b3`→{hk001,wlcb001}, `nightly-a3`→{gy005}
 - **pt-ecosystem/flash-linear-attention**: `a2`→{gy001,hk001,wlcb001}
 - **sgl-project/sgl-kernel-npu**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy004}, `a5`→{sh002}
 - **sgl-project/sglang**: `a2`→{gy001,hk001,wlcb001}, `a3`→{cn12-001,gy004}, `a3-800t`→{gy004}, `a3-800t-test`→{gy004}, `a3-test`→{cn12-001}, `a5`→{sh002-sglang}, `cpu`→{gy004}
@@ -73,11 +73,11 @@ gy001/wlcb001/wlcb002/gy003/sh001/sh002/sh002-sglang 没有同步 ECS，路由�
 - **tile-ai/tilelang-mlir-ascend**: `a3-800i`→{aiframe,cn12-001,mind3}, `a5`→{sh002}
 - **triton-lang/triton-ascend**: `a2b1`→{gy001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a5`→{sh002}, `cpu`→{gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-4-buildkit`→{cn12-001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}
 - **vllm-ascend-ci-dev/vllm-ascend**: `310p`→{gy003}, `a2`→{gy001,hk001,wlcb001}, `a3`→{gy005}, `a5`→{sh001}
-- **vllm-ascend/main2main-automator**: `a2b3`→{gy001,hk001,wlcb001}
-- **vllm-ascend/vllm-ascend-kimi-k3**: `a2b3`→{gy001,hk001,wlcb001}, `a3`→{gy005}, `cpu-2-hk`→{hk001}, `cpu-8-hk`→{hk001}
+- **vllm-ascend/main2main-automator**: `a2b3`→{hk001,wlcb001}
+- **vllm-ascend/vllm-ascend-kimi-k3**: `a2b3`→{hk001,wlcb001}, `a3`→{gy005}, `cpu-2-hk`→{hk001}, `cpu-8-hk`→{hk001}
 - **vllm-ascend/vllm-ascend-recipes**: `a2b4`→{gy001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a5`→{sh001}
 - **vllm-project/vime**: **Buildkite**——请求 `runner_label` 填 queue：`ascend-a3`→{cn12-001}, `ascend-a5`→{wlcb002}（与 vllm-omni 共用 `ascend-a5` 队列；sh-001 A5 已于 2026-12-25 迁 wlcb-002，见 ascend-ci-deployment ADR-0078）
-- **vllm-project/vllm-ascend**: `310p`→{gy003}, `910b`→{gy001,hk001,szlab,wlcb001}, `a2`→{gy001,hk001,wlcb001}, `a2b1`→{gy001}, `a2b1b3`→{gy001,hk001,wlcb001}, `a2b1b3-test`→{gy001,hk001,wlcb001}, `a2b3`→{gy001,hk001,wlcb001}, `a2b4`→{gy001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800i-test`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy005}, `a3-800t-fed`→{gy004,gy005}, `a3-800t-test`→{gy005}, `a5`→{wlcb002}, `a5-wlcb002`→{wlcb002}, `a5-fed`→{wlcb002}, `a5-950dt-fed`→{wlcb002}, `linux-a5`→{wlcb002}, `a3-test-16-gy005`→{gy005}, `cpu`→{cn12-001,gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-32-hk`→{hk001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}, `nightly-a3`→{gy005}
+- **vllm-project/vllm-ascend**: `310p`→{gy003}, `910b`→{gy001,hk001,szlab,wlcb001}, `a2`→{gy001,hk001,wlcb001}, `a2b1`→{gy001}, `a2b1b3`→{gy001,hk001,wlcb001}, `a2b1b3-test`→{gy001,hk001,wlcb001}, `a2b3`→{hk001,wlcb001}, `a2b4`→{gy001}, `a3`→{cn12-001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800i-test`→{aiframe,cn12-001,mind3}, `a3-800t`→{gy005}, `a3-800t-fed`→{gy004,gy005}, `a3-800t-test`→{gy005}, `a5`→{wlcb002}, `a5-wlcb002`→{wlcb002}, `a5-fed`→{wlcb002}, `a5-950dt-fed`→{wlcb002}, `linux-a5`→{wlcb002}, `a3-test-16-gy005`→{gy005}, `cpu`→{cn12-001,gy005}, `cpu-16-hk`→{hk001}, `cpu-2-hk`→{hk001}, `cpu-32-hk`→{hk001}, `cpu-4-hk`→{hk001}, `cpu-8-hk`→{hk001}, `nightly-a3`→{gy005}
 - **vllm-project/vllm-omni**: **Buildkite（agent-stack-k8s，2026-11 起）**——请求 `runner_label` 直接填 queue：`ascend-a2b3`→{hk001}, `ascend-a3`→{cn12-001}, `ascend-a3-offload`/`ascend-a3-offload-test`→{cn12-001,aiframe,mind3}（liqo NamespaceOffloading `vllm-project-vllm-omni` LocalAndRemote）, `ascend-310p`→{gy003}, `ascend-a5`→{wlcb002}；GHA 时代的目录标签（`linux-aarch64-*`）键仍在 map 中且与 queue 同落点（a2b3 已按实测修正为仅 hk001）
 - **volcengine/uni-agent**: `a2`→{gy001,hk001,wlcb001}
 - **volcengine/verl**: `a2`→{gy001,hk001,wlcb001}, `a3-800i`→{aiframe,cn12-001,mind3}, `a3-800i-16-memclean`→{aiframe,cn12-001,mind3}, `a3-800i-test`→{aiframe,cn12-001,mind3}

@@ -447,6 +447,19 @@
   },
   {
     "repo": "vllm-project/vllm-ascend",
+    "runner_label": "linux-aarch64-a3-800t-0",
+    "auth_secret": "none",
+    "models": [],
+    "datasets": [
+      {
+        "platform": "modelscope",
+        "organization": "vllm-ascend",
+        "dataset_name": "GSM8K_prefix90_in131072_bs500_Qwen3.6-35B-A3B-w4a8c8"
+      }
+    ]
+  },
+  {
+    "repo": "vllm-project/vllm-ascend",
     "runner_label": "linux-aarch64-a5-wlcb002-8",
     "auth_secret": "none",
     "models": [],
@@ -768,6 +781,36 @@
         "platform": "huggingface",
         "organization": "Qwen",
         "model_name": "Qwen3-1.7B"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "vllm-project/vllm-omni",
+    "runner_label": "ascend-a3",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "openbmb",
+        "model_name": "MiniCPM-o-5_5"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "repo": "Ascend/sglang",
+    "runner_label": "linux-amd64-cpu-4",
+    "clusters": [
+      "gy004"
+    ],
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "modelscope",
+        "organization": "RadixArk",
+        "model_name": "Kimi-K3.1-Dflash2-Preview-v2",
+        "legacy_layout": true
       }
     ],
     "datasets": []

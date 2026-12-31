@@ -653,54 +653,94 @@
   },
   {
     "repo": "vllm-project/vllm-ascend",
-    "runner_label": "linux-aarch64-a2b3-fed-1",
+    "runner_label": "linux-aarch64-a2b3-1",
     "auth_secret": "none",
     "models": [
       {
-        "platform": "modelscope",
+        "platform": "huggingface",
         "organization": "jinaai",
         "model_name": "jina-embeddings-v3-hf"
       },
       {
-        "platform": "modelscope",
-        "organization": "dots-studio",
+        "platform": "huggingface",
+        "organization": "jinaai",
+        "model_name": "jina-embeddings-v5-text-small-retrieval"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "jinaai",
+        "model_name": "jina-embeddings-v5-text-nano-retrieval"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "rednote-hilab",
         "model_name": "dots.ocr"
       },
       {
-        "platform": "modelscope",
+        "platform": "huggingface",
+        "organization": "xlangai",
+        "model_name": "OpenCUA-7B",
+        "revision": "refs/pr/10"
+      },
+      {
+        "platform": "huggingface",
         "organization": "LiquidAI",
         "model_name": "LFM3-VL-2B"
       },
       {
-        "platform": "modelscope",
+        "platform": "huggingface",
         "organization": "google",
         "model_name": "siglip2-base-patch16-naflex"
       },
       {
-        "platform": "modelscope",
+        "platform": "huggingface",
+        "organization": "google",
+        "model_name": "embeddinggemma-2"
+      },
+      {
+        "platform": "huggingface",
         "organization": "ATH-MaaS",
         "model_name": "Ovis2.5-2B"
       },
       {
-        "platform": "modelscope",
+        "platform": "huggingface",
+        "organization": "OpenGVLab",
+        "model_name": "InternVL3-1B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "internlm",
+        "model_name": "Intern-S1"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "baidu",
+        "model_name": "ERNIE-4.5-VL-28B-A3B-PT"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "inclusionAI",
+        "model_name": "Ling-3.0-flash-VL"
+      },
+      {
+        "platform": "huggingface",
         "organization": "OpenGVLab",
         "model_name": "InternVL3-1B-hf"
       }
     ],
-    "datasets": []
-  },
-  {
-    "repo": "vllm-project/vllm-ascend",
-    "runner_label": "linux-aarch64-a2b3-fed-1",
-    "auth_secret": "none",
-    "models": [
+    "datasets": [
       {
-        "platform": "modelscope",
-        "organization": "inclusionAI",
-        "model_name": "Ling-3.0-flash-VL"
+        "platform": "huggingface",
+        "organization": "lmms-lab-encoder",
+        "dataset_name": "llava-bench-in-the-wild"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "mteb",
+        "dataset_name": "sts12-sts",
+        "revision": "a0d554a64d88156834ff5ae9920b964011b16384"
       }
-    ],
-    "datasets": []
+    ]
   },
   {
       "repo": "vllm-project/vllm-ascend",

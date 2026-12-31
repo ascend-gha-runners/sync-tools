@@ -150,13 +150,30 @@ model-library/                            # 路由数据 + 台账
 
    `models` / `datasets` 可只给其一（纯数据集请求合法）；可选 `clusters[]` 显式指定落盘；`auth_secret` 只接受 `none`（或不填）。
 
-3. **向上游 main 开 PR**。此时**不会有任何下载**——下载只在标签出现后发生。
+3. **向上游 main 开 PR**，并按下方「PR 描述要求」在 PR body 中附上下载信息。此时**不会有任何下载**——下载只在标签出现后发生。
 4. **管理员加 `model-download` 标签 → 流水线自动跑**：
    - `plan`：diff 提取新增条目，按 (repo, runner_label) 路由展开目标集群（runner-map > groups 兜底，见上文）；
    - `download`：每集群一个 job，写到该集群共享盘（同步裸机或集群内 0 卡池；同一台机器串行排队；已落过的条目幂等秒过）；
    - `ledger`：下载成功的条目由 bot 回写 `model-library/<cluster>.json`——非 fork PR 直接推到你的 PR 分支；fork PR 写不回时自动推辅助分支并开一条台账 PR，随你的请求 PR 一起合入；并发撞 push race 自动 rebase 重试（台账里的 “library: merge ledger after push race” commit 即此）。
 5. **全绿自动合入**：plan/download/ledger 任一 job 变红，check 即红（明细看 job summary）；全绿后 `merge` job 会自动 squash-merge 请求 PR——**不用再等管理员点合入**，fork 场景配套开出的台账 PR 也会一并自动合入。管理员的人工介入点只有第 4 步的打标签；自动合入只在「无失败检查、与 main 无冲突」时发生，否则 PR 保留原位等人工处理。合入即完成登记，无需另行提 issue。
 6. **业务 CI 直接可用**：模型已在目标集群共享盘，容器内 `/root/.cache` 离线读取（路径规则见 RUNNERS.md“模型在容器里的最终路径”）；后续 push 到 main 只触发在盘审计，不重下。
+
+**PR 描述要求（必填，尤其 AI 提 PR）**：PR body 必须按 [`model-requests/PR_BODY_TEMPLATE.md`](model-requests/PR_BODY_TEMPLATE.md) 写清以下信息，方便管理员打标前核对落点、容量与来源：
+
+- **项目**：业务仓库（`repo` 字段）
+- **runner 标签**：`runner_label` 字段
+- **机型 / 落盘集群**：由 runner 标签对照 `model-library/RUNNERS.md` 填写（如 A5 950PR → sh-002，sglang 业务盘对应 `sh002-sglang`）
+- **下载来源**：逐项标注 HuggingFace 或 ModelScope，并汇总各来源数量
+- **各模型大小与总大小**：从 HF / ModelScope 仓库元数据取实际大小，逐项列出并汇总总大小；查不到时写「未知」并人工补齐
+- **HF 提示**：正文中保留 HuggingFace 下载慢且不稳定的提醒（国内网络、匿名限流、镜像跳转都可能超时 / 503 / 失败，需重跑续传）；有等价 ModelScope 版本时优先选 ModelScope
+
+可直接用辅助脚本生成（自动解析落盘集群、查询各模型大小并输出 Markdown）：
+
+```bash
+python3 .github/scripts/render-request-pr-body.py model-requests/requests.json
+```
+
+国内直连 HF API 超时可 `export HF_ENDPOINT=https://hf-mirror.com`（限流时可设 `HF_TOKEN`）后重跑；查不到大小会标为「未知」，请人工补齐。
 
 **常见错误**（AI 提 PR 高发）：把请求写进 `.github/workflows/config/projects/*.json` 或 `projects-clusters.json`（那是“按项目”常驻清单机制，不是这里）；手改 `model-library/*.json` 台账（bot 的事）；误以为 fork PR 无效而在主仓库开分支或来要权限（不需要）。
 
@@ -398,6 +415,7 @@ Dockerfile 改动后需要重跑构建 workflow 才能让新内容生效。
 - [镜像地址指引（按项目分类）](IMAGE_SYNC_GUIDE.md) – 详细列出各项目镜像的存放地址，方便快速查找。
 
 ## 更新记录
+- 2026-12-31: **model library 请求 PR 增补 PR body 规范**：新增 `model-requests/PR_BODY_TEMPLATE.md` 与 `.github/scripts/render-request-pr-body.py`，要求业务（尤其 AI）提 `requests.json` PR 时在 body 列出项目、runner 标签、机型/落盘集群、来源（HuggingFace / ModelScope）、各模型大小与总大小，并提示 HuggingFace 下载慢且不稳定。
 - 2026-12-21: **sglang 同步源切换为 NPU nightly 仓库**：`docker.io/lmsysorg/sglang` → `docker.io/lmsysorg/sglang-npu-nightly`，目的地址与规则不变（`swr.cn-southwest-2.myhuaweicloud.com/base_image/dockerhub/lmsysorg/sglang` + `quay.io/ascend/sglang`，`tag_filter=cann`）。
 - 2026-12-04: **`sync-hk-fast.yml` 改为 lane 级 job，910b-ubuntu 走专线**（业务 SLA：cann 的 910b-ubuntu 落 HK ≤ 20min）。旧结构单 job 串行遍历 dest，实测（run 47120065533）910b-ubuntu 从出现到落 HK 60.3min = 35.5min 等 quay 串行 + 24.4min 自身复制（9.18GB 双架构 @ ~6.3MB/s 单流，瓶颈在拉取侧 cn→US）。改动（**只做同步顺序的编排，同步逻辑沿用原语义；只涉及那两条 1min 同步，主链路零改动**）：①`config/fast-sync.json` 定义 lane——cann 拆成 `cann-910b-ubuntu` 专线（tag_filter=910b-ubuntu，新 tag 检测到即复制）+ `cann-rest`（tag_exclude 排除 910b-ubuntu），加 `vllm-ascend-lint`，共 3 个 lane job 并行；(src,dest) 必须与 image-sync.json 精确一致、lane 名全局唯一，test.yml/prepare 双层校验防漂移；②快环用专用轻量脚本 `sync-hk-fast.sh`（digest 比对、manifest 口径、copy 命令、错误分类均与 sync-images.sh 语义对齐；无 pre-pass/缓存/docker.io 配额，新 tag 在 list-tags 后几秒即开始复制；改口径时两份一起改）；③并发组 lane 级 `sync-hk-fast-lane-<lane>`（不与小时级 per-src 组互斥，否则快环会排在 ~68min 的小时级 job 后面；偶发同 tag 并发 copy 由 digest 守卫 + blob 幂等收敛）。cann→quay 与其余镜像交还小时级主链路。910b-ubuntu 落 HK ≈ 检测(<1min)+启动(~1.5min)+复制；复制时间取决于独享带宽（聚合型 ~5min / 每流限速型 ~24min），以首个 daily build 实测为准，若仍超 20min 再做双架构并行复制（可再减半）。
 - 2026-12-02: 新增 **`sync-hk-fast.yml` 分钟级快同步**：#148 引入的两条 HK 镜像（atlas_inference/cann 全量 tag、vllm-ascend lint）需要 ~1min 级节奏。除触发频率外与 sync-images.yml 完全一致：同一 image-sync.json 配置源（`config/fast-sync.json` 只挑 src，test.yml 校验两者一致防漂移）、同一 sync-images.sh 与 digest 缓存、同名 `sync-images-<src>` 并发组（跨 workflow 同 src 互斥；job 行为相同故 pending 顶替无损）。节奏沿用 sync-ticker 的自链式 dispatch 模式（tick 睡到下一分钟边界 → 自 dispatch），对齐分钟边界自纠偏，`* * * * *` schedule 作 watchdog 触发器 + 免费冗余。实际节奏 = max(60s, 单次 run 时长)，链上约 1500 run/天。启动：从 main dispatch 一次；停链：Disable workflow。

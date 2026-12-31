@@ -858,5 +858,286 @@
         "dataset_name": "flickr30k"
       }
     ]
+  },
+  {
+    "repo": "verl-project/verl-rsi",
+    "runner_label": "linux-amd64-a5-0",
+    "auth_secret": "none",
+    "clusters": [
+      "sh002-sglang"
+    ],
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "tiny-random",
+        "model_name": "qwen3.5"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "tiny-random",
+        "model_name": "qwen3.5-moe"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "tiny-random",
+        "model_name": "qwen3-vl"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "tiny-random",
+        "model_name": "qwen3-omni"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "tiny-random",
+        "model_name": "minimax-h3"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "tiny-random",
+        "model_name": "minimax-h3-image"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "tiny-random",
+        "model_name": "Qwen-Image"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "tiny-random",
+        "model_name": "qwen-image-edit-plus"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "tiny-random",
+        "model_name": "minicpm-v-4_5"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "optimum-intel-internal-testing",
+        "model_name": "tiny-random-qwen3-tts"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "HuggingFaceTB",
+        "model_name": "SmolLM2-135M-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-0.5B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-1.5B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-7B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen2.5-VL-3B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-4B-Instruct-2507"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-8B-Base"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-30B-A3B-Instruct-2507"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-32B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-VL-2B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-VL-4B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-VL-8B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3.5-0.8B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3.5-2B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3.5-35B-A3B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-Omni-30B-A3B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "openbmb",
+        "model_name": "MiniCPM-o-4_5"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "deepseek-ai",
+        "model_name": "deepseek-coder-1.3b-instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Skywork",
+        "model_name": "Skywork-Reward-V2-Llama-3.2-1B"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "CodeGoat24",
+        "model_name": "UnifiedReward-2.0-qwen3vl-2b"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "CodeGoat24",
+        "model_name": "UnifiedReward-2.0-qwen3vl-8b"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "yuvalkirstain",
+        "model_name": "PickScore_v1"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "laion",
+        "model_name": "CLIP-ViT-H-14-laion2B-s32B-b79K"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "xswu",
+        "model_name": "HPSv2"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "openai",
+        "model_name": "clip-vit-large-patch14"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "laion",
+        "model_name": "larger_clap_general"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "openai",
+        "model_name": "gpt-oss-20b"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Boogu",
+        "model_name": "Boogu-Image-0.1-Base"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "MiniMaxAI",
+        "model_name": "MiniMax-H3"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen-Image"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen-Image-Edit-2511"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Wan-AI",
+        "model_name": "Wan2.2-TI2V-5B-Diffusers"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen3-TTS-12Hz-0.6B-Base"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "dg845",
+        "model_name": "LTX-2.3-Diffusers"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Skywork",
+        "model_name": "Skywork-Reward-Llama-3.1-8B-v0.2"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "MizzenAI",
+        "model_name": "HPSv3"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen2-VL-7B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "KlingTeam",
+        "model_name": "VideoReward"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Qwen",
+        "model_name": "Qwen2-VL-2B-Instruct"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "laion",
+        "model_name": "clap-htsat-unfused"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "facebook",
+        "model_name": "audiobox-aesthetics"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "zghhui",
+        "model_name": "OmniNFT-Reward-Series"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "RMSnow",
+        "model_name": "SpeechJudge-BTRM"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "openai",
+        "model_name": "whisper-large-v3-turbo"
+      }
+    ],
+    "datasets": []
   }
 ]

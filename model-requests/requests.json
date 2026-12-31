@@ -858,5 +858,65 @@
         "dataset_name": "flickr30k"
       }
     ]
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a2-1",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "CompVis",
+        "model_name": "stable-diffusion-v1-4"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "sd2-community",
+        "model_name": "stable-diffusion-2-inpainting",
+        "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Hzzone",
+        "model_name": "GLIGEN_COCO"
+      }
+    ],
+    "datasets": [
+      {
+        "platform": "huggingface",
+        "organization": "pcuenq",
+        "dataset_name": "coco-2017-mirror"
+      }
+    ]
+  },
+  {
+    "repo": "Ascend/docs",
+    "runner_label": "linux-aarch64-a3-800i-ascend-docs-fed-2",
+    "auth_secret": "none",
+    "models": [
+      {
+        "platform": "huggingface",
+        "organization": "CompVis",
+        "model_name": "stable-diffusion-v1-4"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "sd2-community",
+        "model_name": "stable-diffusion-2-inpainting",
+        "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d"
+      },
+      {
+        "platform": "huggingface",
+        "organization": "Hzzone",
+        "model_name": "GLIGEN_COCO"
+      }
+    ],
+    "datasets": [
+      {
+        "platform": "huggingface",
+        "organization": "pcuenq",
+        "dataset_name": "coco-2017-mirror"
+      }
+    ]
   }
 ]

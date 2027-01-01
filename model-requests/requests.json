@@ -858,5 +858,23 @@
         "dataset_name": "flickr30k"
       }
     ]
-  }
+  },
+ {
+  "repo": "vllm-project/vllm-ascend",
+  "runner_label": "linux-aarch64-a5-vllm-ascend-fed-1-runner-g7sns",
+  "auth_secret": "none",
+  "models": [
+   {
+    "platform": "modelscope",
+    "organization": "Qwen",
+    "model_name": "Qwen3.8-27B"
+   },
+   {
+    "platform": "modelscope",
+    "organization": "z-lab",
+    "model_name": "Qwen3.8-27B-DFlash2"
+   }
+  ],
+  "datasets": []
+ }
 ]
